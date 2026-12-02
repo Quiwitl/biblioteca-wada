@@ -2,7 +2,7 @@
 <title>Biblioteca Sanzo Wada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Biblioteca Sanzo Wada · versión 29
+/* Biblioteca Sanzo Wada · versión 30
    Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
    tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
    Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
@@ -76,13 +76,16 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .hola-c{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:var(--fs-xs);color:var(--tinta-3)}
 
 /* ---------- Capítulos: cada uno se recorre bajando; la escena se queda fija mientras avanza ---------- */
-.cap{position:relative;height:230vh;background:var(--fondo,var(--papel));color:var(--fondo-t,var(--tinta))}
+/* clip (no hidden): recorta lo que se sale de lado sin romper lo fijo; en celular, un papel girado que se sale
+   agrandaba la pantalla y cortaba la barra de abajo */
+.cap{overflow-x:clip;position:relative;height:230vh;background:var(--fondo,var(--papel));color:var(--fondo-t,var(--tinta))}
 #cap1{height:260vh}
 #cap2{height:200vh}
 .cap-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .cap-papel{position:absolute;inset:0}
 .cap-papel svg{display:block}
 .cap-escena::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.cap-txt,.cap-centro,.fin-txt{text-shadow:0 1px 0 rgb(255 255 255 / .14),0 -1px 0 rgb(0 0 0 / .14)}
 .cap-txt{position:absolute;z-index:2;font:500 clamp(1.375rem,2.6vw,2rem)/1.3 var(--f);letter-spacing:-.005em}
 [data-desde]{transition:opacity .5s var(--suave),transform .6s var(--suave)}
 [data-desde]:not([data-on]){opacity:0;transform:translateY(10px)}
@@ -107,28 +110,94 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 /* 3 · el mismo formato que el 2, con la hoja del otro lado */
 .cap-hoja.izq{left:0;right:clamp(20px,16vw,260px)}
 .cap-pie.izq{left:clamp(16px,4vw,56px);right:clamp(20px,16vw,260px)}
-/* 3 · las hojas se separan y se vuelven a juntar */
-#cap3 .capa{transform:translate(calc(var(--sep,0) * var(--d) * .7px),calc(var(--sep,0) * var(--d) * 1px))}
-/* 2 y 3 · papel que se desdobla al bajar: --u va de 0 (plegado) a 1 (abierto) con el avance del capítulo.
-   Los dos se ven enteros (sus cuatro bordes) y su sombra es la de su silueta: drop-shadow sobre el contenedor,
-   que aplana el contenedor pero no lo de adentro (cada pieza conserva su 3D). Las caras no llevan sombra propia:
-   una sombra que gira con la hoja no parece sombra. */
-.cap-hoja.biombo,.cap-hoja.carta{overflow:visible;box-shadow:none;perspective:2200px;transform:none;filter:drop-shadow(0 16px 14px rgb(0 0 0 / .32))}
-/* 2 · el biombo: entero a la vista, entre la miga y el texto, y se abre desde su centro */
-.cap-hoja.biombo{top:12%;height:52%;right:clamp(20px,6vw,96px)}
-#cap2{--u:clamp(0, calc((var(--p,1) - .02) / .4), 1);--a:calc((1 - var(--u)) * 68deg)}
+/* 2 · el biombo: entero a la vista, entre la miga y el texto, y se abre desde su centro. Su sombra es la de su
+   silueta: drop-shadow sobre el contenedor (lo aplana a él, no a lo de adentro: cada hoja conserva su 3D). */
+.cap-hoja.biombo{overflow:visible;box-shadow:none;perspective:2200px;transform:scale(calc(1 - var(--q,0) * .05));filter:drop-shadow(0 16px 14px rgb(0 0 0 / .32));top:12%;height:52%;right:clamp(20px,6vw,96px)}
+#cap2{--u:clamp(0, calc((var(--p,1) - .02) / .4), 1);--a:calc((1 - var(--u)) * 68deg);--v:clamp(0, calc((var(--p,1) - .06) / .5), 1)}
 .biombo .pl{position:absolute;top:0;left:0;width:calc(100% / var(--n,4));height:100%;transform-style:preserve-3d;transform-origin:0 50%;
-  transform:translateX(calc((1 - cos(var(--a))) * var(--n,4) * 50%)) rotateY(var(--a))}
+  transform:translateX(calc((1 - cos(var(--a))) * var(--n,4) * 50%)) rotateY(var(--a));will-change:transform}
 .biombo .pl .pl{left:100%;width:100%;transform:rotateY(calc(var(--a) * -2))}
 .biombo .pl .pl .pl{transform:rotateY(calc(var(--a) * 2))}
 .biombo .pl .pl .pl .pl{transform:rotateY(calc(var(--a) * -2))}
 .pl-cara{position:absolute;inset:0;overflow:hidden}
-.pl-cara svg{display:block}
-/* cada hoja es su propia capa: al girar no se vuelve a pintar el SVG */
-.biombo .pl,.ct-sup,.ct-inf,.pl-cara,.ct-cara{will-change:transform}
-/* la luz viene de la izquierda: las hojas pares la miran (claras, con el valle a su derecha), las impares le dan
-   la espalda (oscuras, más hondas junto al valle); la fuerza sigue al pliegue */
-.pl-cara::after,.ct-cara::after,.ct-dorso::before,.pl-cara::before,.ct-medio > .ct-cara::before{content:"";position:absolute;inset:0;pointer-events:none}
+/* cada hoja del papel en su capa: mientras el biombo se abre se deslizan hasta su lugar (--v), y abierto siguen al
+   puntero, la de arriba más (como si estuviera más cerca) */
+.pl-cara .hj{position:absolute;inset:0;will-change:transform;
+  transform:translate3d(calc((1 - var(--v,1)) * var(--d) * var(--corre,30px) + var(--mx,0) * (4 - var(--d)) * 2.5px),calc(var(--my,0) * (4 - var(--d)) * 2.5px),0)}
+.pl-cara .hj svg{display:block}
+/* la luz viene de la izquierda: las hojas pares la miran (claras, con el valle oscuro a su derecha), las impares le
+   dan la espalda (oscuras, más hondas junto al valle); la fuerza sigue al pliegue */
+.pl-cara::after,.pl-cara::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.pl-cara::after{background:linear-gradient(90deg,rgb(255 255 255 / .3),rgb(255 255 255 / .06) 55%,rgb(0 0 0 / .2));opacity:sin(var(--a))}
+.pl.impar > .pl-cara::after{background:linear-gradient(90deg,rgb(0 0 0 / .55),rgb(0 0 0 / .3) 60%,rgb(0 0 0 / .16));opacity:sin(var(--a))}
+/* los dobleces quedan marcados aunque el biombo esté abierto: valle oscuro, cresta clara */
+.pl.impar > .pl-cara::before{box-shadow:inset 1.5px 0 0 rgb(0 0 0 / .2),inset 8px 0 9px -7px rgb(0 0 0 / .22)}
+.pl .pl:not(.impar) > .pl-cara::before{box-shadow:inset 1px 0 0 rgb(255 255 255 / .3),inset 6px 0 8px -6px rgb(255 255 255 / .16)}
+/* 3 · la pila: la combinación del día, con cada hoja en su plano. Se inclina en perspectiva y se separa (vista
+   despiezada); cada hoja deja su sombra sobre la de abajo, más lejos y más clara mientras más se separan. Al final
+   se vuelven a juntar y la pila queda plana. --sep sube de .05 a .35 del capítulo y baja de .7 a 1. */
+#cap3{--sep:min(clamp(0, calc((var(--p,1) - .05) / .3), 1), clamp(0, calc((1 - var(--p,1)) / .3), 1))}
+.pila{position:absolute;left:50%;top:40%;width:min(50vmin,440px);aspect-ratio:1;translate:-50% -50%;perspective:1500px}
+.pila-3d{position:absolute;inset:0;transform-style:preserve-3d;--gap:min(9vmin,76px);
+  transform:rotateX(calc(var(--sep) * 54deg + var(--my,0) * 5deg)) rotateZ(calc(var(--sep) * -34deg - var(--p,1) * 6deg + var(--mx,0) * 5deg)) scale(calc(1 - var(--sep) * .08 - var(--q,0) * .05))}
+/* la sombra de la pila sobre la mesa */
+.pila-3d::before{content:"";position:absolute;inset:0;transform:translateZ(-1px);box-shadow:0 22px 40px -8px rgb(0 0 0 / .42),0 2px 4px rgb(0 0 0 / .2)}
+.p3,.p3-sombra{position:absolute;inset:0;will-change:transform}
+.p3 svg,.p3-sombra svg{display:block}
+/* un poco de altura aunque estén juntas: dos planos en el mismo lugar parpadean */
+.p3{transform:translateZ(calc((var(--L) - var(--d)) * (var(--sep) * var(--gap) + .6px)))}
+.p3-sombra{transform:translate3d(calc(var(--sep) * 16px),calc(var(--sep) * 22px),calc((var(--L) - var(--d) - 1) * (var(--sep) * var(--gap) + .6px) + .3px));filter:brightness(0) blur(7px);opacity:calc(var(--sep) * .34)}
+/* 2 y 3 · la escena queda fija mientras pasa la pista; después una hoja de papel con el texto sube sobre ella y la
+   escena se vela y retrocede un poco (--q) */
+/* después de la hoja queda aire dentro de la sección (un pseudo-elemento: un margen se saldría de ella y el relleno
+   no cuenta para lo fijo), así la escena sigue detrás hasta el final del capítulo */
+#cap2,#cap3{height:auto}
+#cap2::after,#cap3::after{content:"";display:block;height:40vh}
+.cap-pista{height:120vh}
+#cap2 .cap-pista{height:105vh}
+.velo{position:absolute;inset:0;z-index:2;background:#000;opacity:calc(var(--q,0) * .24);pointer-events:none;will-change:opacity}
+.cap-texto{position:relative;z-index:3;width:min(40rem,calc(100% - 32px));margin:0 auto;padding:clamp(26px,4vw,48px) clamp(22px,4vw,52px) clamp(28px,4vw,46px);
+  background:color-mix(in oklab,var(--tinte,var(--papel)) 14%,var(--papel));color:var(--tinta);--tinta-3:var(--tinta-2);isolation:isolate;
+  box-shadow:0 1px 1px rgb(0 0 0 / .12),0 4px 10px rgb(0 0 0 / .1),0 24px 44px -16px rgb(0 0 0 / .5);
+  transform:translateY(calc((1 - var(--q,1)) * 70px)) rotate(calc(-.5deg - (1 - var(--q,1)) * 2.2deg));transform-origin:30% 100%}
+#cap3 .cap-texto{transform:translateY(calc((1 - var(--q,1)) * 70px)) rotate(calc(.5deg + (1 - var(--q,1)) * 2.2deg));transform-origin:70% 100%}
+.cap-texto.grano::before{mix-blend-mode:overlay;opacity:.22}
+.cap-texto > *{position:relative;z-index:1}
+.cap-texto p{max-width:62ch;margin-top:14px;font-size:var(--fs-m);line-height:1.65;color:var(--tinta-2)}
+.cap-texto .ct-eti{margin:0;font:600 var(--fs-xs)/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+.ct-tit{margin-top:12px;font:500 var(--fs-2xl)/1.15 var(--f);color:var(--tinta)}
+.cap-texto a{color:var(--tinta)}
+.cap-texto .a-v{font-size:var(--fs-s)}
+.cap-texto kbd{box-shadow:inset 0 0 0 1.5px var(--ctl-tinte)}
+/* el final: el papel del día se cierra como un sobre; cada solapa gira sobre su borde y va un poco más alta que
+   la anterior (dos planos juntos parpadean). --f1…--f4: cuánto se ha cerrado cada una. */
+.fin{height:220vh}
+#fin{--f1:clamp(0, calc((var(--p,1) - .08) / .16), 1);--f2:clamp(0, calc((var(--p,1) - .2) / .16), 1);--f3:clamp(0, calc((var(--p,1) - .32) / .16), 1);--f4:clamp(0, calc((var(--p,1) - .44) / .16), 1)}
+.sobre{position:absolute;left:50%;top:38%;width:min(42vmin,360px);aspect-ratio:1;translate:-50% -50%;perspective:1600px;transform-style:preserve-3d;filter:drop-shadow(0 18px 16px rgb(0 0 0 / .3))}
+.so-base{position:absolute;inset:0;overflow:hidden}
+.so-base svg{display:block}
+.so-sol{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.so-cara,.so-dorso{position:absolute;inset:0;backface-visibility:hidden}
+.so-cara{background:var(--c)}
+.so-dorso{background:color-mix(in oklab,var(--c) 62%,#fff)}
+.so-cara::after,.so-dorso::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.3}
+.so-izq{transform-origin:0 50%;transform:translateZ(1px) rotateY(calc((1 - var(--f1)) * -180deg))}
+.so-der{transform-origin:100% 50%;transform:translateZ(2px) rotateY(calc((1 - var(--f2)) * 180deg))}
+.so-inf{transform-origin:50% 100%;transform:translateZ(3px) rotateX(calc((1 - var(--f3)) * -180deg))}
+.so-sup{transform-origin:50% 0;transform:translateZ(4px) rotateX(calc((1 - var(--f4)) * 180deg))}
+.so-izq .so-cara,.so-der .so-dorso{clip-path:polygon(0 0,50% 50%,0 100%)}
+.so-der .so-cara,.so-izq .so-dorso{clip-path:polygon(100% 0,50% 50%,100% 100%)}
+.so-inf .so-cara,.so-sup .so-dorso{clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.so-sup .so-cara,.so-inf .so-dorso{clip-path:polygon(0 0,50% 50%,100% 0)}
+.so-izq .so-dorso,.so-der .so-dorso{transform:rotateY(180deg)}
+.so-inf .so-dorso,.so-sup .so-dorso{transform:rotateX(180deg)}
+/* el doblez de cada solapa cerrada deja una línea de luz en su borde */
+.so-cara{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12)}
+.fin-txt{position:absolute;left:16px;right:16px;top:calc(38% + min(21vmin,180px) + 36px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--fondo-t)}
+.fin-h{font:500 var(--fs-l)/1 var(--f);letter-spacing:.3em;text-indent:.3em}
+.fin-txt .cap-txt{position:static}
+.fin-acc{margin-top:8px}
+.fin-acc .chip-p{border-radius:3px}
 .pl-cara::after{background:linear-gradient(90deg,rgb(255 255 255 / .3),rgb(255 255 255 / .06) 55%,rgb(0 0 0 / .2));opacity:sin(var(--a))}
 .pl.impar > .pl-cara::after{background:linear-gradient(90deg,rgb(0 0 0 / .55),rgb(0 0 0 / .3) 60%,rgb(0 0 0 / .16));opacity:sin(var(--a))}
 /* los dobleces quedan marcados aunque el biombo esté abierto: valle oscuro, cresta clara */
@@ -236,6 +305,11 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .tarjeta:focus-visible .t-papel{outline:3px solid var(--tinta);outline-offset:3px}
 .vacio{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:48px clamp(16px,3vw,48px);color:var(--tinta-2)}
 
+/* ---------- La luz: un foco suave que sigue al cursor sobre el papel de la introducción y el final ---------- */
+.luz{position:fixed;left:0;top:0;z-index:24;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255 / .2),rgb(255 255 255 / .06) 55%,rgb(255 255 255 / 0));mix-blend-mode:soft-light;pointer-events:none;opacity:0;will-change:transform}
+.luz[data-on]{opacity:1}
+:root[data-en="indice"] .luz,:root[data-tapado] .luz{opacity:0}
+
 /* ---------- La guía: miga arriba, posición y acciones abajo ---------- */
 .guia{position:fixed;inset:0;z-index:30;pointer-events:none}
 .guia[hidden]{display:none}
@@ -254,7 +328,8 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .tema-i{display:contents}
 .chip-n{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .4em;border-radius:var(--r-pill);background:var(--tinta);color:var(--papel);font-size:var(--fs-xs);font-weight:600}
 .chip-n[hidden]{display:none}
-.guia[data-en="indice"] #saltar,.guia[data-en="indice"] .miga{display:none}
+.guia[data-en="indice"] #saltar,.guia[data-en="indice"] .miga,.guia[data-en="fin"] #saltar{display:none}
+.son-i{display:contents}
 #abrir-buscar{display:none}
 .chip-p.destacado{background:var(--tinta);color:var(--papel);box-shadow:0 2px 10px rgb(0 0 0 / .28)}
 
@@ -380,14 +455,7 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
 @media (max-width:420px){ .rol{grid-template-columns:1fr} .rol-m{min-height:96px} }
 .d-scroll .nota{margin-top:16px;font-size:var(--fs-xs);line-height:1.5;color:var(--tinta-3);max-width:46ch}
 
-/* ---------- Acerca y avisos ---------- */
-dialog.acerca{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;background:var(--papel);color:var(--tinta);box-shadow:0 20px 60px rgb(0 0 0 / .35)}
-dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
-.a-in{display:flex;flex-direction:column;gap:14px;padding:32px clamp(20px,4vw,40px)}
-.a-titulo{font:500 var(--fs-2xl)/1.15 var(--f);color:var(--tinta-2)}
-.a-in p{font-size:var(--fs-s);color:var(--tinta-2)}
-.a-in .a-v{color:var(--tinta-3)}
-.a-in .btn{align-self:flex-start;margin-top:6px}
+/* ---------- Avisos ---------- */
 .toast{position:fixed;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 22px) 50%;transform:translateX(-50%);z-index:60;margin:0;border:0;width:max-content;height:auto;max-width:calc(100vw - 32px);padding:11px 20px;border-radius:var(--r-pill);background:var(--tinta);color:var(--papel);font-size:var(--fs-s);line-height:1.35;text-align:center;overflow:visible}
 
 @media (forced-colors:active){
@@ -411,7 +479,10 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
   .cap-centro{width:84vw}
   .cap-hoja.izq{left:0;right:16px}
   .cap-hoja.biombo{top:11%;height:45%;right:16px}
-  .cap-hoja.carta{top:11%;height:45%;left:16px;right:16px}
+  .pila{top:36%;width:min(62vw,38vh)}
+  .sobre{width:min(70vw,40vh)}
+  .fin-txt{top:calc(38% + min(35vw,20vh) + 28px)}
+  .pl-cara{--corre:18px}
   .cap-pie.izq{left:16px;right:16px}
   /* el índice: arriba, la etiqueta, «Ver por», tomo y buscador; lo único fijo son las pestañas, en una fila */
   .ind-barra{position:relative;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 12px}
@@ -476,15 +547,11 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
   /* textos de la introducción: entran con un leve desenfoque */
   [data-desde]{transition:opacity .78s var(--lenta),transform .9s var(--lenta),filter .78s var(--lenta)}
   [data-desde]:not([data-on]){filter:blur(8px)}
-  .cap-hoja{transition:transform .54s var(--lenta)}
-  #cap3 .capa{transition:transform .48s var(--lenta)}
-  .biombo .pl,.ct-sup,.ct-inf{transition:transform .3s cubic-bezier(.3,.7,.3,1)}
-  .pl-cara::after,.ct-cara::after{transition:opacity .3s linear}
   :root[data-vt="tema"]::view-transition-old(root){animation:none}
   :root[data-vt="tema"]::view-transition-new(root){animation:tema-abre .5s cubic-bezier(.6,0,.3,1)}
   @keyframes tema-abre{from{clip-path:circle(0 at var(--tx,50%) var(--ty,50%))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,50%))}}
-  [data-escena="color"]{transition:transform .54s var(--lenta)}
   .cap-baja{transition:opacity .6s var(--lenta)}
+  .luz{transition:opacity .8s var(--lenta)}
   .cap-baja[data-on] .cap-linea::after{animation:linea 2.4s cubic-bezier(.65,0,.35,1) infinite}
   @keyframes linea{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
   /* detalle: la hoja entra de lado (de abajo en celular) y sus colores, uno tras otro */
@@ -526,6 +593,15 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
   .opciones button:active,.btn:active,.chip-p:not(.ori):active,.tarjeta:active .t-papel{transform:scale(.97)}
   /* tarjetas: al pasar encima, sus hojas se levantan (la de arriba es la que más) */
   .t-papel{transition:transform .25s var(--resp),box-shadow .25s var(--resp)}
+  /* al bajar por el índice, cada tarjeta se asienta como una hoja que cae: llega un poco girada y alta, con la sombra
+     corta, y se acuesta mientras entra en pantalla. Lo mueve el scroll (lo corre el compositor, sin JavaScript), así que
+     sigue a la mano: si se sube, vuelve a levantarse. En la pantalla del principio ya están acostadas. */
+  @supports (animation-timeline: view()){
+    .tarjeta{animation:asienta linear both;animation-timeline:view();animation-range:entry 5% entry 85%}
+    @keyframes asienta{from{transform:translateY(26px) rotate(calc(var(--g,1) * -1.6deg)) scale(.965);opacity:.4}}
+    .tarjetas li:nth-child(2n) .tarjeta{--g:-1}
+    .tarjetas li:nth-child(3n) .tarjeta{--g:.5}
+  }
   .t-papel .capa{transition:transform .32s var(--resp)}
   .miga{transition:background-color .4s var(--resp),color .4s var(--resp)}
   .hola{transition:opacity .66s var(--lenta)}
@@ -535,13 +611,6 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
   @keyframes aparece{from{opacity:0;transform:translateY(8px)}}
   .toast{animation:aparece .22s var(--resp)}
   .toast.out{opacity:0;transition:opacity .2s var(--resp)}
-  /* el acerca se abre y se cierra con un fundido */
-  dialog.acerca{opacity:0;transform:translateY(16px) scale(.985);transition:opacity .25s var(--resp),transform .35s var(--resp),overlay .35s allow-discrete,display .35s allow-discrete}
-  dialog.acerca[open]{opacity:1;transform:none}
-  @starting-style{dialog.acerca[open]{opacity:0;transform:translateY(16px) scale(.985)}}
-  dialog.acerca::backdrop{background:rgb(0 0 0 / 0);transition:background-color .3s var(--resp),overlay .35s allow-discrete,display .35s allow-discrete}
-  dialog.acerca[open]::backdrop{background:rgb(0 0 0 / .45)}
-  @starting-style{dialog.acerca[open]::backdrop{background:rgb(0 0 0 / 0)}}
   /* View Transitions: la tarjeta que se agranda hasta el detalle, las tarjetas que vuelan al reordenar y el resto, fundido.
      La barra del índice tiene nombre propio: no se funde al reordenar, así se ven sus piezas de origami. */
   :root:not([data-vt]) .ind-barra{view-transition-name:barra}
@@ -598,7 +667,9 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
 }
 @media (prefers-reduced-motion: reduce){
   [data-desde]:not([data-on]){opacity:1;transform:none;filter:none}
-  .cap-hoja,#cap3 .capa{transform:none}
+  .cap-hoja{transform:none}
+  .cap-texto,#cap3 .cap-texto{transform:rotate(-.5deg)}
+  .luz{display:none}
   [data-escena="color"]{transform:scale(.571429)}
   .ori::after{transition:none}
 }
@@ -626,13 +697,30 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
       <h2 class="oculto" id="cap2-h">Capítulo 2: Forma</h2>
       <p class="cap-txt cap-pie"><span data-desde=".18">Cuadros y círculos,</span> <span data-desde=".42">cortados en papel.</span><small data-desde=".64">Trece motivos: seis propios y siete clásicos de Japón, como el seigaiha (<span lang="ja">青海波</span>, olas), el kikkō (<span lang="ja">亀甲</span>, caparazón de tortuga) y el shippō (<span lang="ja">七宝</span>, siete tesoros).</small></p>
     </div>
+    <div class="cap-pista" aria-hidden="true"></div>
+    <!-- Lo que antes estaba en «Acerca», en una hoja de papel que sube sobre la escena -->
+    <article class="cap-texto grano" aria-labelledby="cap2-t">
+      <p class="ct-eti">El libro</p>
+      <h3 class="ct-tit" id="cap2-t">Sanzo Wada, <i lang="ja-Latn">Haishoku Sōkan</i></h3>
+      <p>Sanzo Wada (1883–1967), pintor y diseñador de vestuario, publicó el <i lang="ja-Latn">Haishoku Sōkan</i> (<span lang="ja">配色総鑑</span>) en seis tomos entre 1933 y 1934. La editorial Seigensha lo reeditó como <i lang="en">A Dictionary of Color Combinations</i>, con 348 combinaciones de 2, 3 y 4 colores; aquí están esas y las 233 del tomo II: <span id="dato-n">581</span> en total.</p>
+      <p>Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
+    </article>
   </section>
   <section class="cap" id="cap3" data-cap="3" data-nombre="Capas" aria-labelledby="cap3-h">
     <div class="cap-escena">
-      <div class="cap-hoja izq carta" data-escena="capas" aria-hidden="true"></div>
+      <div class="pila" data-escena="capas" aria-hidden="true"><div class="pila-3d"></div></div>
       <h2 class="oculto" id="cap3-h">Capítulo 3: Capas</h2>
-      <p class="cap-txt cap-pie izq"><span data-desde=".16">Una hoja sobre otra,</span> <span data-desde=".38">y por sus huecos, los demás colores.</span><small data-desde=".6">La hoja de arriba lleva el primer color del libro; debajo va una hoja por cada color de la combinación.</small></p>
+      <p class="cap-txt cap-pie izq"><span data-desde=".12">Una hoja sobre otra,</span> <span data-desde=".3">y por sus huecos, los demás colores.</span><small data-desde=".48">Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y debajo va una hoja por cada color de la combinación.</small></p>
     </div>
+    <div class="cap-pista" aria-hidden="true"></div>
+    <article class="cap-texto grano" aria-labelledby="cap3-t">
+      <p class="ct-eti">Los datos</p>
+      <h3 class="ct-tit" id="cap3-t">De dónde vienen</h3>
+      <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas.</p>
+      <p>El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
+      <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
+      <p class="a-v">Versión 30, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+    </article>
   </section>
 
   <!-- Índice dinámico: agrupar, filtrar y buscar; las 581 como tarjetas de papel calado -->
@@ -662,9 +750,22 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
     <div class="grupos" id="grupos"></div>
     <div class="vacio" id="vacio" hidden><p>Ninguna combinación con esa búsqueda.</p><button class="btn" id="limpiar">Quitar los filtros</button></div>
   </section>
+
+  <!-- Final: el papel del día se cierra como un sobre y repite la frase del principio -->
+  <section class="cap fin" id="fin" data-cap="fin" data-nombre="Fin" aria-labelledby="fin-h">
+    <div class="cap-escena">
+      <div class="sobre" data-escena="fin" aria-hidden="true"></div>
+      <div class="fin-txt">
+        <h2 class="fin-h" id="fin-h"><span lang="ja">配色総鑑</span> <span class="oculto">Fin</span></h2>
+        <p class="cap-txt"><span data-desde=".55">Un color, junto a otro,</span> <span data-desde=".7">y otro más.</span></p>
+        <p class="fin-acc" data-desde=".8"><button class="chip-p" id="volver"><span data-ico="up"></span><span>Volver al principio</span></button></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- Lo que acompaña al recorrido: dónde estás (arriba) y qué puedes hacer (abajo) -->
+<div class="luz" id="luz" aria-hidden="true"></div>
 <div class="guia" id="guia">
   <button class="miga" id="miga"><span class="miga-w">Wada</span><span class="miga-p" aria-hidden="true">·</span><span id="miga-t"></span></button>
   <nav class="acc" aria-label="Acciones">
@@ -672,7 +773,7 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
     <button class="chip-p" id="abrir-buscar"><span data-ico="search"></span><span>Buscar</span></button>
     <button class="chip-p solo-icono" id="tema" aria-label="Cambiar a modo oscuro"><span class="tema-i"></span><span class="chip-t">Modo oscuro</span></button>
     <button class="chip-p solo-icono" id="azar" aria-label="Al azar"><span data-ico="dado"></span><span class="chip-t">Al azar</span></button>
-    <button class="chip-p solo-icono" id="acerca-b" aria-label="Acerca de los datos"><span data-ico="info"></span><span class="chip-t">Acerca</span></button>
+    <button class="chip-p solo-icono" id="sonido" aria-pressed="false" aria-label="Sonido"><span class="son-i"></span><span class="chip-t">Sonido</span></button>
   </nav>
 </div>
 
@@ -726,19 +827,6 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
       <p class="nota">Los HEX vienen de tintas CMYK impresas: en pantalla son una aproximación. Para imprimir, usa el CMYK.</p>
       <p class="oculto" id="d-anuncio" role="status"></p>
     </div>
-  </div>
-</dialog>
-
-<dialog class="acerca" id="acerca" aria-labelledby="a-titulo">
-  <div class="a-in">
-    <h2 class="a-titulo" id="a-titulo">Acerca de los datos</h2>
-    <p>Sanzo Wada (1883–1967), pintor y diseñador de vestuario, publicó el <i lang="ja-Latn">Haishoku Sōkan</i> (<span lang="ja">配色総鑑</span>) en seis tomos entre 1933 y 1934. La editorial Seigensha lo reeditó como <i lang="en">A Dictionary of Color Combinations</i>, con 348 combinaciones de 2, 3 y 4 colores; aquí están esas y las 233 del tomo II: <span id="dato-n">581</span> en total.</p>
-    <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas. El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
-    <p>Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y por sus huecos aparecen los demás, uno por hoja. Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
-    <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
-    <p><button class="enlace" id="ver-intro">Volver a ver la introducción</button></p>
-    <p class="a-v">Versión 29, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
-    <button class="btn" id="acerca-c">Cerrar</button>
   </div>
 </dialog>
 
@@ -1008,6 +1096,12 @@ const svgPapel = (defs, capas, o) => `<svg class="papel${o.clase ? ' ' + o.clase
 // o = {celda (px), anim (bool), clase, motivo, hojas (colores), x e y (dónde empieza la celda, para centrar una ventana),
 //      sobra {x, y}: % que el papel sale por la izquierda y por arriba (6; más si sus hojas se corren mucho, como en la
 //      carta; por la derecha y por abajo siempre 6). Solo lo necesario: sus sombras se calculan sobre toda esa área.}
+// Cada hoja del papel en su propio SVG (de abajo hacia arriba): así cada una va en su capa y se mueve sola,
+// sin volver a pintarse. Las sombras de cada hoja van en su SVG, sobre las de abajo.
+function papelHojas(c, o = {}){
+  const pp = partesPapel(c, o);
+  return pp.hojas.map(h => svgPapel(pp.filtro + h.defs, h.capa, o));
+}
 function papelSVG(c, o = {}){
   const pp = partesPapel(c, o);
   return svgPapel(pp.filtro + pp.hojas.map(x => x.defs).join(''), pp.hojas.map(x => x.capa).join(''), o);
@@ -1274,27 +1368,39 @@ function escenas(){
   const c1 = Math.round(Math.min(W * 0.92, H * 1.05)), Z = 1.75, cz = Math.round(c1 * Z);
   document.querySelector('[data-escena="color"]').innerHTML = papelSVG(HOY, {motivo:'marco', celda:cz, x:Math.round(W * Z / 2 - cz / 2), y:Math.round(H * Z / 2 - cz / 2)});
   fondo('#cap1', hojas[L]);
-  // 2 · Forma: un biombo (byōbu) de hojas de papel calado, plegado en zigzag, que se abre al bajar. Cada hoja
-  // dibuja su parte del patrón (corrido con x), así al abrirse el patrón queda continuo de una a otra.
+  // 2 · Forma: un biombo (byōbu) de hojas de papel calado, plegado en zigzag, que se abre al bajar. Cada hoja del
+  // biombo dibuja su parte del patrón (corrido con x) y cada hoja del papel va en su propia capa: mientras el biombo
+  // se abre, las hojas se deslizan hasta quedar en su lugar y el patrón se arma; abierto, cada una sigue al puntero
+  // a distinta distancia. El papel sobra por la izquierda lo que se corren las hojas.
   const bi = document.querySelector('#cap2 .biombo'), N = cel ? 3 : 4, pw = bi.offsetWidth / N;
-  const panel = i => `<div class="pl${i % 2 ? ' impar' : ''}"><div class="pl-cara">${papelSVG(HOY, {motivo:'lunas', celda: cel ? 110 : 150, x: -Math.round(i * pw)})}</div>${i < N - 1 ? panel(i + 1) : ''}</div>`;
+  const hojas2 = i => papelHojas(HOY, {motivo:'lunas', celda: cel ? 110 : 150, x: -Math.round(i * pw), sobra:{x: 44, y: 8}})
+    .map((s, k, arr) => `<div class="hj" style="--d:${arr.length - 1 - k}">${s}</div>`).join('');
+  const panel = i => `<div class="pl${i % 2 ? ' impar' : ''}"><div class="pl-cara">${hojas2(i)}</div>${i < N - 1 ? panel(i + 1) : ''}</div>`;
   bi.style.setProperty('--n', N); bi.innerHTML = panel(0);
   fondo('#cap2', hojas[1]);
-  // 3 · Capas: una carta doblada en tres que se desdobla (primero la solapa de arriba, luego la de abajo); ya
-  // abierta, sus hojas se separan y se vuelven a juntar. El dorso de las solapas es la hoja de abajo.
-  // la solapa de arriba mide 90 % (ver .ct-sup): su patrón empieza más abajo para seguir continuo con el medio.
-  // Sus hojas se corren hacia abajo y a la derecha hasta ~66 y ~46 px en franjas de ~130 de alto: el papel sobra por arriba
-  // (62 %) y por la izquierda (lo justo según el ancho) para no dejar huecos en los dobleces.
-  const ca = document.querySelector('#cap3 .carta'), ph = ca.offsetHeight / 3, hs = ph * .9;
-  const cara = y => `<div class="ct-cara">${papelSVG(HOY, {motivo:'ventana', celda: cel ? 120 : 190, y: -Math.round(y), sobra: {x: Math.ceil(5000 / ca.offsetWidth) + 2, y: 62}})}</div>`;
-  ca.innerHTML = `<div class="ct ct-medio">${cara(ph)}</div><div class="ct ct-inf">${cara(2 * ph)}<div class="ct-dorso"></div></div><div class="ct ct-sup">${cara(ph - hs)}<div class="ct-dorso"></div></div>`;
-  ca.style.setProperty('--dorso', hojas[L]);
-  fondo('#cap3', hojas[2]);
+  // 3 · Capas: la combinación como una pila de hojas que se inclina en perspectiva y se separa (vista despiezada);
+  // cada hoja proyecta su sombra sobre la de abajo, más lejos y más clara mientras más se separan. Luego se juntan.
+  const pi = document.querySelector('#cap3 .pila-3d'), lado = pi.offsetWidth, cs = papelHojas(HOY, {celda: Math.round(lado / (cel ? 2.1 : 2.4))});
+  pi.style.setProperty('--L', cs.length - 1);
+  pi.innerHTML = cs.map((s, k) => { const d = cs.length - 1 - k; return (d < cs.length - 1 ? `<div class="p3-sombra" style="--d:${d}">${s}</div>` : '') + `<div class="p3" style="--d:${d}">${s}</div>`; }).join('');
+  // el fondo es papel claro teñido: con un color de la combinación, la hoja de ese color se perdería en él
+  const mezcla = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+  fondo('#cap3', mezcla('#efeeea', hojasDe(HOY).map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0].hex, .3));
+  // Final: el papel del día se cierra como un sobre de cuatro solapas, cada una de un color de la combinación
+  const so = document.querySelector('#fin .sobre'), lsob = so.offsetWidth, idsF = [...new Set(HOY.ids)];
+  so.innerHTML = `<div class="so-base">${papelSVG(HOY, {celda: Math.round(lsob / 2.2)})}</div>` +
+    ['izq', 'der', 'inf', 'sup'].map((k, n) => { const c = COLORS[idsF[n % idsF.length]].hex; return `<div class="so-sol so-${k}" style="--c:${c}"><div class="so-cara"></div><div class="so-dorso"></div></div>`; }).join('');
+  fondo('#fin', hojas[L]);
+  // las hojas de texto de los capítulos 2 y 3 van en el papel del día, como el índice; la escena se vela al pasar
+  const claro0 = hojasDe(HOY).map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0].hex;
+  document.querySelectorAll('#cap2, #cap3').forEach(s => { s.style.setProperty('--tinte', claro0); const e = s.querySelector('.cap-escena'); if (!e.querySelector('.velo')) e.insertAdjacentHTML('beforeend', '<div class="velo" aria-hidden="true"></div>'); });
   // el índice sigue en el papel del día: su color más claro tiñe el fondo y el primero hace de canto
   const ids = hojasDe(HOY), claro = ids.map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0];
   const ind = $('indice'); ind.style.setProperty('--tinte', claro.hex); ind.style.setProperty('--canto-dia', COLORS[ids[0]].hex); ind.style.setProperty('--canto-t', tintaSobre(COLORS[ids[0]].hex));
 }
 escenas();
+$('cap2').dataset.golpes = '.42';
+$('fin').dataset.golpes = '.24 .36 .48 .6';
 let anchoEsc = innerWidth, altoEsc = innerHeight, tEsc;
 addEventListener('resize', () => { clearTimeout(tEsc); tEsc = setTimeout(() => { if (Math.abs(innerWidth - anchoEsc) > 40 || Math.abs(innerHeight - altoEsc) > 120){ anchoEsc = innerWidth; altoEsc = innerHeight; escenas(); } }, 200); });
 
@@ -1312,35 +1418,87 @@ $('miga').addEventListener('click', () => {
   scrollTo({top: scrollY + sig.getBoundingClientRect().top, behavior: MOV() ? 'smooth' : 'auto'});
 });
 const enIndice = () => $('indice').getBoundingClientRect().top <= innerHeight * 0.5;
-// En el índice la barra ya dice dónde se está; la miga solo se usa en la introducción
-function actualizarMiga(){ const en = enIndice() ? 'indice' : 'intro', antes = document.documentElement.dataset.en; $('guia').dataset.en = en; document.documentElement.dataset.en = en; if (en === 'indice' && antes !== 'indice') desplegarOrigami(); }
+const enFin = () => $('fin').getBoundingClientRect().top <= innerHeight * 0.5;
+const zona = () => enFin() ? 'fin' : enIndice() ? 'indice' : 'intro';
+// En el índice la barra ya dice dónde se está; la miga se usa en la introducción y en el final
+function actualizarMiga(){ const en = zona(), antes = document.documentElement.dataset.en; $('guia').dataset.en = en; document.documentElement.dataset.en = en; if (en === 'indice' && antes !== 'indice') desplegarOrigami(); }
 
-/* Dónde está la persona: la sección que cruza la mitad de la pantalla */
+/* Dónde está la persona y el avance de cada capítulo. El avance que se pinta no salta con la rueda: se acerca al
+   real con un resorte (~110 ms), como la cámara de la referencia; así cada hoja se mueve fluida aunque la rueda vaya
+   a saltos. Lo mismo el puntero (las hojas lo siguen a distinta distancia) y la luz que lo acompaña. */
 let SECCION = null;
+const CAPS = [...document.querySelectorAll('.cap[data-cap]')];
+const PUNT = {x:0, y:0, tx:0, ty:0, lx:innerWidth / 2, ly:innerHeight / 2, tlx:innerWidth / 2, tly:innerHeight / 2};
+let ultimoY = scrollY;
 function avance(){
   const H = innerHeight, mov = MOV();
-  // progreso de cada capítulo (0 al entrar, 1 al salir) y sus textos
-  document.querySelectorAll('.cap[data-cap]').forEach(s => {
-    const r = s.getBoundingClientRect();
+  // primero se lee todo (sin escribir nada entre lecturas, para no forzar el layout) y luego se escribe
+  const med = CAPS.map(s => { const pista = s.querySelector('.cap-pista'), tx = s.querySelector('.cap-texto'); return [s, s.getBoundingClientRect(), pista && pista.offsetHeight, tx && tx.getBoundingClientRect().top]; });
+  med.forEach(([s, r, pista, txTop]) => {
+    const e = s._e || (s._e = {p: null, q: 0, tp: 0, tq: 0});
     if (r.bottom < -H || r.top > 2 * H){ s.querySelectorAll('[data-hasta][data-on]').forEach(x => x.removeAttribute('data-on')); s.removeAttribute('data-vista'); return; }
-    const total = Math.max(1, r.height - H), p = Math.min(1, Math.max(0, -r.top / total));
-    s.style.setProperty('--p', mov ? p.toFixed(3) : 1);
+    const total = Math.max(1, pista || r.height - H), p = Math.min(1, Math.max(0, -r.top / total));
+    const golpes = (s.dataset.golpes || '').split(' ').filter(Boolean).map(Number);
+    if (mov && golpes.some(g => e.tp < g && p >= g)) SON.pliegue();
+    e.tp = mov ? p : 1; e.tq = mov && txTop != null ? Math.min(1, Math.max(0, (H - txTop) / (H * 0.8))) : 0;
+    if (e.p === null || !mov){ e.p = e.tp; e.q = e.tq; pintarCap(s); }
     s.toggleAttribute('data-vista', r.bottom > -H * 0.2 && r.top < H * 1.2);
     s.querySelectorAll('[data-desde]').forEach(t => t.toggleAttribute('data-on', !mov || p >= +t.dataset.desde));
     s.querySelectorAll('[data-hasta]').forEach(t => t.toggleAttribute('data-on', mov && p < +t.dataset.hasta));
-    if (s.id === 'cap3') s.style.setProperty('--sep', mov ? (Math.sin(p * Math.PI) * 22).toFixed(1) : 0);
   });
-  const sec = enIndice() ? 'indice' : [...document.querySelectorAll('.cap[data-cap]')].find(s => { const r = s.getBoundingClientRect(); return r.top <= H * 0.5 && r.bottom > H * 0.5; })?.id || 'cap1';
+  // el sonido del papel acompaña al movimiento en la introducción y en el final (más fuerte si se baja rápido)
+  const dy = Math.abs(scrollY - ultimoY); ultimoY = scrollY;
+  const z = zona();
+  if (z !== 'indice' && dy > 3) SON.papel(Math.min(1, dy / 160));
+  const sec = z === 'fin' ? 'fin' : z === 'indice' ? 'indice' : CAPS.find(s => { const r = s.getBoundingClientRect(); return r.top <= H * 0.5 && r.bottom > H * 0.5; })?.id || 'cap1';
   if (sec !== SECCION){
     SECCION = sec;
     actualizarMiga();
     if (sec === 'indice') marcarVisto();
+    else if (sec === 'fin') ponerMiga('Fin', getComputedStyle($('fin')).getPropertyValue('--fondo').trim());
     else { const s = $(sec); ponerMiga(`Capítulo ${s.dataset.cap}: ${s.dataset.nombre}`, getComputedStyle(s).getPropertyValue('--fondo').trim()); }
   }
+  pedirSuave();
 }
+function pintarCap(s){
+  const e = s._e;
+  if (e.ep !== e.p){ s.style.setProperty('--p', e.p.toFixed(4)); e.ep = e.p; }
+  if (e.eq !== e.q){ s.style.setProperty('--q', e.q.toFixed(4)); e.eq = e.q; }
+}
+let rafS = 0, tPrev = 0;
+function suavizar(t){
+  const dt = Math.min(64, tPrev ? t - tPrev : 16); tPrev = t;
+  const k = 1 - Math.exp(-dt / 110), kp = 1 - Math.exp(-dt / 160);
+  let vivo = false;
+  for (const s of CAPS){
+    const e = s._e; if (!e || e.p === null) continue;
+    for (const c of ['p', 'q']){
+      const obj = c === 'p' ? e.tp : e.tq;
+      if (Math.abs(obj - e[c]) < 0.0006) e[c] = obj; else { e[c] += (obj - e[c]) * k; vivo = true; }
+    }
+    pintarCap(s);
+  }
+  // el puntero: las hojas lo siguen con retraso; la luz va detrás de él
+  const P = PUNT;
+  P.x += (P.tx - P.x) * kp; P.y += (P.ty - P.y) * kp; P.lx += (P.tlx - P.lx) * kp; P.ly += (P.tly - P.ly) * kp;
+  if (Math.abs(P.tx - P.x) + Math.abs(P.ty - P.y) > 0.002 || Math.abs(P.tlx - P.lx) + Math.abs(P.tly - P.ly) > 0.5){
+    vivo = true;
+    for (const s of CAPS) if (s.hasAttribute('data-vista')){ s.style.setProperty('--mx', P.x.toFixed(3)); s.style.setProperty('--my', P.y.toFixed(3)); }
+    $('luz').style.transform = `translate3d(${P.lx.toFixed(1)}px, ${P.ly.toFixed(1)}px, 0)`;
+  }
+  rafS = vivo ? requestAnimationFrame(suavizar) : 0;
+  if (!vivo) tPrev = 0;
+}
+function pedirSuave(){ if (!rafS) rafS = requestAnimationFrame(suavizar); }
 let rafAv = 0;
 addEventListener('scroll', () => { if (!rafAv) rafAv = requestAnimationFrame(() => { rafAv = 0; avance(); }); }, {passive:true});
 addEventListener('resize', () => requestAnimationFrame(avance));
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !MOV()) return;
+  PUNT.tx = e.clientX / innerWidth * 2 - 1; PUNT.ty = e.clientY / innerHeight * 2 - 1; PUNT.tlx = e.clientX; PUNT.tly = e.clientY;
+  $('luz').setAttribute('data-on', ''); pedirSuave();
+}, {passive:true});
+document.documentElement.addEventListener('pointerleave', () => $('luz').removeAttribute('data-on'));
 
 /* Ir al índice (saltando la introducción) o volver a ver la introducción */
 function irAIndice(e, sinFoco){
@@ -1350,7 +1508,7 @@ function irAIndice(e, sinFoco){
   if (!sinFoco) setTimeout(() => $('ind-h').focus({preventScroll:true}), MOV() ? 550 : 0);
 }
 $('saltar').addEventListener('click', irAIndice);
-$('ver-intro').addEventListener('click', () => { $('acerca').close(); scrollTo({top:0, behavior:'auto'}); });
+$('volver').addEventListener('click', () => { scrollTo({top:0, behavior: MOV() ? 'smooth' : 'auto'}); SON.pliegue(); });
 // «Buscar» (en celular, cuando la barra del índice quedó arriba): lleva al buscador
 function irABuscar(){
   if (!enIndice()) irAIndice(null, true);
@@ -1798,6 +1956,74 @@ if ('EyeDropper' in window){
     catch (e){ if (e && e.name !== 'AbortError') toast('El cuentagotas no está disponible aquí'); }
   });
 }
+/* ---------- Sonido ----------
+   Como la referencia (roce al pasar, toque al elegir, papel que se mueve, un golpe al terminar un pliegue), pero
+   sintetizado con Web Audio a partir de ruido filtrado: sin archivos. Cada sonido varía un poco (tono, filtro y
+   duración) para que no se repita igual, como las variantes a–e de la referencia. Empieza apagado; el botón lo
+   enciende y se recuerda. Nada suena antes de que la persona lo pida. */
+const SON = (() => {
+  const CLAVE = 'wada-sonido';
+  let on = false, ctx = null, ruido = null, salida = null, ultimo = {};
+  try { on = localStorage.getItem(CLAVE) === '1'; } catch(e){}
+  function audio(){
+    if (!ctx){
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      ctx = new A();
+      const n = ctx.sampleRate; ruido = ctx.createBuffer(1, n, n);
+      const d = ruido.getChannelData(0); let b = 0;
+      // ruido algo rosado: más suave que el blanco, más parecido al papel
+      for (let i = 0; i < n; i++){ b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 6 + (Math.random() * 2 - 1) * 0.25; }
+      salida = ctx.createGain(); salida.gain.value = 0.9; salida.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  const azar = (a, b) => a + Math.random() * (b - a);
+  // un soplo de ruido filtrado con su envolvente
+  function soplo({dur = .12, f = 2600, q = .9, vol = .08, tipo = 'bandpass', ataque = .006, barrido = 1} = {}){
+    const a = audio(); if (!a) return;
+    const t = a.currentTime, s = a.createBufferSource(), fi = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = ruido; s.playbackRate.value = azar(.85, 1.15);
+    fi.type = tipo; fi.Q.value = q; fi.frequency.setValueAtTime(f * azar(.85, 1.15), t); fi.frequency.exponentialRampToValueAtTime(Math.max(80, f * barrido), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + ataque); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fi).connect(g).connect(salida); s.start(t, azar(0, .6)); s.stop(t + dur + .05);
+  }
+  // un golpe grave y corto: el papel que se asienta
+  function golpe(vol = .05){
+    const a = audio(); if (!a) return;
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(azar(150, 190), t); o.frequency.exponentialRampToValueAtTime(70, t + .12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(0.0001, t + .16);
+    o.connect(g).connect(salida); o.start(t); o.stop(t + .2);
+  }
+  const espera = (k, ms) => { const n = performance.now(); if (n - (ultimo[k] || 0) < ms) return true; ultimo[k] = n; return false; };
+  const api = {
+    get on(){ return on; },
+    poner(v){ on = !!v; try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch(e){} if (on){ soplo({dur:.32, f:1800, q:.6, vol:.09, barrido:.5}); setTimeout(() => golpe(.06), 120); } },
+    roce(){ if (!on || espera('roce', 70)) return; soplo({dur:.05, f:5200, tipo:'highpass', q:.5, vol:.012}); },
+    toque(){ if (!on || espera('toque', 40)) return; soplo({dur:.07, f:azar(2600, 3600), q:1.4, vol:.07}); golpe(.035); },
+    papel(int = .5){ if (!on || espera('papel', 110)) return; soplo({dur:azar(.16, .26), f:azar(1500, 2600), q:.7, vol:.015 + .05 * int, ataque:.03, barrido:azar(.6, 1.4)}); },
+    pliegue(){ if (!on || espera('pliegue', 120)) return; soplo({dur:.09, f:4200, q:2.2, vol:.06, barrido:.6}); golpe(.05); }
+  };
+  return api;
+})();
+// el botón: un altavoz que dice si está encendido
+const ICO_SON = {
+  on: '<svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>',
+  off: '<svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/><path d="M16 10l4 4m0 -4l-4 4"/></svg>'
+};
+function pintarSonido(){
+  const b = $('sonido');
+  b.querySelector('.son-i').innerHTML = SON.on ? ICO_SON.on : ICO_SON.off;
+  b.setAttribute('aria-pressed', SON.on ? 'true' : 'false');
+  b.querySelector('.chip-t').textContent = SON.on ? 'Sonido encendido' : 'Sonido apagado';
+  b.setAttribute('aria-label', 'Sonido'); b.title = SON.on ? 'Apagar el sonido' : 'Encender el sonido';
+}
+pintarSonido();
+$('sonido').addEventListener('click', () => { SON.poner(!SON.on); pintarSonido(); toast(SON.on ? 'Sonido encendido' : 'Sonido apagado'); });
+// roce al pasar sobre lo que se puede tocar (solo con ratón) y toque al elegirlo
+document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('button, a, .tarjeta, [data-abrir]')) SON.roce(); }, {passive:true});
+document.addEventListener('click', e => { if (e.target.closest('button:not(#sonido), a, .tarjeta, [data-abrir]')) SON.toque(); }, true);
 /* ---------- Clics globales, atajos y arranque ---------- */
 // Lo que se copió responde: la muestra de color late y el botón de copiar muestra una palomita un momento
 function copiado(el){
@@ -1810,8 +2036,6 @@ document.addEventListener('click', e => {
   const cp = e.target.closest('[data-copia]');
   if (cp){ copy(cp.dataset.copia, cp.dataset.msg || 'Copiado'); copiado(cp); return; }
 });
-$('acerca-b').addEventListener('click', () => $('acerca').showModal());
-$('acerca-c').addEventListener('click', () => $('acerca').close());
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !e.target.matches('input, textarea') && !document.querySelector('dialog[open]')){ e.preventDefault(); irABuscar(); }
 });
