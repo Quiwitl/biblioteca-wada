@@ -1374,7 +1374,8 @@ const formatos = {
 };
 // dentro de claude.ai la página vive en un marco de otro dominio: el enlace que sirve es el del artefacto
 const ENLACE = 'https://claude.ai/artifact/B5LyAmTDkfUhoTTMfxBjGf';
-const EN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+// la propia dirección sirve en GitHub Pages y en local; en cualquier otro lado (el marco de claude.ai), la del artefacto
+const EN_CLAUDE = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(location.hostname);
 const enlaceDe = k => (EN_CLAUDE ? ENLACE : location.href.split('#')[0]) + '#c' + k;
 // el papel como archivo: un SVG del tamaño pedido, con los mismos patrones y sombras
 function svgArchivo(c, w, h){
