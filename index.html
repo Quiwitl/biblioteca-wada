@@ -2,7 +2,7 @@
 <title>Biblioteca Sanzo Wada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Biblioteca Sanzo Wada · versión 28
+/* Biblioteca Sanzo Wada · versión 28.1
    Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
    tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
    Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
@@ -87,7 +87,8 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 [data-desde]{transition:opacity .5s var(--suave),transform .6s var(--suave)}
 [data-desde]:not([data-on]){opacity:0;transform:translateY(10px)}
 /* 1 · el título en una ventana enorme; la cámara se aleja y aparece el texto */
-[data-escena="color"]{transform:scale(calc(1.75 - .75 * var(--p,1)));transform-origin:50% 50%}
+/* la escena mide 1.75 veces la pantalla y se achica de 1 a 1/1.75 (escala ≤ 1: se pinta una vez y la GPU solo la escala) */
+[data-escena="color"]{inset:-37.5%;transform:scale(calc(1 - .428571 * var(--p,1)));transform-origin:50% 50%;will-change:transform}
 .cap-centro{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(30em,78vw);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--fondo-t)}
 .cap-sup{font-size:var(--fs-s);line-height:1.45}
 .cap-titulo{font:500 clamp(2rem,4.4vw,3.25rem)/1.1 var(--f);letter-spacing:-.01em}
@@ -578,7 +579,8 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
 }
 @media (prefers-reduced-motion: reduce){
   [data-desde]:not([data-on]){opacity:1;transform:none;filter:none}
-  [data-escena="color"],.cap-hoja,#cap3 .capa{transform:none}
+  .cap-hoja,#cap3 .capa{transform:none}
+  [data-escena="color"]{transform:scale(.571429)}
   .ori::after{transition:none}
 }
 </style>
@@ -716,7 +718,7 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
     <p>Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y por sus huecos aparecen los demás, uno por hoja. Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
     <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
     <p><button class="enlace" id="ver-intro">Volver a ver la introducción</button></p>
-    <p class="a-v">Versión 28, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+    <p class="a-v">Versión 28.1, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
     <button class="btn" id="acerca-c">Cerrar</button>
   </div>
 </dialog>
@@ -1244,9 +1246,12 @@ if (VISTO) $('saltar').classList.add('destacado');
 function escenas(){
   const W = innerWidth, H = innerHeight, hojas = hojasDe(HOY).map(i => COLORS[i].hex), L = hojas.length - 1, cel = W < 760;
   const fondo = (sel, hex) => { const e = document.querySelector(sel); e.style.setProperty('--fondo', hex); e.style.setProperty('--fondo-t', tintaSobre(hex)); };
-  // 1 · Color: una ventana enorme con marcos escalonados; el título y el texto van en su centro, sobre la hoja de abajo
-  const c1 = Math.round(Math.min(W * 0.92, H * 1.05));
-  document.querySelector('[data-escena="color"]').innerHTML = papelSVG(HOY, {motivo:'marco', celda:c1, x:Math.round(W / 2 - c1 / 2), y:Math.round(H / 2 - c1 / 2)});
+  // 1 · Color: una ventana enorme con marcos escalonados; el título y el texto van en su centro, sobre la hoja de abajo.
+  // La escena se dibuja ya a su tamaño más grande (Z veces la pantalla) y al bajar solo se achica (escala ≤ 1, en su
+  // propia capa): así la GPU pinta sus tres sombras una sola vez. Antes se agrandaba hasta 1.75 y Chrome volvía a
+  // pintar las sombras a pantalla completa con cada cambio de escala (cuadros de hasta 70 ms: el «a veces se traba»).
+  const c1 = Math.round(Math.min(W * 0.92, H * 1.05)), Z = 1.75, cz = Math.round(c1 * Z);
+  document.querySelector('[data-escena="color"]').innerHTML = papelSVG(HOY, {motivo:'marco', celda:cz, x:Math.round(W * Z / 2 - cz / 2), y:Math.round(H * Z / 2 - cz / 2)});
   fondo('#cap1', hojas[L]);
   // 2 · Forma: un biombo (byōbu) de hojas de papel calado, plegado en zigzag, que se abre al bajar. Cada hoja
   // dibuja su parte del patrón (corrido con x), así al abrirse el patrón queda continuo de una a otra.
