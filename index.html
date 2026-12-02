@@ -2,7 +2,7 @@
 <title>Biblioteca Sanzo Wada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Biblioteca Sanzo Wada · versión 30
+/* Biblioteca Sanzo Wada · versión 31
    Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
    tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
    Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
@@ -79,7 +79,10 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 /* clip (no hidden): recorta lo que se sale de lado sin romper lo fijo; en celular, un papel girado que se sale
    agrandaba la pantalla y cortaba la barra de abajo */
 .cap{overflow-x:clip;position:relative;height:230vh;background:var(--fondo,var(--papel));color:var(--fondo-t,var(--tinta))}
-#cap1{height:260vh}
+#cap1{height:360vh}
+/* Cada capítulo se tiende sobre el anterior como otra hoja de papel, con su sombra (como la referencia, donde una
+   hoja entra sobre la otra): sube 100svh sobre la última pantalla del anterior, que se queda fija debajo. */
+#cap2,#cap3,#indice{margin-top:-100vh;margin-top:-100svh;box-shadow:0 -18px 40px -14px rgb(0 0 0 / .42),0 -2px 3px rgb(0 0 0 / .12)}
 #cap2{height:200vh}
 .cap-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .cap-papel{position:absolute;inset:0}
@@ -120,10 +123,10 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .biombo .pl .pl .pl{transform:rotateY(calc(var(--a) * 2))}
 .biombo .pl .pl .pl .pl{transform:rotateY(calc(var(--a) * -2))}
 .pl-cara{position:absolute;inset:0;overflow:hidden}
-/* cada hoja del papel en su capa: mientras el biombo se abre se deslizan hasta su lugar (--v), y abierto siguen al
-   puntero, la de arriba más (como si estuviera más cerca) */
+/* cada hoja del papel en su capa: siguen al puntero, la de arriba más (como si estuviera más cerca). Todos los paneles
+   se mueven igual, así el patrón sigue entero de un panel a otro (deslizarlas por panel dejaba líneas en los dobleces) */
 .pl-cara .hj{position:absolute;inset:0;will-change:transform;
-  transform:translate3d(calc((1 - var(--v,1)) * var(--d) * var(--corre,30px) + var(--mx,0) * (4 - var(--d)) * 2.5px),calc(var(--my,0) * (4 - var(--d)) * 2.5px),0)}
+  transform:translate3d(calc(var(--mx,0) * (4 - var(--d)) * 2.5px),calc(var(--my,0) * (4 - var(--d)) * 2.5px),0)}
 .pl-cara .hj svg{display:block}
 /* la luz viene de la izquierda: las hojas pares la miran (claras, con el valle oscuro a su derecha), las impares le
    dan la espalda (oscuras, más hondas junto al valle); la fuerza sigue al pliegue */
@@ -131,8 +134,8 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .pl-cara::after{background:linear-gradient(90deg,rgb(255 255 255 / .3),rgb(255 255 255 / .06) 55%,rgb(0 0 0 / .2));opacity:sin(var(--a))}
 .pl.impar > .pl-cara::after{background:linear-gradient(90deg,rgb(0 0 0 / .55),rgb(0 0 0 / .3) 60%,rgb(0 0 0 / .16));opacity:sin(var(--a))}
 /* los dobleces quedan marcados aunque el biombo esté abierto: valle oscuro, cresta clara */
-.pl.impar > .pl-cara::before{box-shadow:inset 1.5px 0 0 rgb(0 0 0 / .2),inset 8px 0 9px -7px rgb(0 0 0 / .22)}
-.pl .pl:not(.impar) > .pl-cara::before{box-shadow:inset 1px 0 0 rgb(255 255 255 / .3),inset 6px 0 8px -6px rgb(255 255 255 / .16)}
+.pl.impar > .pl-cara::before{box-shadow:inset 1.5px 0 0 rgb(0 0 0 / .2),inset 8px 0 9px -7px rgb(0 0 0 / .22);opacity:min(1, calc(sin(var(--a)) * 2.2))}
+.pl .pl:not(.impar) > .pl-cara::before{box-shadow:inset 1px 0 0 rgb(255 255 255 / .3),inset 6px 0 8px -6px rgb(255 255 255 / .16);opacity:min(1, calc(sin(var(--a)) * 2.2))}
 /* 3 · la pila: la combinación del día, con cada hoja en su plano. Se inclina en perspectiva y se separa (vista
    despiezada); cada hoja deja su sombra sobre la de abajo, más lejos y más clara mientras más se separan. Al final
    se vuelven a juntar y la pila queda plana. --sep sube de .05 a .35 del capítulo y baja de .7 a 1. */
@@ -143,6 +146,9 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 /* la sombra de la pila sobre la mesa */
 .pila-3d::before{content:"";position:absolute;inset:0;transform:translateZ(-1px);box-shadow:0 22px 40px -8px rgb(0 0 0 / .42),0 2px 4px rgb(0 0 0 / .2)}
 .p3,.p3-sombra{position:absolute;inset:0;will-change:transform}
+/* el margen liso de cada hoja: la orilla no parte los huecos (como las hojas de la referencia) */
+.marco{position:absolute;inset:0;border:0 solid var(--c);pointer-events:none}
+.pl-cara .marco{inset:-12px}
 .p3 svg,.p3-sombra svg{display:block}
 /* un poco de altura aunque estén juntas: dos planos en el mismo lugar parpadean */
 .p3{transform:translateZ(calc((var(--L) - var(--d)) * (var(--sep) * var(--gap) + .6px)))}
@@ -152,7 +158,7 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 /* después de la hoja queda aire dentro de la sección (un pseudo-elemento: un margen se saldría de ella y el relleno
    no cuenta para lo fijo), así la escena sigue detrás hasta el final del capítulo */
 #cap2,#cap3{height:auto}
-#cap2::after,#cap3::after{content:"";display:block;height:40vh}
+#cap2::after,#cap3::after{content:"";display:block;height:120vh}
 .cap-pista{height:120vh}
 #cap2 .cap-pista{height:105vh}
 .velo{position:absolute;inset:0;z-index:2;background:#000;opacity:calc(var(--q,0) * .24);pointer-events:none;will-change:opacity}
@@ -719,7 +725,7 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
       <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas.</p>
       <p>El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
       <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
-      <p class="a-v">Versión 30, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+      <p class="a-v">Versión 31, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
     </article>
   </section>
 
@@ -1373,8 +1379,12 @@ function escenas(){
   // se abre, las hojas se deslizan hasta quedar en su lugar y el patrón se arma; abierto, cada una sigue al puntero
   // a distinta distancia. El papel sobra por la izquierda lo que se corren las hojas.
   const bi = document.querySelector('#cap2 .biombo'), N = cel ? 3 : 4, pw = bi.offsetWidth / N;
+  // el borde del biombo es papel liso (como las hojas de la referencia): los huecos no quedan partidos por la orilla.
+  // El margen va en la hoja de arriba y sale de ella lo que la hoja se corre con el puntero.
+  const mb = Math.round(bi.offsetHeight * .045);
+  const marco = i => `<div class="marco" style="--c:${hojas[0]};border-width:${mb + 12}px ${i === N - 1 ? mb + 12 : 0}px ${mb + 12}px ${i === 0 ? mb + 12 : 0}px"></div>`;
   const hojas2 = i => papelHojas(HOY, {motivo:'lunas', celda: cel ? 110 : 150, x: -Math.round(i * pw), sobra:{x: 44, y: 8}})
-    .map((s, k, arr) => `<div class="hj" style="--d:${arr.length - 1 - k}">${s}</div>`).join('');
+    .map((s, k, arr) => { const d = arr.length - 1 - k; return `<div class="hj" style="--d:${d}">${s}${d === 0 ? marco(i) : ''}</div>`; }).join('');
   const panel = i => `<div class="pl${i % 2 ? ' impar' : ''}"><div class="pl-cara">${hojas2(i)}</div>${i < N - 1 ? panel(i + 1) : ''}</div>`;
   bi.style.setProperty('--n', N); bi.innerHTML = panel(0);
   fondo('#cap2', hojas[1]);
@@ -1382,7 +1392,9 @@ function escenas(){
   // cada hoja proyecta su sombra sobre la de abajo, más lejos y más clara mientras más se separan. Luego se juntan.
   const pi = document.querySelector('#cap3 .pila-3d'), lado = pi.offsetWidth, cs = papelHojas(HOY, {celda: Math.round(lado / (cel ? 2.1 : 2.4))});
   pi.style.setProperty('--L', cs.length - 1);
-  pi.innerHTML = cs.map((s, k) => { const d = cs.length - 1 - k; return (d < cs.length - 1 ? `<div class="p3-sombra" style="--d:${d}">${s}</div>` : '') + `<div class="p3" style="--d:${d}">${s}</div>`; }).join('');
+  // cada hoja calada lleva un margen liso de su color: la orilla no parte los huecos
+  const mp = Math.round(lado * .055), mar = d => d < cs.length - 1 ? `<div class="marco" style="--c:${hojas[d]};border-width:${mp}px"></div>` : '';
+  pi.innerHTML = cs.map((s, k) => { const d = cs.length - 1 - k; return (d < cs.length - 1 ? `<div class="p3-sombra" style="--d:${d}">${s}${mar(d)}</div>` : '') + `<div class="p3" style="--d:${d}">${s}${mar(d)}</div>`; }).join('');
   // el fondo es papel claro teñido: con un color de la combinación, la hoja de ese color se perdería en él
   const mezcla = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
   fondo('#cap3', mezcla('#efeeea', hojasDe(HOY).map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0].hex, .3));
@@ -1399,8 +1411,6 @@ function escenas(){
   const ind = $('indice'); ind.style.setProperty('--tinte', claro.hex); ind.style.setProperty('--canto-dia', COLORS[ids[0]].hex); ind.style.setProperty('--canto-t', tintaSobre(COLORS[ids[0]].hex));
 }
 escenas();
-$('cap2').dataset.golpes = '.42';
-$('fin').dataset.golpes = '.24 .36 .48 .6';
 let anchoEsc = innerWidth, altoEsc = innerHeight, tEsc;
 addEventListener('resize', () => { clearTimeout(tEsc); tEsc = setTimeout(() => { if (Math.abs(innerWidth - anchoEsc) > 40 || Math.abs(innerHeight - altoEsc) > 120){ anchoEsc = innerWidth; altoEsc = innerHeight; escenas(); } }, 200); });
 
@@ -1415,7 +1425,8 @@ $('miga').addEventListener('click', () => {
   const s = SECCION && document.getElementById(SECCION), sig = s && s.nextElementSibling;
   if (!sig) return;
   if (sig.id === 'indice'){ irAIndice(); return; }
-  scrollTo({top: scrollY + sig.getBoundingClientRect().top, behavior: MOV() ? 'smooth' : 'auto'});
+  const y = scrollY + sig.getBoundingClientRect().top;
+  if (MOV()) irSuave(y); else scrollTo({top: y, behavior:'auto'});
 });
 const enIndice = () => $('indice').getBoundingClientRect().top <= innerHeight * 0.5;
 const enFin = () => $('fin').getBoundingClientRect().top <= innerHeight * 0.5;
@@ -1437,9 +1448,8 @@ function avance(){
   med.forEach(([s, r, pista, txTop]) => {
     const e = s._e || (s._e = {p: null, q: 0, tp: 0, tq: 0});
     if (r.bottom < -H || r.top > 2 * H){ s.querySelectorAll('[data-hasta][data-on]').forEach(x => x.removeAttribute('data-on')); s.removeAttribute('data-vista'); return; }
-    const total = Math.max(1, pista || r.height - H), p = Math.min(1, Math.max(0, -r.top / total));
-    const golpes = (s.dataset.golpes || '').split(' ').filter(Boolean).map(Number);
-    if (mov && golpes.some(g => e.tp < g && p >= g)) SON.pliegue();
+    // el capítulo 1 lo tapa el 2 en su última pantalla (se tiende encima): su recorrido no la cuenta
+    const total = Math.max(1, pista || r.height - (s.id === 'cap1' ? 2 : 1) * H), p = Math.min(1, Math.max(0, -r.top / total));
     e.tp = mov ? p : 1; e.tq = mov && txTop != null ? Math.min(1, Math.max(0, (H - txTop) / (H * 0.8))) : 0;
     if (e.p === null || !mov){ e.p = e.tp; e.q = e.tq; pintarCap(s); }
     s.toggleAttribute('data-vista', r.bottom > -H * 0.2 && r.top < H * 1.2);
@@ -1449,8 +1459,8 @@ function avance(){
   // el sonido del papel acompaña al movimiento en la introducción y en el final (más fuerte si se baja rápido)
   const dy = Math.abs(scrollY - ultimoY); ultimoY = scrollY;
   const z = zona();
-  if (z !== 'indice' && dy > 3) SON.papel(Math.min(1, dy / 160));
-  const sec = z === 'fin' ? 'fin' : z === 'indice' ? 'indice' : CAPS.find(s => { const r = s.getBoundingClientRect(); return r.top <= H * 0.5 && r.bottom > H * 0.5; })?.id || 'cap1';
+  if (z !== 'indice' && dy > 0) SON.mover(dy / H * 1.8);
+  const sec = z === 'fin' ? 'fin' : z === 'indice' ? 'indice' : [...CAPS].reverse().find(s => { const r = s.getBoundingClientRect(); return r.top <= H * 0.5 && r.bottom > H * 0.5; })?.id || 'cap1'   // se enciman: manda el de encima;
   if (sec !== SECCION){
     SECCION = sec;
     actualizarMiga();
@@ -1468,7 +1478,7 @@ function pintarCap(s){
 let rafS = 0, tPrev = 0;
 function suavizar(t){
   const dt = Math.min(64, tPrev ? t - tPrev : 16); tPrev = t;
-  const k = 1 - Math.exp(-dt / 110), kp = 1 - Math.exp(-dt / 160);
+  const k = 1 - Math.exp(-dt / (JACK.tw ? 40 : 110)), kp = 1 - Math.exp(-dt / 160);
   let vivo = false;
   for (const s of CAPS){
     const e = s._e; if (!e || e.p === null) continue;
@@ -1508,7 +1518,11 @@ function irAIndice(e, sinFoco){
   if (!sinFoco) setTimeout(() => $('ind-h').focus({preventScroll:true}), MOV() ? 550 : 0);
 }
 $('saltar').addEventListener('click', irAIndice);
-$('volver').addEventListener('click', () => { scrollTo({top:0, behavior: MOV() ? 'smooth' : 'auto'}); SON.pliegue(); });
+$('volver').addEventListener('click', () => {
+  SON.reinicio();
+  const ir = () => scrollTo({top:0, behavior:'instant'});
+  if (VT_OK()) document.startViewTransition(ir); else ir();
+});
 // «Buscar» (en celular, cuando la barra del índice quedó arriba): lleva al buscador
 function irABuscar(){
   if (!enIndice()) irAIndice(null, true);
@@ -1517,6 +1531,97 @@ function irABuscar(){
   $('q').focus({preventScroll:true}); $('q').select();
 }
 $('abrir-buscar').addEventListener('click', irABuscar);
+
+/* ---------- Por pasos, como la referencia ----------
+   La referencia no sigue a la rueda: cada gesto (rueda, teclado o dedo) lleva al cuadro siguiente con una animación
+   completa de 0.9 a 2 s y su curva de papel (arranca despacio, corre y se asienta). Así nada tiembla aunque la rueda
+   vaya a saltos. Aquí los cuadros son posiciones de la página dentro de la introducción y del final; el índice se
+   recorre libre. La barra de desplazamiento y los enlaces siguen funcionando: lo que se pinta va detrás con su resorte. */
+// easeInOutPaper de la referencia: 20 % para arrancar (cuártica), 30 % de tramo recto, 50 % para asentarse
+const PAPEL = x => x < .2 ? .1 * Math.pow(x / .2, 4) : x > .5 ? .8 + .2 * (1 - Math.pow(1 - (x - .5) / .5, 4)) : .1 + .7 * (x - .2) / .3;
+const JACK = {tw:null, cola:0, acum:0, tAcum:0, espera:false, ultT:0, ultAbs:0, ultDir:0};
+// Los cuadros: en el 1, sus tres frases y la cámara alejada; en el 2 y el 3, sus pasos y la hoja de texto; luego el
+// capítulo siguiente ya tendido encima; en el final, el sobre que se cierra y la frase.
+function cuadros(){
+  const H = innerHeight, out = [0];
+  for (const s of CAPS){
+    const top = s.offsetTop, pista = s.querySelector('.cap-pista'), tx = s.querySelector('.cap-texto');
+    if (s.id === 'fin'){ const T = s.offsetHeight - H; [0, .3, .62, .85, 1].forEach(p => out.push(top + p * T)); continue; }
+    if (pista){ [0, .25, .5, .75, 1].forEach(p => out.push(top + p * pista.offsetHeight)); if (tx) out.push(top + tx.offsetTop - H * .12); continue; }
+    const T = s.offsetHeight - 2 * H; [0, .22, .46, .72, 1].forEach(p => out.push(top + p * T));
+  }
+  out.push($('indice').offsetTop);
+  const max = document.documentElement.scrollHeight - H;
+  return [...new Set(out.map(y => Math.round(Math.min(max, Math.max(0, y)))))].sort((a, b) => a - b);
+}
+// ¿Este gesto va por pasos? En la introducción (hasta que el índice queda arriba) y en el final; no en el índice.
+function porPasos(y, dir){
+  const H = innerHeight, it = $('indice').offsetTop, ft = $('fin').offsetTop, max = document.documentElement.scrollHeight - H;
+  return dir > 0 ? (y < it - 2 || (y >= ft - H * .6 && y < max - 2)) : ((y > 2 && y <= it + 2) || y > ft + 2);
+}
+function pasoIntro(dir){
+  const y = scrollY, cs = cuadros(), ft = $('fin').offsetTop;
+  let dest = dir > 0 ? cs.find(c => c > y + 2) : [...cs].reverse().find(c => c < y - 2);
+  if (dest == null) return false;
+  if (dir < 0 && y > ft + 2) dest = Math.max(dest, ft);   // del final no se vuelve al índice por pasos
+  irSuave(dest);
+  return true;
+}
+function irSuave(dest){
+  const y0 = scrollY, d = dest - y0, H = innerHeight;
+  if (Math.abs(d) < 1) return;
+  JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(2000, Math.max(900, 900 + Math.abs(d) / H * 550)), dest};
+  SON.paso();
+  requestAnimationFrame(pasoCuadro);
+}
+function pasoCuadro(t){
+  const w = JACK.tw; if (!w) return;
+  const k = Math.min(1, Math.max(0, (t - w.t0) / w.dur));
+  scrollTo({top: w.y0 + w.d * PAPEL(k), behavior:'instant'});
+  if (k < 1){ requestAnimationFrame(pasoCuadro); return; }
+  JACK.tw = null;
+  if (JACK.cola){ const c = JACK.cola; JACK.cola = 0; if (porPasos(scrollY, c)) pasoIntro(c); }
+}
+const abierto = () => !!document.querySelector('dialog[open]');
+addEventListener('wheel', e => {
+  if (!MOV() || e.ctrlKey || abierto()) return;
+  const dir = Math.sign(e.deltaY); if (!dir) return;
+  if (!JACK.tw && !porPasos(scrollY, dir)) return;
+  e.preventDefault();
+  // un gesto nuevo: después de una pausa, en otra dirección o con más fuerza que la cola de inercia que viene bajando
+  const now = performance.now(), abs = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+  const nuevo = now - JACK.ultT > 200 || dir !== JACK.ultDir || abs > JACK.ultAbs * 1.6 + 6;
+  JACK.ultT = now; JACK.ultAbs = abs; JACK.ultDir = dir;
+  if (nuevo) JACK.espera = false;
+  if (JACK.tw){ if (nuevo && (now - JACK.tw.t0) / JACK.tw.dur > .45) JACK.cola = dir; return; }
+  if (JACK.espera) return;
+  if (now - JACK.tAcum > 250) JACK.acum = 0;
+  JACK.tAcum = now; JACK.acum += abs;
+  if (JACK.acum >= 30){ JACK.acum = 0; if (pasoIntro(dir)) JACK.espera = true; }
+}, {passive:false});
+addEventListener('keydown', e => {
+  if (!MOV() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || abierto() || e.target.closest('input, textarea, select')) return;
+  const dir = {ArrowDown:1, PageDown:1, ArrowUp:-1, PageUp:-1}[e.key] || (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
+  if (!dir || (!JACK.tw && !porPasos(scrollY, dir))) return;
+  e.preventDefault();
+  if (JACK.tw){ JACK.cola = dir; return; }
+  pasoIntro(dir);
+});
+let toque = null;
+addEventListener('touchstart', e => { toque = e.touches.length === 1 ? {y: e.touches[0].clientY} : null; }, {passive:true});
+addEventListener('touchmove', e => {
+  if (!toque || !MOV() || abierto()) return;
+  const dy = toque.y - e.touches[0].clientY;
+  if (Math.abs(dy) > 3 && (JACK.tw || porPasos(scrollY, Math.sign(dy)))) e.preventDefault();
+}, {passive:false});
+addEventListener('touchend', e => {
+  if (!toque) return;
+  const dy = toque.y - (e.changedTouches[0] ? e.changedTouches[0].clientY : toque.y); toque = null;
+  if (Math.abs(dy) < 36 || !MOV() || abierto()) return;
+  const dir = Math.sign(dy);
+  if (JACK.tw){ JACK.cola = dir; return; }
+  if (porPasos(scrollY, dir)) pasoIntro(dir);
+}, {passive:true});
 /* ---------- Detalle: el patrón grande y una hoja con los colores y sus códigos ----------
    Al tocar una tarjeta del índice, su papel se agranda hasta volverse el fondo del detalle; al cerrar, se encoge de
    vuelta a su tarjeta (View Transitions, si el navegador las tiene y no se pidió reducir el movimiento).
@@ -1957,53 +2062,139 @@ if ('EyeDropper' in window){
   });
 }
 /* ---------- Sonido ----------
-   Como la referencia (roce al pasar, toque al elegir, papel que se mueve, un golpe al terminar un pliegue), pero
-   sintetizado con Web Audio a partir de ruido filtrado: sin archivos. Cada sonido varía un poco (tono, filtro y
-   duración) para que no se repita igual, como las variantes a–e de la referencia. Empieza apagado; el botón lo
-   enciende y se recuerda. Nada suena antes de que la persona lo pida. */
+   Hecho como el de la referencia (revisado su motor: niveles, cuándo suena cada cosa y cómo es cada sonido), pero
+   sintetizado con Web Audio, sin archivos:
+   - música de fondo suave a 86 pulsos por minuto en compás de 3 (como la suya): acordes largos y notas sueltas;
+   - el roce del papel es una cama continua cuyo volumen sube con el movimiento y baja solo (lerp .08 por cuadro);
+   - cada paso de la introducción suena un soplo de papel que crece despacio (~0.45 s) y se apaga rápido, con
+     variantes que se turnan;
+   - tocar algo: un golpe grave y corto; pasar sobre algo: un roce mínimo; empezar y volver a empezar, un brillo.
+   Niveles de la referencia: música .4, roce .45, pasos 1, toques 1, pasar .6. Empieza apagado; se recuerda. */
 const SON = (() => {
-  const CLAVE = 'wada-sonido';
-  let on = false, ctx = null, ruido = null, salida = null, ultimo = {};
+  const CLAVE = 'wada-sonido', NIVEL = {musica:.4, roce:.45, paso:1, toque:1, pasar:.6, brillo:.5};
+  let on = false, ctx = null, ruido = null, maestro = null, bus = {}, cama = null, amt = 0, rafC = 0, tMus = null, sigCompas = 0, nCompas = 0, nPaso = 0, nToque = 0;
   try { on = localStorage.getItem(CLAVE) === '1'; } catch(e){}
+  const azar = (a, b) => a + Math.random() * (b - a);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function audio(){
-    if (!ctx){
-      const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-      ctx = new A();
-      const n = ctx.sampleRate; ruido = ctx.createBuffer(1, n, n);
-      const d = ruido.getChannelData(0); let b = 0;
-      // ruido algo rosado: más suave que el blanco, más parecido al papel
-      for (let i = 0; i < n; i++){ b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 6 + (Math.random() * 2 - 1) * 0.25; }
-      salida = ctx.createGain(); salida.gain.value = 0.9; salida.connect(ctx.destination);
-    }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx) return ctx;
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    ctx = new A();
+    // 4 s de ruido rosado (más suave que el blanco)
+    const n = ctx.sampleRate * 4; ruido = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = ruido.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; b0 = .997 * b0 + w * .029591; b1 = .985 * b1 + w * .032534; b2 = .95 * b2 + w * .048056; d[i] = (b0 + b1 + b2 + w * .1848) * .9; }
+    maestro = ctx.createGain(); maestro.gain.value = 0; maestro.connect(ctx.destination);
+    for (const k in NIVEL){ bus[k] = ctx.createGain(); bus[k].gain.value = NIVEL[k]; bus[k].connect(maestro); }
+    // un eco suave para la música y los brillos (medio pulso y medio)
+    const eco = ctx.createDelay(2), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+    eco.delayTime.value = 60 / 86 * 1.5; fb.gain.value = .32; lp.type = 'lowpass'; lp.frequency.value = 2400;
+    eco.connect(lp).connect(fb).connect(eco); lp.connect(bus.musica);
+    bus.eco = eco;
+    // la cama del roce: papel que cruje (ruido con pequeñas ráfagas), siempre sonando muy bajo
+    const n2 = ctx.sampleRate * 3, cr = ctx.createBuffer(1, n2, ctx.sampleRate), c = cr.getChannelData(0);
+    let env = 0;
+    for (let i = 0; i < n2; i++){ if (Math.random() < .0009) env = azar(.4, 1); env *= .9993; c[i] = d[i % n] * (.25 + env); }
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = cr; s.loop = true; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = .55; f2.type = 'lowpass'; f2.frequency.value = 6500; g.gain.value = 0;
+    s.connect(f).connect(f2).connect(g).connect(bus.roce); s.start();
+    cama = g;
+    document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
     return ctx;
   }
-  const azar = (a, b) => a + Math.random() * (b - a);
-  // un soplo de ruido filtrado con su envolvente
-  function soplo({dur = .12, f = 2600, q = .9, vol = .08, tipo = 'bandpass', ataque = .006, barrido = 1} = {}){
-    const a = audio(); if (!a) return;
-    const t = a.currentTime, s = a.createBufferSource(), fi = a.createBiquadFilter(), g = a.createGain();
-    s.buffer = ruido; s.playbackRate.value = azar(.85, 1.15);
-    fi.type = tipo; fi.Q.value = q; fi.frequency.setValueAtTime(f * azar(.85, 1.15), t); fi.frequency.exponentialRampToValueAtTime(Math.max(80, f * barrido), t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + ataque); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(fi).connect(g).connect(salida); s.start(t, azar(0, .6)); s.stop(t + dur + .05);
+  // ---- el roce: sube con el movimiento y baja solo, con una ondulación lenta (como su seno de 5 rad/s)
+  function cicloRoce(){
+    if (!on || !ctx){ rafC = 0; return; }
+    amt += (0 - amt) * .08;
+    const s = .5 * Math.sin(5 * ctx.currentTime) + .5, ond = .15 + .85 * (-(Math.cos(Math.PI * s) - 1) / 2);
+    cama.gain.setTargetAtTime((.05 + .95 * Math.min(1, amt)) * ond * .6, ctx.currentTime, .03);
+    rafC = requestAnimationFrame(cicloRoce);
   }
-  // un golpe grave y corto: el papel que se asienta
-  function golpe(vol = .05){
-    const a = audio(); if (!a) return;
-    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(azar(150, 190), t); o.frequency.exponentialRampToValueAtTime(70, t + .12);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(0.0001, t + .16);
-    o.connect(g).connect(salida); o.start(t); o.stop(t + .2);
+  // ---- piezas
+  function soplo({t = 0, dur = 1.2, sube = .45, f0 = 900, f1 = 2400, q = .8, vol = .1, destino = 'paso', tipo = 'bandpass'} = {}){
+    const a = ctx, t0 = a.currentTime + t, s = a.createBufferSource(), fi = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = ruido; s.playbackRate.value = azar(.9, 1.1);
+    fi.type = tipo; fi.Q.value = q; fi.frequency.setValueAtTime(f0, t0); fi.frequency.exponentialRampToValueAtTime(f1, t0 + sube); fi.frequency.exponentialRampToValueAtTime(Math.max(200, f1 * .6), t0 + dur);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + sube); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    s.connect(fi).connect(g).connect(bus[destino]); s.start(t0, azar(0, 2)); s.stop(t0 + dur + .05);
+    return g;
   }
-  const espera = (k, ms) => { const n = performance.now(); if (n - (ultimo[k] || 0) < ms) return true; ultimo[k] = n; return false; };
+  function nota({t = 0, m = 75, dur = 1.8, vol = .05, destino = 'musica', eco = true, tipo = 'sine'} = {}){
+    const a = ctx, t0 = a.currentTime + t, o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain();
+    o.type = tipo; o.frequency.value = hz(m); o2.type = 'sine'; o2.frequency.value = hz(m) * 2.005; g2.gain.value = .18;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(bus[destino]); if (eco) g.connect(bus.eco);
+    o.start(t0); o2.start(t0); o.stop(t0 + dur + .05); o2.stop(t0 + dur + .05);
+  }
+  // ---- música: 86 por minuto, compás de 3; cuatro acordes de 4 compases en mi bemol, con notas sueltas encima
+  const PULSO = 60 / 86, COMPAS = PULSO * 3;
+  const ACORDES = [[51, 58, 62, 65], [48, 55, 58, 62], [44, 51, 55, 60], [46, 53, 56, 60]];
+  const ESCALA = [75, 77, 79, 82, 84, 87, 89];   // mi bemol pentatónico (con fa), octavas 5 y 6
+  function compas(t){
+    const k = Math.floor(nCompas / 4) % ACORDES.length;
+    if (nCompas % 4 === 0) ACORDES[k].forEach(m => { // acorde largo: dos triángulos un poco desafinados, filtro bajo
+      [-4, 4].forEach(cents => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(), t0 = ctx.currentTime + t, largo = COMPAS * 4.3;
+        o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = cents; f.type = 'lowpass'; f.frequency.value = 820;
+        g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(.012, t0 + 2.4); g.gain.setValueAtTime(.012, t0 + largo - 2.6); g.gain.linearRampToValueAtTime(.0001, t0 + largo);
+        o.connect(f).connect(g).connect(bus.musica); o.start(t0); o.stop(t0 + largo + .1);
+      });
+    });
+    if (Math.random() < .72) nota({t, m: ESCALA[Math.floor(Math.random() * ESCALA.length)], vol: .035, dur: 2.2});
+    if (Math.random() < .3) nota({t: t + PULSO * 2, m: ESCALA[Math.floor(Math.random() * 5)], vol: .022, dur: 1.6});
+    nCompas++;
+  }
+  function programar(){
+    if (!on || !ctx) return;
+    while (sigCompas < ctx.currentTime + .6){ compas(Math.max(0, sigCompas - ctx.currentTime)); sigCompas += COMPAS; }
+  }
+  // ---- encender y apagar con un fundido (900 ms, como la referencia)
+  function encender(){
+    if (!audio()) return;
+    ctx.resume();
+    const t = ctx.currentTime;
+    maestro.gain.cancelScheduledValues(t); maestro.gain.setValueAtTime(Math.max(.0001, maestro.gain.value), t); maestro.gain.linearRampToValueAtTime(.8, t + .9);
+    sigCompas = t + .3; clearInterval(tMus); tMus = setInterval(programar, 150); programar();
+    if (!rafC) rafC = requestAnimationFrame(cicloRoce);
+    brillo();
+  }
+  function apagar(){
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    maestro.gain.cancelScheduledValues(t); maestro.gain.setValueAtTime(maestro.gain.value, t); maestro.gain.linearRampToValueAtTime(0, t + .35);
+    clearInterval(tMus); tMus = null;
+    setTimeout(() => { if (!on && ctx) ctx.suspend(); }, 450);
+  }
+  // empezar y volver a empezar: aire que sube y tres notas del acorde (como sus «starter»)
+  function brillo(){
+    soplo({dur: 2.4, sube: 1.1, f0: 3000, f1: 7000, q: .5, vol: .05, destino: 'brillo', tipo: 'highpass'});
+    [75, 79, 82].forEach((m, i) => nota({t: .25 + i * PULSO / 2, m: m + 12 * (i === 2), vol: .04, dur: 2.4, destino: 'brillo'}));
+  }
+  const VARIANTES = [{f0: 700, f1: 2100}, {f0: 1100, f1: 2900}, {f0: 900, f1: 1700}, {f0: 1500, f1: 3400}, {f0: 800, f1: 2500}];
   const api = {
     get on(){ return on; },
-    poner(v){ on = !!v; try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch(e){} if (on){ soplo({dur:.32, f:1800, q:.6, vol:.09, barrido:.5}); setTimeout(() => golpe(.06), 120); } },
-    roce(){ if (!on || espera('roce', 70)) return; soplo({dur:.05, f:5200, tipo:'highpass', q:.5, vol:.012}); },
-    toque(){ if (!on || espera('toque', 40)) return; soplo({dur:.07, f:azar(2600, 3600), q:1.4, vol:.07}); golpe(.035); },
-    papel(int = .5){ if (!on || espera('papel', 110)) return; soplo({dur:azar(.16, .26), f:azar(1500, 2600), q:.7, vol:.015 + .05 * int, ataque:.03, barrido:azar(.6, 1.4)}); },
-    pliegue(){ if (!on || espera('pliegue', 120)) return; soplo({dur:.09, f:4200, q:2.2, vol:.06, barrido:.6}); golpe(.05); }
+    poner(v){ on = !!v; try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch(e){} if (on) encender(); else apagar(); },
+    // un paso de la introducción: el soplo del papel que se desliza, con su cuerpo grave
+    paso(){
+      if (!on || !ctx) return;
+      const v = VARIANTES[nPaso++ % VARIANTES.length], dur = azar(1.05, 1.4), sube = azar(.32, .6);
+      soplo({dur, sube, f0: v.f0, f1: v.f1, q: .7, vol: .11});
+      soplo({dur: dur * .9, sube, f0: 260, f1: 420, q: .6, vol: .05, tipo: 'lowpass'});
+      amt = Math.min(1.4, amt + .5);
+    },
+    mover(x){ if (on) amt = Math.min(1.4, amt + x); },
+    // tocar: un golpe grave y seco (~40 ms), con tres variantes
+    toque(){
+      if (!on || !ctx) return;
+      const t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), base = [118, 132, 104][nToque++ % 3];
+      o.type = 'sine'; o.frequency.setValueAtTime(base, t0); o.frequency.exponentialRampToValueAtTime(base * .5, t0 + .07);
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.3, t0 + .004); g.gain.exponentialRampToValueAtTime(.0001, t0 + .09);
+      o.connect(g).connect(bus.toque); o.start(t0); o.stop(t0 + .12);
+      soplo({dur: .03, sube: .002, f0: 1800, f1: 1200, q: .7, vol: .05, destino: 'toque', tipo: 'lowpass'});
+    },
+    // pasar sobre algo: un roce mínimo
+    pasar(){ if (on && ctx) soplo({dur: .05, sube: .006, f0: 4200, f1: 3600, q: 1.2, vol: .02, destino: 'pasar'}); },
+    reinicio(){ if (on && ctx) brillo(); }
   };
   return api;
 })();
@@ -2021,8 +2212,9 @@ function pintarSonido(){
 }
 pintarSonido();
 $('sonido').addEventListener('click', () => { SON.poner(!SON.on); pintarSonido(); toast(SON.on ? 'Sonido encendido' : 'Sonido apagado'); });
-// roce al pasar sobre lo que se puede tocar (solo con ratón) y toque al elegirlo
-document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('button, a, .tarjeta, [data-abrir]')) SON.roce(); }, {passive:true});
+// si se recordó encendido, el navegador no deja sonar hasta el primer gesto: se enciende en el primer toque o tecla
+if (SON.on){ const primero = () => { SON.poner(true); removeEventListener('pointerdown', primero, true); removeEventListener('keydown', primero, true); }; addEventListener('pointerdown', primero, true); addEventListener('keydown', primero, true); }
+document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('button, a, .tarjeta, [data-abrir]') && !(e.relatedTarget && e.target.closest('button, a, .tarjeta, [data-abrir]').contains(e.relatedTarget))) SON.pasar(); }, {passive:true});
 document.addEventListener('click', e => { if (e.target.closest('button:not(#sonido), a, .tarjeta, [data-abrir]')) SON.toque(); }, true);
 /* ---------- Clics globales, atajos y arranque ---------- */
 // Lo que se copió responde: la muestra de color late y el botón de copiar muestra una palomita un momento
