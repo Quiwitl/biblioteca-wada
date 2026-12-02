@@ -1,0 +1,1775 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Biblioteca Sanzo Wada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Biblioteca Sanzo Wada · versión 27
+   Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
+   tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
+   Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
+   El único color fuerte de la página es el de las combinaciones. */
+:root{
+  --papel:#f2f2f2; --papel-2:#e9e8e5; --canto:#ddd4ca;
+  --tinta:#373736; --tinta-2:#555553; --tinta-3:#676765; --linea:#d6d5d1; --ctl:#858582;
+  --f:"Hind","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --fs-xs:.8rem; --fs-s:.875rem; --fs-m:1rem; --fs-l:1.125rem; --fs-xl:1.375rem; --fs-2xl:1.75rem;
+  --titulo:clamp(1.75rem,2.6vw,2.25rem);
+  --r-s:6px; --r:12px; --r-l:20px; --r-pill:999px;
+  --panel-w:clamp(300px,30vw,440px);
+  --suave:cubic-bezier(.22,.8,.26,1);
+  --fluida:cubic-bezier(.16,1,.3,1);
+  --lenta:cubic-bezier(.25,1,.4,1); --resp:cubic-bezier(.2,.9,.25,1);
+  --ori-sombra:0 1px 1px rgb(0 0 0 / .14),0 3px 6px rgb(0 0 0 / .12),0 12px 20px -6px rgb(0 0 0 / .28); --ori-sombra-alta:0 2px 2px rgb(0 0 0 / .12),0 8px 14px rgb(0 0 0 / .14),0 20px 30px -8px rgb(0 0 0 / .34); --ori-luz:inset 0 1px 0 rgb(255 255 255 / .55);
+  --cara-luz:rgb(255 255 255 / .36); --cara-sombra:rgb(0 0 0 / .06); --cara-luz-t:rgb(255 255 255 / .13); --cara-sombra-t:rgb(0 0 0 / .2);
+  --grano:none;
+  --ctl-tinte:#727270;   /* bordes de control sobre papel teñido: 3:1 o más */
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#1c1c1b; --papel-2:#252524; --canto:#3a352f;
+    --tinta:#ebe9e4; --tinta-2:#c4c2bc; --tinta-3:#a9a7a1; --linea:#363634; --ctl:#86847f;
+    --ori-sombra:0 1px 1px rgb(0 0 0 / .55),0 3px 6px rgb(0 0 0 / .45),0 12px 20px -6px rgb(0 0 0 / .7); --ori-sombra-alta:0 2px 2px rgb(0 0 0 / .5),0 8px 14px rgb(0 0 0 / .45),0 20px 30px -8px rgb(0 0 0 / .75); --ori-luz:inset 0 1px 0 rgb(255 255 255 / .08);
+    --ctl-tinte:#a09e99;
+    --cara-luz:rgb(255 255 255 / .05); --cara-sombra:rgb(0 0 0 / .24); --cara-luz-t:rgb(255 255 255 / .22); --cara-sombra-t:rgb(0 0 0 / .1);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#1c1c1b; --papel-2:#252524; --canto:#3a352f;
+  --tinta:#ebe9e4; --tinta-2:#c4c2bc; --tinta-3:#a9a7a1; --linea:#363634; --ctl:#86847f;
+  --ori-sombra:0 1px 1px rgb(0 0 0 / .55),0 3px 6px rgb(0 0 0 / .45),0 12px 20px -6px rgb(0 0 0 / .7); --ori-sombra-alta:0 2px 2px rgb(0 0 0 / .5),0 8px 14px rgb(0 0 0 / .45),0 20px 30px -8px rgb(0 0 0 / .75); --ori-luz:inset 0 1px 0 rgb(255 255 255 / .08);
+  --ctl-tinte:#a09e99;
+  --cara-luz:rgb(255 255 255 / .05); --cara-sombra:rgb(0 0 0 / .24); --cara-luz-t:rgb(255 255 255 / .22); --cara-sombra-t:rgb(0 0 0 / .1);
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 var(--fs-m)/1.55 var(--f);-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.ico{display:block;width:1.25em;height:1.25em;flex:none}
+[data-ico]{display:inline-grid;place-items:center}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s);box-shadow:inset 0 0 0 1.5px var(--ctl);font:600 var(--fs-xs)/1.7 var(--f);text-align:center}
+/* el grano del papel: una textura de ruido encima, que no cambia el contraste del texto */
+.grano::before{content:"";position:absolute;inset:0;z-index:0;background:var(--grano);opacity:.05;pointer-events:none}
+
+/* ---------- Controles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:3px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--tinta-2);color:var(--tinta);font:500 var(--fs-s)/1 var(--f);white-space:nowrap;text-decoration:none}
+.btn.solido{background:var(--tinta);color:var(--papel);box-shadow:none}
+.enlace{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;font:500 var(--fs-s)/1.2 var(--f);color:var(--tinta);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.enlace .ico{width:16px;height:16px}
+.ib{display:grid;place-items:center;width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:inherit}
+.ib .ico{width:20px;height:20px}
+.ib:disabled{opacity:.35;cursor:default}
+
+/* ---------- Saludo ---------- */
+.hola{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,13vw,220px);background:var(--papel)}
+.hola-t{position:relative;font:500 clamp(1.75rem,3.2vw,2.5rem)/1.15 var(--f);color:var(--tinta-2)}
+.hola.fuera{pointer-events:none}
+.hola-c{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:var(--fs-xs);color:var(--tinta-3)}
+
+/* ---------- Capítulos: cada uno se recorre bajando; la escena se queda fija mientras avanza ---------- */
+.cap{position:relative;height:230vh;background:var(--fondo,var(--papel));color:var(--fondo-t,var(--tinta))}
+#cap1{height:260vh}
+#cap2{height:200vh}
+.cap-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cap-papel{position:absolute;inset:0}
+.cap-papel svg{display:block}
+.cap-escena::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.cap-txt{position:absolute;z-index:2;font:500 clamp(1.375rem,2.6vw,2rem)/1.3 var(--f);letter-spacing:-.005em}
+[data-desde]{transition:opacity .5s var(--suave),transform .6s var(--suave)}
+[data-desde]:not([data-on]){opacity:0;transform:translateY(10px)}
+/* 1 · el título en una ventana enorme; la cámara se aleja y aparece el texto */
+[data-escena="color"]{transform:scale(calc(1.75 - .75 * var(--p,1)));transform-origin:50% 50%}
+.cap-centro{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(30em,78vw);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--fondo-t)}
+.cap-sup{font-size:var(--fs-s);line-height:1.45}
+.cap-titulo{font:500 clamp(2rem,4.4vw,3.25rem)/1.1 var(--f);letter-spacing:-.01em}
+.cap-titulo span{display:block;margin-top:4px;font-size:.5em;letter-spacing:.2em}
+.cap-centro .cap-txt{position:static;margin-top:18px}
+.cap-centro .cap-txt span{display:inline-block}
+/* «Baja»: sin caja; la palabra en la tinta de la escena y una línea fina que se dibuja hacia abajo */
+.cap-baja{position:absolute;z-index:2;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;color:var(--fondo-t,var(--tinta));font:600 var(--fs-xs)/1 var(--f);letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;transition:opacity .4s var(--suave)}
+.cap-linea{position:relative;display:block;width:1.5px;height:56px;overflow:hidden;background:color-mix(in oklab,currentColor 25%,transparent)}
+.cap-linea::after{content:"";position:absolute;inset:0;background:currentColor}
+.cap-baja:not([data-on]){opacity:0;pointer-events:none}
+/* 2 · una hoja calada sobre un fondo liso, con el texto debajo */
+.cap-hoja{position:absolute;left:clamp(20px,16vw,260px);right:0;top:0;height:64%;overflow:hidden;box-shadow:0 18px 26px -10px rgb(0 0 0 / .45);transform:translateY(calc((1 - var(--p,1)) * -12vh))}
+.cap-pie{left:clamp(20px,16vw,260px);right:24px;top:calc(64% + 28px);display:flex;flex-wrap:wrap;gap:0 .3em;color:var(--fondo-t)}
+.cap-pie small{display:block;flex-basis:100%;margin-top:10px;font:400 var(--fs-s)/1.5 var(--f)}
+/* 3 · el mismo formato que el 2, con la hoja del otro lado */
+.cap-hoja.izq{left:0;right:clamp(20px,16vw,260px)}
+.cap-pie.izq{left:clamp(16px,4vw,56px);right:clamp(20px,16vw,260px)}
+/* 3 · las hojas se separan y se vuelven a juntar */
+#cap3 .capa{transform:translate(calc(var(--sep,0) * var(--d) * .7px),calc(var(--sep,0) * var(--d) * 1px))}
+/* 2 y 3 · papel que se desdobla al bajar: --u va de 0 (plegado) a 1 (abierto) con el avance del capítulo */
+.cap-hoja.biombo,.cap-hoja.carta{overflow:visible;box-shadow:none;perspective:2200px;transform-style:preserve-3d}
+/* la carta no sube con el avance: se queda centrada mientras se desdobla */
+.cap-hoja.carta{top:5%;height:59%;transform:none}
+#cap2{--u:clamp(0, calc((var(--p,1) - .02) / .4), 1)}
+.biombo .pl{position:absolute;top:0;left:0;width:calc(100% / var(--n,4));height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(calc((1 - var(--u,1)) * 56deg))}
+.biombo .pl .pl{left:100%;width:100%;transform:rotateY(calc((1 - var(--u,1)) * -112deg))}
+.biombo .pl .pl .pl{transform:rotateY(calc((1 - var(--u,1)) * 112deg))}
+.biombo .pl .pl .pl .pl{transform:rotateY(calc((1 - var(--u,1)) * -112deg))}
+.pl-cara{position:absolute;inset:0;overflow:hidden;box-shadow:0 18px 26px -10px rgb(0 0 0 / .45),inset 1px 0 0 rgb(0 0 0 / .1)}
+.pl-cara svg{display:block}
+/* cada hoja es su propia capa: al girar no se vuelve a pintar el SVG */
+.biombo .pl,.ct-sup,.ct-inf,.pl-cara,.ct-cara{will-change:transform}
+/* la luz: las hojas que miran a un lado se aclaran y las del otro se oscurecen mientras están plegadas */
+.pl-cara::after,.ct-cara::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pl-cara::after{background:linear-gradient(90deg,rgb(255 255 255 / .22),rgb(255 255 255 / 0) 70%);opacity:calc(1 - var(--u,1))}
+.pl.impar > .pl-cara::after{background:linear-gradient(90deg,rgb(0 0 0 / .42),rgb(0 0 0 / .18));opacity:calc(1 - var(--u,1))}
+#cap3{--u1:clamp(0, calc((var(--p,1) - .02) / .2), 1);--u2:clamp(0, calc((var(--p,1) - .17) / .2), 1)}
+.ct{position:absolute;left:0;right:0;height:calc(100% / 3);transform-style:preserve-3d}
+.ct-medio{top:calc(100% / 3)}
+.ct-sup{top:0;transform-origin:50% 100%;transform:rotateX(calc((1 - var(--u1,1)) * -176deg))}
+.ct-inf{top:calc(200% / 3);transform-origin:50% 0;transform:rotateX(calc((1 - var(--u2,1)) * 179deg))}
+.ct-cara,.ct-dorso{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;box-shadow:0 18px 26px -10px rgb(0 0 0 / .45)}
+.ct-cara svg{display:block}
+.ct-dorso{transform:rotateX(180deg);background:var(--dorso,var(--papel))}
+.ct-dorso::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.3}
+.ct-sup > .ct-cara::after{background:linear-gradient(0deg,rgb(0 0 0 / .4),rgb(0 0 0 / 0));opacity:calc(1 - var(--u1,1))}
+.ct-inf > .ct-cara::after{background:linear-gradient(180deg,rgb(0 0 0 / .4),rgb(0 0 0 / 0));opacity:calc(1 - var(--u2,1))}
+/* los dobleces quedan marcados en el papel abierto */
+.ct-medio > .ct-cara{box-shadow:0 18px 26px -10px rgb(0 0 0 / .45),inset 0 1px 0 rgb(0 0 0 / .12),inset 0 -1px 0 rgb(0 0 0 / .12)}
+
+/* ---------- Índice dinámico ----------
+   Hecho con las mismas piezas que el resto: la etiqueta de papel de la miga, los botones de papel de la guía,
+   bandas de papel para cada grupo y pestañas al borde de la página, como las de un diccionario. */
+.indice{position:relative;min-height:100vh;background:color-mix(in oklab,var(--tinte,var(--papel)) 16%,var(--papel));color:var(--tinta);padding-bottom:120px}
+.indice.grano::before{mix-blend-mode:overlay;opacity:.22}
+/* sobre papel teñido, el texto secundario usa la tinta media: así no baja de 4.5:1 */
+.indice,.d-hoja{--tinta-3:var(--tinta-2)}
+.indice > *{position:relative;z-index:1}
+.ind-barra{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:14px clamp(16px,3vw,48px) 14px clamp(12px,2vw,28px);background:color-mix(in oklab,var(--tinte,var(--papel)) 22%,var(--papel));--ctl:var(--ctl-tinte);border-bottom:10px solid var(--canto-dia,var(--canto));isolation:isolate;box-shadow:0 6px 12px -6px rgb(0 0 0 / .28)}
+.ind-barra::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.ind-tit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+/* la etiqueta del índice es la miga de esta parte: papel del color del grupo que se ve */
+.ind-tag{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;min-height:44px;margin:0;padding:10px 16px 8px;background:var(--m,var(--papel-2));color:var(--mt,var(--tinta));font:500 var(--fs-m)/1.3 var(--f);box-shadow:0 2px 10px rgb(0 0 0 / .28);outline:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ind-tag .miga-w{font-weight:600}
+.ind-tag:focus-visible{outline:2px solid var(--mt,var(--tinta));outline-offset:-5px}
+.ind-actual:not(:empty)::before{content:"·";margin:0 .5em 0 0}
+.ind-conteo{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding-left:2px;font-size:var(--fs-s);color:var(--tinta-2)}
+.ind-conteo b{font-weight:600;color:var(--tinta)}
+.ind-conteo .enlace{min-height:0}
+.ind-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-left:auto}
+.grupo-ctl{display:flex;align-items:center;gap:10px}
+.ctl-t{font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+/* «Ver por» y tomo: cada grupo es una tira de papel teñido con dobleces entre sus partes, como un biombo
+   pequeño; la parte elegida es papel del color del día que se levanta de la tira, con la esquina doblada */
+.papeles{display:flex;gap:0;border-radius:2px;background:color-mix(in oklab,var(--tinte,var(--papel)) 12%,var(--papel));box-shadow:inset 0 0 0 1.5px var(--ctl),var(--ori-sombra)}
+.chip-p[aria-pressed="true"]{background:var(--tinta);color:var(--papel);box-shadow:0 2px 10px rgb(0 0 0 / .28)}
+/* Piezas de origami: papel de esquinas casi rectas, con las dos caras de un pliegue en diagonal y la esquina de arriba
+   doblada; la pieza elegida se tiñe de tinta y su esquina se desdobla */
+.ori{position:relative;isolation:isolate;transform-origin:50% 100%}
+.ori::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--grano);mix-blend-mode:overlay;opacity:.14}
+.ori::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;pointer-events:none;background:linear-gradient(225deg,color-mix(in oklab,var(--tinte,var(--papel)) 12%,var(--papel)) 0 50%,color-mix(in oklab,var(--canto-dia,var(--tinta)) 72%,#000) 50% 100%);box-shadow:-1px 1px 2px rgb(0 0 0 / .3);transform:scale(0);transform-origin:100% 0}
+.ori[aria-pressed="true"]::after{transform:none}
+.chip-p.ori{min-width:48px;border-radius:0;background:transparent;color:var(--tinta);box-shadow:inset -1.5px 0 0 var(--ctl)}
+.chip-p.ori:last-child{box-shadow:none}
+.chip-p.ori[aria-pressed="true"]{z-index:1;border-radius:2px;background:var(--canto-dia,var(--tinta));color:var(--canto-t,var(--papel));font-weight:600;box-shadow:var(--ori-luz),var(--ori-sombra-alta);transform:translateY(-3px)}
+.vp-ico{display:flex;align-items:center;justify-content:center;gap:3px;height:14px}
+.vp-num{font:600 var(--fs-xs)/1 var(--f-mono);letter-spacing:.02em}
+.vp-color i,.vp-n i{display:block;width:8px;height:8px;border-radius:50%}
+.vp-color i:nth-child(1){background:#c9474f}.vp-color i:nth-child(2){background:#e0b03a}.vp-color i:nth-child(3){background:#3d6db5}
+.vp-n i{background:currentColor;opacity:.75}
+.vp-n i:nth-child(1){width:4px;height:4px}.vp-n i:nth-child(2){width:6px;height:6px}
+.ind-barra .busca{width:min(340px,100%)}
+/* pestañas al borde, como en un diccionario: aparecen al llegar al índice; la del grupo que se ve sale más */
+.riel{position:fixed;right:0;top:50%;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:3px;transform:translate(0,-50%)}
+:root:not([data-en="indice"]) .riel{transform:translate(110%,-50%);opacity:0;pointer-events:none}
+.riel:empty{display:none}
+.riel a{position:relative;display:flex;align-items:center;gap:6px;width:72px;min-height:34px;padding:4px 8px 4px 12px;border-radius:8px 0 0 8px;background:var(--c,var(--papel));color:var(--ct,var(--tinta-2));font:600 var(--fs-xs)/1.1 var(--f);text-decoration:none;box-shadow:-2px 2px 8px rgb(0 0 0 / .24),inset 0 0 0 1px rgb(0 0 0 / .08);transform:translateX(10px)}
+.riel a[aria-current]{transform:none;width:84px;box-shadow:-4px 3px 12px rgb(0 0 0 / .32)}
+.riel a:not([data-color])[aria-current]{background:var(--tinta);color:var(--papel)}
+.r-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-n{display:none}
+.r-color{display:block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}
+.r-puntos{display:flex;flex:none;gap:2px}
+.r-puntos i{display:block;width:4px;height:4px;border-radius:50%;background:currentColor}
+/* los grupos: cada uno abre con una banda de papel (del color de su familia, o neutra) */
+.grupos{min-width:0;padding:0 calc(clamp(16px,3vw,48px) + 64px) calc(env(safe-area-inset-bottom,0px) + 96px) clamp(16px,3vw,48px)}
+/* con teclado: saltar de los controles a las combinaciones sin pasar por las pestañas */
+.ir-tarjetas{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ir-tarjetas:focus-visible{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:var(--tinta);color:var(--papel);font-size:var(--fs-s);text-decoration:none;outline:2px solid var(--tinta);outline-offset:2px}
+.ctl-fila{display:contents}
+.grupo{padding-top:34px;scroll-margin-top:calc(var(--barra-h,90px) + 12px)}
+.g-tit{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:0 0 22px;padding:16px 22px 14px;background:var(--c,var(--papel-2));color:var(--ct,var(--tinta-2));font:500 var(--fs-2xl)/1.15 var(--f);box-shadow:0 1px 2px rgb(0 0 0 / .12),0 10px 16px -12px rgb(0 0 0 / .45)}
+.g-tit .r-puntos{align-self:center}
+.g-tit .r-puntos i{width:7px;height:7px}
+.g-n{margin-left:auto;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.grupo:not([data-color]) .g-n{color:var(--tinta-3)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px}
+.tarjeta{display:flex;flex-direction:column;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit}
+.t-papel{position:relative;display:block;width:100%;aspect-ratio:4 / 3;overflow:hidden;background:var(--b0);box-shadow:0 1px 2px rgb(0 0 0 / .18),0 6px 14px -6px rgb(0 0 0 / .35)}
+.t-papel svg{position:absolute;inset:0;display:block}
+.t-papel::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.t-pie{display:flex;align-items:baseline;gap:8px;min-width:0;padding:0 2px}
+.t-num{flex:none;font-size:var(--fs-s);font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums}
+.t-nom{min-width:0;font-size:var(--fs-xs);color:var(--tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tarjeta:focus-visible{outline:none}
+.tarjeta:focus-visible .t-papel{outline:3px solid var(--tinta);outline-offset:3px}
+.vacio{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:48px clamp(16px,3vw,48px);color:var(--tinta-2)}
+
+/* ---------- La guía: miga arriba, posición y acciones abajo ---------- */
+.guia{position:fixed;inset:0;z-index:30;pointer-events:none}
+.guia[hidden]{display:none}
+.guia > *{pointer-events:auto}
+.miga{position:absolute;left:clamp(12px,2vw,28px);top:calc(env(safe-area-inset-top,0px) + clamp(12px,2vw,24px));display:inline-flex;align-items:baseline;gap:8px;max-width:calc(100vw - 24px);min-height:40px;padding:10px 16px 8px;border:0;
+  background:var(--m,var(--papel));color:var(--mt,var(--tinta));font:500 var(--fs-s)/1.3 var(--f);text-align:left;box-shadow:0 2px 10px rgb(0 0 0 / .28)}
+.miga-w{font-weight:600}
+#miga-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#miga-t span{margin-left:8px}
+.miga:focus-visible{outline:2px solid var(--mt);outline-offset:-5px}
+.acc{position:absolute;right:clamp(12px,2vw,28px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(12px,2vw,24px));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.chip-p{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:var(--r-pill);background:var(--papel);color:var(--tinta);font:500 var(--fs-s)/1 var(--f);text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--ctl),0 2px 10px rgb(0 0 0 / .28)}
+.acc .chip-p{position:relative;isolation:isolate;border-radius:3px}
+.acc .chip-p::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grano);mix-blend-mode:overlay;opacity:.25;pointer-events:none}
+.chip-p .ico{width:18px;height:18px}
+.tema-i{display:contents}
+.chip-n{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .4em;border-radius:var(--r-pill);background:var(--tinta);color:var(--papel);font-size:var(--fs-xs);font-weight:600}
+.chip-n[hidden]{display:none}
+.guia[data-en="indice"] #saltar,.guia[data-en="indice"] .miga{display:none}
+#abrir-buscar{display:none}
+.chip-p.destacado{background:var(--tinta);color:var(--papel);box-shadow:0 2px 10px rgb(0 0 0 / .28)}
+
+/* ---------- Controles del índice ---------- */
+.busca{display:flex;align-items:center;gap:10px;height:46px;border-bottom:1.5px solid var(--ctl);color:var(--tinta-3)}
+.busca:focus-within{border-bottom-color:var(--tinta)}
+.busca .ico{width:18px;height:18px}
+.busca input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;color:var(--tinta);font-size:var(--fs-m)}
+.busca input::placeholder{color:var(--tinta-3);opacity:1}
+.busca-b{flex:none;width:44px;height:44px;color:var(--tinta-2)}
+.busca-c{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px}
+/* el área que se toca mide 44 px; la muestra que se ve, 26 */
+.busca-c input{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.busca-c input::-webkit-color-swatch-wrapper{padding:9px}
+.busca-c input::-webkit-color-swatch{border:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ctl),0 1px 3px rgb(0 0 0 / .25)}
+.busca-c input::-moz-color-swatch{border:0;border-radius:50%}
+.busca-c input:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.fila-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fl{font-size:var(--fs-s);color:var(--tinta-2)}
+.opciones{display:inline-flex;gap:2px;padding:2px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px var(--ctl)}
+.opciones button{min-width:40px;min-height:38px;padding:0 13px;border:0;border-radius:var(--r-pill);background:transparent;font:400 var(--fs-s)/1 var(--f);color:var(--tinta-2)}
+.opciones button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);font-weight:600}
+.d-bar{display:flex;align-items:center;gap:2px}
+.d-bar .sp{flex:1}
+
+/* ---------- Detalle ---------- */
+dialog.detalle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:var(--tinta);overflow:hidden}
+dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
+.d-fondo{position:absolute;inset:0;cursor:zoom-out;touch-action:none}
+.d-fondo{overflow:hidden}
+/* cada hoja del papel del detalle en su propia capa: se mueve con transform, sin redibujarse */
+.d-capa{position:absolute;left:-28px;right:-28px;top:calc(var(--h) * -1);height:calc(100% + var(--h) * 2);will-change:transform}
+.d-capa svg{display:block}
+/* la pista para mover el papel: se va en cuanto se mueve */
+.d-pista{position:absolute;right:clamp(12px,2vw,28px);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(12px,2vw,24px));z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:0 16px;border-radius:var(--r-pill);background:var(--papel);color:var(--tinta);font:500 var(--fs-s)/1 var(--f);box-shadow:inset 0 0 0 1.5px var(--ctl),0 2px 10px rgb(0 0 0 / .28);pointer-events:none}
+.d-pista[data-hecho]{opacity:0;transform:translateY(8px)}
+.d-pista .ico{width:16px;height:16px}
+.pista-cel{display:none}
+.d-fondo::after{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.d-hoja{position:absolute;top:0;bottom:0;left:0;width:min(540px,100%);background:color-mix(in oklab,var(--h-t,var(--papel)) var(--h-mix,18%),var(--papel));--ctl:var(--ctl-tinte);box-shadow:10px 0 34px rgb(0 0 0 / .32)}
+.d-hoja::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grano);mix-blend-mode:overlay;opacity:.22;pointer-events:none}
+.d-hoja::after{content:"";position:absolute;top:0;bottom:0;right:-12px;width:12px;background:var(--h-c,var(--canto));box-shadow:inset 2px 0 3px rgb(0 0 0 / .12)}
+.d-scroll{position:relative;height:100%;overflow:auto;overscroll-behavior:contain;padding:18px clamp(20px,3vw,44px) 48px}
+.d-scroll .d-bar{margin:0 -8px 22px}
+.d-pos{margin-right:6px;font-size:var(--fs-xs);color:var(--tinta-3);font-variant-numeric:tabular-nums}
+.d-titulo{font:500 var(--titulo)/1.1 var(--f);color:var(--tinta);outline:0}
+.d-sub{margin-top:6px;font-size:var(--fs-s);color:var(--tinta-2)}
+.d-colores{display:flex;flex-direction:column;margin:26px 0 24px}
+.dcol{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--linea)}
+.dmuestra{position:relative;display:block;width:56px;height:56px;padding:0;border:0;border-radius:50%;cursor:copy;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12),0 2px 6px rgb(0 0 0 / .18)}
+.dmuestra:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.dnom{align-self:center;min-width:0}
+.dja{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.dja b{font-size:var(--fs-xl);font-weight:500;color:var(--tinta)}
+.dja span{font-size:var(--fs-s);color:var(--tinta-3)}
+.dro{font-size:var(--fs-s);color:var(--tinta-2)}
+.dcods{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:10px}
+.cod{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:40px;border-bottom:1px solid var(--linea)}
+.cod dt{font-size:var(--fs-xs);color:var(--tinta-3);letter-spacing:.04em}
+.cod dd{display:flex;align-items:center;gap:2px;min-width:0}
+.cod code{font:var(--fs-xs)/1.3 var(--f-mono);color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cod .ib{width:36px;height:36px;color:var(--tinta-2)}
+.cod .ib .ico{width:16px;height:16px}
+/* el patrón del papel: los motivos que admite la combinación; el punto marca el suyo */
+.d-motivos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.d-mot{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:3px;overflow:hidden;background:var(--papel-2);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12),0 1px 3px rgb(0 0 0 / .22);cursor:pointer}
+.d-mot svg{display:block;width:100%;height:100%}
+.d-mot[aria-pressed="true"],.d-mot:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.d-mot-o{position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-radius:50%;background:var(--papel);box-shadow:0 0 0 1.5px var(--tinta)}
+/* «En N combinaciones»: lleva al índice con las que usan ese color */
+.d-en{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-top:2px;padding:0;border:0;background:none;color:var(--tinta-2);font:500 var(--fs-s)/1 var(--f);text-decoration:underline;text-decoration-color:var(--ctl);text-underline-offset:3px;cursor:pointer}
+.d-en i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .18)}
+.d-en .ico{width:14px;height:14px}
+.d-en:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+/* secciones de la hoja: contraste, llevar y parecidas */
+.d-sec{margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
+.d-sec-t{font:600 var(--fs-xs)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.d-sec-n{margin-top:6px;font-size:var(--fs-xs);line-height:1.5;color:var(--tinta-3)}
+.d-pares{display:flex;flex-direction:column;margin-top:8px}
+.par{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"m n r" "m u r";align-items:center;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.par-m{grid-area:m;display:grid;place-items:center;width:44px;height:44px;border-radius:3px;font:600 1.05rem/1 var(--f);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .1)}
+.par-nom{grid-area:n;align-self:end;font-size:var(--fs-s);color:var(--tinta)}
+.par-u{grid-area:u;align-self:start;font-size:var(--fs-xs);color:var(--tinta-2)}
+.par-r{grid-area:r;font:600 var(--fs-s)/1 var(--f-mono);color:var(--tinta)}
+.par-mas{padding:6px 0}
+.par-mas summary{display:flex;align-items:center;min-height:40px;font-size:var(--fs-s);color:var(--tinta-2);cursor:pointer}
+.d-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.d-fila-t{flex-basis:100%;font-size:var(--fs-xs);color:var(--tinta-2)}
+#d-llevar .btn{min-height:44px}
+.btn[aria-busy="true"]{opacity:.6;cursor:progress}
+.d-parecidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.d-par{display:flex;flex-direction:column;gap:7px;width:100%;padding:0;border:0;background:none;color:var(--tinta-2);font:600 var(--fs-xs)/1 var(--f);text-align:left;cursor:pointer}
+.d-par-p{display:block;aspect-ratio:1;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgb(0 0 0 / .22)}
+.d-par-p svg{display:block;width:100%;height:100%}
+.d-par:focus-visible .d-par-p{outline:2px solid var(--tinta);outline-offset:3px}
+/* roles para interfaz: una muestra con fondo, texto y acento, y la lista con su contraste */
+.d-roles{display:grid;gap:14px;margin-top:12px}
+.rol{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
+.rol-m{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:14px;border-radius:3px;box-shadow:0 1px 2px rgb(0 0 0 / .18),0 6px 14px -6px rgb(0 0 0 / .35)}
+.rol-m b{font:600 1.75rem/1 var(--f)}
+.rol-m span{font-size:var(--fs-xs)}
+.rol-m i{margin-top:auto;padding:6px 10px;border-radius:2px;font:600 var(--fs-xs)/1 var(--f);font-style:normal}
+.rol-t{font:600 var(--fs-s)/1.2 var(--f);color:var(--tinta)}
+.rol-d dl{display:grid;gap:4px;margin:8px 0 10px}
+.rol-d dl > div{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:center;gap:8px;font-size:var(--fs-s)}
+.rol-d dt{font-size:var(--fs-xs);color:var(--tinta-3)}
+.rol-d dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;color:var(--tinta)}
+.rol-d dd > i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .2)}
+.rol-d code{font:var(--fs-xs)/1 var(--f-mono);color:var(--tinta-2)}
+.rol-d small{flex-basis:100%;font-size:var(--fs-xs);color:var(--tinta-2)}
+.ico-c{display:contents}
+.btn .ico{width:17px;height:17px}
+/* escalas: nueve tonos por color */
+.d-escalas{display:grid;gap:12px;margin:12px 0 14px}
+.esc-n{font-size:var(--fs-s);color:var(--tinta)}
+.esc-n i{color:var(--tinta-2)}
+.esc-t{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:6px;border-radius:3px;overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0 / .2)}
+.esc-p{position:relative;display:grid;place-items:end center;width:100%;height:44px;padding:0 0 5px;border:0;font:600 .68rem/1 var(--f);cursor:copy}
+.esc-p i{position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor}
+.esc-p:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
+@media (max-width:420px){ .rol{grid-template-columns:1fr} .rol-m{min-height:96px} }
+.d-scroll .nota{margin-top:16px;font-size:var(--fs-xs);line-height:1.5;color:var(--tinta-3);max-width:46ch}
+
+/* ---------- Acerca y avisos ---------- */
+dialog.acerca{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;background:var(--papel);color:var(--tinta);box-shadow:0 20px 60px rgb(0 0 0 / .35)}
+dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
+.a-in{display:flex;flex-direction:column;gap:14px;padding:32px clamp(20px,4vw,40px)}
+.a-titulo{font:500 var(--fs-2xl)/1.15 var(--f);color:var(--tinta-2)}
+.a-in p{font-size:var(--fs-s);color:var(--tinta-2)}
+.a-in .a-v{color:var(--tinta-3)}
+.a-in .btn{align-self:flex-start;margin-top:6px}
+.toast{position:fixed;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 22px) 50%;transform:translateX(-50%);z-index:60;margin:0;border:0;width:max-content;height:auto;max-width:calc(100vw - 32px);padding:11px 20px;border-radius:var(--r-pill);background:var(--tinta);color:var(--papel);font-size:var(--fs-s);line-height:1.35;text-align:center;overflow:visible}
+
+@media (forced-colors:active){
+  .t-papel,.t-papel *,.d-fondo,.d-fondo *,.dmuestra,.r-color,.vp-color i,.papel,.papel *,.cap,.cap *,.miga{forced-color-adjust:none}
+}
+@media (hover:hover){
+  .ib:not(:disabled):hover{background:color-mix(in oklab,currentColor 10%,transparent)}
+  .opciones button:not([aria-pressed="true"]):hover{background:var(--papel-2)}
+  .btn:not(.solido):hover,.chip-p:not(.destacado):not([aria-pressed="true"]):hover{background:var(--papel-2)}
+  .riel a:not([aria-current]):hover{transform:translateX(4px)}
+  .dmuestra:hover{transform:scale(1.06)}
+  .tarjeta:hover .t-papel{transform:translateY(-3px);box-shadow:0 2px 4px rgb(0 0 0 / .18),0 14px 22px -10px rgb(0 0 0 / .45)}
+}
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width:1100px){
+}
+@media (max-width:760px){
+  .cap-hoja{left:16px;height:56%}
+  .cap-pie{left:16px;top:calc(56% + 22px)}
+  .cap-centro{width:84vw}
+  .cap-hoja.izq{left:0;right:16px}
+  .cap-hoja.carta{top:4%;height:52%}
+  .cap-pie.izq{left:16px;right:16px}
+  /* el índice: arriba, la etiqueta, «Ver por», tomo y buscador; lo único fijo son las pestañas, en una fila */
+  .ind-barra{position:relative;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 12px}
+  .ind-tit{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px}
+  .ind-ctl{flex-direction:column;align-items:stretch;gap:4px;margin:0}
+  .ctl-fila{display:flex;flex-direction:column;gap:8px;padding:4px 0 8px}
+  .grupo-ctl{flex-wrap:nowrap;gap:8px}
+  .ctl-t{flex:none;min-width:4.4em}
+  .papeles{flex-wrap:nowrap;min-width:0}
+  .ctl-fila .chip-p{padding:0 11px}
+}
+@media (max-width:420px){
+  /* en pantallas angostas, «Ver por» sin íconos para que quepa en una fila */
+  .ctl-fila .vp-ico{display:none}
+}
+@media (max-width:760px){
+  .ind-barra .busca{width:100%}
+  .riel{position:sticky;top:0;right:auto;z-index:15;flex-direction:row;align-items:stretch;gap:6px;margin-top:12px;overflow-x:auto;overflow-y:hidden;padding:10px 16px;background:color-mix(in oklab,var(--tinte,var(--papel)) 22%,var(--papel));--ctl:var(--ctl-tinte);box-shadow:0 6px 10px -6px rgb(0 0 0 / .25);scrollbar-width:none;transform:none}
+  :root:not([data-en="indice"]) .riel{transform:none;opacity:1;pointer-events:auto}
+  .riel::-webkit-scrollbar{display:none}
+  .riel a,.riel a[aria-current]{flex:none;width:auto;min-height:44px;padding:0 14px;border-radius:3px;transform:none;box-shadow:inset 0 0 0 1.5px var(--ctl)}
+  .riel a[data-color]{box-shadow:0 1px 4px rgb(0 0 0 / .25)}
+  .riel a[data-color][aria-current]{box-shadow:inset 0 0 0 2.5px var(--ct),0 2px 8px rgb(0 0 0 / .3)}
+  .grupos{padding:0 16px calc(env(safe-area-inset-bottom,0px) + 84px)}
+  .grupo{padding-top:26px;scroll-margin-top:72px}
+  .g-tit{padding:12px 16px 10px;font-size:var(--fs-xl)}
+  .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .guia[data-en="indice"] #abrir-buscar{display:inline-flex}
+  .miga{padding:9px 12px 7px}
+  .acc{left:12px;right:12px;gap:6px}
+  .chip-p{padding:0 12px}
+  .chip-p.solo-icono .chip-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .d-pista{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto}
+  .pista-esc{display:none}.pista-cel{display:inline}
+  .d-hoja{top:auto;height:72%;height:72dvh;width:100%;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -10px 30px rgb(0 0 0 / .3)}
+  /* en celular, el canto de color asoma arriba, como otra hoja debajo */
+  .d-hoja::after{top:-9px;left:28px;right:28px;bottom:auto;width:auto;height:9px;border-radius:8px 8px 0 0;box-shadow:inset 0 -2px 3px rgb(0 0 0 / .14)}
+  .d-scroll{padding:10px 16px calc(36px + env(safe-area-inset-bottom,0px));border-radius:inherit}
+  .d-scroll .d-bar{margin-bottom:12px}
+  .dcol{grid-template-columns:48px minmax(0,1fr)}
+  .dmuestra{width:48px;height:48px}
+  .dcods{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- Movimiento ----------
+   Sin animación todo queda completo. Al ver una banda por primera vez, las hojas se despliegan: cada hoja calada
+   se desliza a su lugar, la de arriba al final. Solo se mueven, sin transparencia: las hojas semitransparentes
+   se mezclaban y la banda pasaba por un tono turbio. En la introducción, la cámara se aleja y los textos aparecen
+   al bajar. Con «reducir movimiento» no se mueve nada y todos los textos se ven desde el principio. */
+@media (prefers-reduced-motion: no-preference){
+  /* Dos ritmos. Escena (la introducción, el papel que flota, la entrada del índice): lenta, nadie la espera.
+     Respuesta (lo que pasa al tocar algo): de 200 a 450 ms, con la curva --resp. */
+  html{scroll-behavior:smooth}
+  /* papel: las hojas se despliegan al aparecer */
+  .papel .capa{transform-box:view-box}
+  [data-anim="despliega"] .capa{animation:despliega .9s var(--lenta) backwards;animation-delay:calc(max(0, 4 - var(--d)) * 70ms)}
+  @keyframes despliega{from{transform:translate(calc(var(--d) * -3px + 16px), 36px)}}
+  /* el papel de los capítulos flota mientras se ve */
+  [data-escena] > svg{animation:flota 12s ease-in-out infinite alternate}
+  .cap:not([data-vista]) [data-escena] > svg{animation-play-state:paused}
+  @keyframes flota{0%{transform:scale(1.04) translate3d(0,0,0)}50%{transform:scale(1.04) translate3d(-8px,-10px,0) rotate(-.35deg)}100%{transform:scale(1.04) translate3d(7px,-4px,0) rotate(.3deg)}}
+  /* textos de la introducción: entran con un leve desenfoque */
+  [data-desde]{transition:opacity .78s var(--lenta),transform .9s var(--lenta),filter .78s var(--lenta)}
+  [data-desde]:not([data-on]){filter:blur(8px)}
+  .cap-hoja{transition:transform .54s var(--lenta)}
+  #cap3 .capa{transition:transform .48s var(--lenta)}
+  .biombo .pl,.ct-sup,.ct-inf{transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+  .pl-cara::after,.ct-cara::after{transition:opacity .3s linear}
+  :root[data-vt="tema"]::view-transition-old(root){animation:none}
+  :root[data-vt="tema"]::view-transition-new(root){animation:tema-abre .5s cubic-bezier(.6,0,.3,1)}
+  @keyframes tema-abre{from{clip-path:circle(0 at var(--tx,50%) var(--ty,50%))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,50%))}}
+  [data-escena="color"]{transition:transform .54s var(--lenta)}
+  .cap-baja{transition:opacity .6s var(--lenta)}
+  .cap-baja[data-on] .cap-linea::after{animation:linea 2.4s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes linea{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+  /* detalle: la hoja entra de lado (de abajo en celular) y sus colores, uno tras otro */
+  .d-hoja[data-anim="entra"]{animation:hoja-entra .38s var(--resp)}
+  @keyframes hoja-entra{from{transform:translateX(-36px);opacity:0}}
+  @media (max-width:760px){ @keyframes hoja-entra{from{transform:translateY(44px);opacity:0}} }
+  .d-hoja[data-anim="entra"] .dcol{animation:sube .36s var(--resp) backwards;animation-delay:calc(90ms + var(--i,0) * 45ms)}
+  .d-hoja[data-anim="entra"] .d-titulo,.d-hoja[data-anim="entra"] .d-sub{animation:sube .32s var(--resp) backwards;animation-delay:40ms}
+  @keyframes sube{from{opacity:0;transform:translateY(14px)}}
+  /* al copiar: la muestra late y suelta una onda de su color; el botón muestra una palomita */
+  .dmuestra{transition:transform .22s var(--resp)}
+  .d-pista{transition:opacity .3s var(--resp),transform .3s var(--resp)}
+  .d-pista .ico{animation:baja2 2.4s var(--lenta) infinite}
+  @keyframes baja2{50%{transform:translateY(-3px)}}
+  .dmuestra[data-anim="copiado"]{animation:late .4s var(--resp)}
+  .dmuestra[data-anim="copiado"]::after{content:"";position:absolute;inset:0;border-radius:50%;animation:onda .6s var(--resp) forwards;pointer-events:none}
+  @keyframes late{30%{transform:scale(1.14)}}
+  @keyframes onda{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 22px transparent}}
+  .copia[data-anim="copiado"] .ico{animation:salta .26s var(--resp)}
+  @keyframes salta{from{transform:scale(.4);opacity:0}}
+  /* origami: al llegar al índice las piezas se despliegan una tras otra (caen plegadas y se abren, con la sombra
+     del pliegue que se aclara); la que se elige se pliega de lado y se vuelve a abrir, y su esquina se desdobla */
+  [data-anim="ori"] .ori{animation:ori-despliega .96s var(--lenta) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+  [data-anim="ori"] .ori::before{animation:ori-sombra .96s var(--lenta) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+  @keyframes ori-despliega{0%{transform:perspective(420px) rotateX(-96deg);opacity:0}35%{opacity:1}68%{transform:perspective(420px) rotateX(14deg)}84%{transform:perspective(420px) rotateX(-4deg)}100%{transform:none}}
+  @keyframes ori-sombra{0%{background:rgb(0 0 0 / .4)}}
+  .ori[data-anim="pliega"]{animation:ori-pliega .45s var(--resp)}
+  @keyframes ori-pliega{0%{transform:none}30%{transform:perspective(420px) rotateY(-72deg) scale(.95)}62%{transform:perspective(420px) rotateY(12deg)}80%{transform:perspective(420px) rotateY(-3deg)}100%{transform:none}}
+  .ori::after{transition:transform .3s var(--resp)}
+  .ori::before{transition:background .3s var(--resp)}
+  /* índice: el grupo actual se funde al cambiar; las pestañas se despliegan desde el borde, una tras otra */
+  .ind-actual[data-anim="cambia"]{animation:aparece .3s var(--resp)}
+  .riel{transition:transform .45s var(--resp),opacity .3s var(--resp)}
+  .riel[data-anim="entra"] a{animation:pestana .66s var(--lenta) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+  @keyframes pestana{from{transform:perspective(500px) rotateY(-95deg);opacity:0}}
+  .riel a{transform-origin:100% 50%;transition:transform .3s var(--resp),width .3s var(--resp),background-color .25s var(--resp),color .25s var(--resp),box-shadow .25s var(--resp)}
+  .ind-tag{transition:background-color .4s var(--resp),color .4s var(--resp)}
+  .g-tit{transition:background-color .35s var(--resp)}
+  .opciones button,.btn,.ib,.chip-p{transition:background-color .2s var(--resp),color .2s var(--resp),box-shadow .22s var(--resp),transform .2s var(--resp)}
+  .opciones button:active,.btn:active,.chip-p:not(.ori):active,.tarjeta:active .t-papel{transform:scale(.97)}
+  /* tarjetas: al pasar encima, sus hojas se levantan (la de arriba es la que más) */
+  .t-papel{transition:transform .25s var(--resp),box-shadow .25s var(--resp)}
+  .t-papel .capa{transition:transform .32s var(--resp)}
+  .miga{transition:background-color .4s var(--resp),color .4s var(--resp)}
+  .hola{transition:opacity .66s var(--lenta)}
+  .hola.fuera{opacity:0}
+  .hola-t{animation:aparece .84s var(--lenta)}
+  .hola.fuera .hola-t{transform:translateY(-10px);transition:transform .66s var(--lenta)}
+  @keyframes aparece{from{opacity:0;transform:translateY(8px)}}
+  .toast{animation:aparece .22s var(--resp)}
+  .toast.out{opacity:0;transition:opacity .2s var(--resp)}
+  /* el acerca se abre y se cierra con un fundido */
+  dialog.acerca{opacity:0;transform:translateY(16px) scale(.985);transition:opacity .25s var(--resp),transform .35s var(--resp),overlay .35s allow-discrete,display .35s allow-discrete}
+  dialog.acerca[open]{opacity:1;transform:none}
+  @starting-style{dialog.acerca[open]{opacity:0;transform:translateY(16px) scale(.985)}}
+  dialog.acerca::backdrop{background:rgb(0 0 0 / 0);transition:background-color .3s var(--resp),overlay .35s allow-discrete,display .35s allow-discrete}
+  dialog.acerca[open]::backdrop{background:rgb(0 0 0 / .45)}
+  @starting-style{dialog.acerca[open]::backdrop{background:rgb(0 0 0 / 0)}}
+  /* View Transitions: la tarjeta que se agranda hasta el detalle, las tarjetas que vuelan al reordenar y el resto, fundido.
+     La barra del índice tiene nombre propio: no se funde al reordenar, así se ven sus piezas de origami. */
+  :root:not([data-vt]) .ind-barra{view-transition-name:barra}
+  ::view-transition-group(*){animation-duration:.4s;animation-timing-function:var(--resp)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:var(--resp)}
+  ::view-transition-group(papel-activo){animation-duration:.42s}
+  /* la hoja del detalle tiene nombre propio: así entra y sale por encima del papel que se agranda */
+  .d-hoja{view-transition-name:hoja}
+  ::view-transition-old(papel-activo),::view-transition-new(papel-activo){width:100%;height:100%;object-fit:cover;overflow:clip}
+  /* Al abrir, la miniatura cede pronto al papel grande, que crece ya nítido. Al cerrar, el papel grande se encoge
+     nítido y solo al final se vuelve la miniatura (fundirlos a la mitad los dejaba borrosos, como un fantasma);
+     la hoja sale por donde entró y el fondo oscuro se aclara. */
+  :root[data-vt="abre"]::view-transition-old(papel-activo){animation-duration:.15s}
+  :root[data-vt="abre"]::view-transition-new(papel-activo){animation-duration:.15s}
+  :root[data-vt="cierra"]::view-transition-group(papel-activo){animation-duration:.42s}
+  :root[data-vt="cierra"]::view-transition-old(papel-activo){animation-duration:.13s;animation-delay:.29s;animation-fill-mode:both}
+  :root[data-vt="cierra"]::view-transition-new(papel-activo){animation-duration:.13s;animation-delay:.29s;animation-fill-mode:both}
+  :root[data-vt="cierra"]::view-transition-old(hoja){animation:hoja-sale .3s var(--resp) both}
+  @keyframes hoja-sale{to{transform:translateX(-56px);opacity:0}}
+  @media (max-width:760px){ @keyframes hoja-sale{to{transform:translateY(70px);opacity:0}} }
+  :root[data-vt="cierra"]::view-transition-old(root),:root[data-vt="cierra"]::view-transition-new(root){animation-duration:.3s}
+  :root[data-vt="pasa"]::view-transition-old(root),:root[data-vt="pasa"]::view-transition-new(root){animation-duration:.28s}
+  /* cambiar de combinación: el papel nuevo se tiende sobre el anterior desde el lado hacia el que se va,
+     el anterior cede un poco y se oscurece; en la hoja solo cambia el contenido */
+  :root[data-vt="pasa"]::view-transition-group(papel-paso){animation-duration:.45s}
+  :root[data-vt="pasa"]::view-transition-old(papel-paso){animation:papel-cede .45s cubic-bezier(.7,0,.25,1) both}
+  :root[data-vt="pasa"]::view-transition-new(papel-paso){animation:papel-llega .45s cubic-bezier(.7,0,.25,1) both}
+  :root[data-vt="pasa"][data-dir="atras"]::view-transition-old(papel-paso){animation-name:papel-cede-atras}
+  :root[data-vt="pasa"][data-dir="atras"]::view-transition-new(papel-paso){animation-name:papel-llega-atras}
+  @keyframes papel-cede{to{transform:translateX(-5%);filter:brightness(.72)}}
+  @keyframes papel-cede-atras{to{transform:translateX(5%);filter:brightness(.72)}}
+  @keyframes papel-llega{from{clip-path:inset(0 0 0 100%);transform:translateX(4%)}}
+  @keyframes papel-llega-atras{from{clip-path:inset(0 100% 0 0);transform:translateX(-4%)}}
+  :root[data-vt="pasa"]::view-transition-old(hoja),:root[data-vt="pasa"]::view-transition-new(hoja){animation:none}
+  .d-hoja[data-anim="pasa"] :is(.d-titulo,.d-sub,.d-motivos,.dcol,.d-sec){animation:desliza .32s var(--resp) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+  .d-hoja[data-anim="pasa"] .d-sec{animation-delay:160ms}
+  @keyframes desliza{from{opacity:0;transform:translateX(var(--dx,18px))}}
+  :root[data-dir="atras"] .d-hoja{--dx:-18px}
+  .d-hoja[data-anim="entra"] :is(.d-motivos,.d-sec){animation:sube .36s var(--resp) backwards;animation-delay:200ms}
+  /* cambiar el patrón: el papel nuevo se abre desde el centro */
+  :root[data-vt="motivo"]::view-transition-old(papel-paso){animation:none}
+  :root[data-vt="motivo"]::view-transition-new(papel-paso){animation:papel-abre .45s cubic-bezier(.6,0,.3,1) both}
+  @keyframes papel-abre{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+  .d-mot{transition:transform .2s var(--resp)}
+  .d-mot:active,.d-par:active .d-par-p{transform:scale(.95)}
+  .d-par-p{transition:transform .25s var(--resp),box-shadow .25s var(--resp)}
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover){
+  .chip-p.ori:not([aria-pressed="true"]):hover{background:color-mix(in oklab,var(--canto-dia,var(--tinta)) 14%,transparent)}
+  .tarjeta:hover .t-papel .capa{transform:translate(calc((3 - min(var(--d), 3)) * -1.4px), calc((3 - min(var(--d), 3)) * -2px))}
+  .d-mot:not([aria-pressed="true"]):hover{transform:translateY(-2px)}
+  .d-par:hover .d-par-p{transform:translateY(-3px);box-shadow:0 8px 16px rgb(0 0 0 / .26)}
+  .d-en:hover{color:var(--tinta)}
+}
+@media (prefers-reduced-motion: reduce){
+  [data-desde]:not([data-on]){opacity:1;transform:none;filter:none}
+  [data-escena="color"],.cap-hoja,#cap3 .capa{transform:none}
+  .ori::after{transition:none}
+}
+</style>
+
+<!-- Saludo mientras arranca: «Hola.» la primera vez, «Hola de nuevo.» después -->
+<div class="hola grano" id="hola" role="status" aria-live="polite"><p class="hola-t" id="hola-t">Hola.</p><p class="hola-c">Cargando…</p></div>
+
+<main id="principal">
+  <!-- Introducción por capítulos: la página empieza aquí y cada capítulo se recorre bajando -->
+  <section class="cap" id="cap1" data-cap="1" data-nombre="Color" aria-labelledby="titulo">
+    <div class="cap-escena">
+      <div class="cap-papel" data-escena="color"></div>
+      <div class="cap-centro">
+        <p class="cap-sup">Las combinaciones de color de Sanzo Wada, 1933–1934</p>
+        <h1 class="cap-titulo" id="titulo">Haishoku Sōkan <span lang="ja">配色総鑑</span></h1>
+        <p class="cap-txt"><span data-desde=".12">Un color,</span> <span data-desde=".36">junto a otro,</span> <span data-desde=".6">y otro más.</span></p>
+      </div>
+      <p class="cap-baja" data-hasta=".1" aria-hidden="true"><span>Baja</span><span class="cap-linea"></span></p>
+    </div>
+  </section>
+  <section class="cap" id="cap2" data-cap="2" data-nombre="Forma" aria-labelledby="cap2-h">
+    <div class="cap-escena">
+      <div class="cap-hoja biombo" data-escena="forma" aria-hidden="true"></div>
+      <h2 class="oculto" id="cap2-h">Capítulo 2: Forma</h2>
+      <p class="cap-txt cap-pie"><span data-desde=".18">Cuadros y círculos,</span> <span data-desde=".42">cortados en papel.</span><small data-desde=".64">Trece motivos: seis propios y siete clásicos de Japón, como el seigaiha (<span lang="ja">青海波</span>, olas), el kikkō (<span lang="ja">亀甲</span>, caparazón de tortuga) y el shippō (<span lang="ja">七宝</span>, siete tesoros).</small></p>
+    </div>
+  </section>
+  <section class="cap" id="cap3" data-cap="3" data-nombre="Capas" aria-labelledby="cap3-h">
+    <div class="cap-escena">
+      <div class="cap-hoja izq carta" data-escena="capas" aria-hidden="true"></div>
+      <h2 class="oculto" id="cap3-h">Capítulo 3: Capas</h2>
+      <p class="cap-txt cap-pie izq"><span data-desde=".16">Una hoja sobre otra,</span> <span data-desde=".38">y por sus huecos, los demás colores.</span><small data-desde=".6">La hoja de arriba lleva el primer color del libro; debajo va una hoja por cada color de la combinación.</small></p>
+    </div>
+  </section>
+
+  <!-- Índice dinámico: agrupar, filtrar y buscar; las 581 como tarjetas de papel calado -->
+  <section class="indice grano" id="indice" aria-labelledby="ind-h">
+    <div class="ind-barra" id="ind-barra">
+      <div class="ind-tit">
+        <h2 class="ind-tag" id="ind-h" tabindex="-1"><span class="miga-w">Wada</span><span class="miga-p" aria-hidden="true">·</span><span>Índice</span><span class="ind-actual" id="ind-actual"></span></h2>
+        <p class="ind-conteo"><span id="conteo" role="status"></span><button class="enlace" id="b-quitar" hidden>Quitar filtros</button></p>
+      </div>
+      <div class="ind-ctl">
+        <div class="ctl-fila">
+        <div class="grupo-ctl"><span class="ctl-t" id="fl-agr">Ver por</span>
+          <div class="papeles" id="f-agr" role="group" aria-labelledby="fl-agr">
+            <button class="chip-p ori" data-v="num" aria-pressed="true"><span class="vp-ico vp-num" aria-hidden="true">001</span>Número</button>
+            <button class="chip-p ori" data-v="color" aria-pressed="false"><span class="vp-ico vp-color" aria-hidden="true"><i></i><i></i><i></i></span>Color</button>
+            <button class="chip-p ori" data-v="n" aria-pressed="false"><span class="vp-ico vp-n" aria-hidden="true"><i></i><i></i><i></i></span>Colores</button>
+          </div></div>
+        <div class="grupo-ctl"><span class="ctl-t" id="fl-vol">Tomo</span>
+          <div class="papeles" id="f-vol" role="group" aria-labelledby="fl-vol"><button class="chip-p ori" data-v="0" aria-pressed="true">Todos</button><button class="chip-p ori" data-v="1" aria-pressed="false" aria-label="Tomo I">I</button><button class="chip-p ori" data-v="2" aria-pressed="false" aria-label="Tomo II">II</button></div></div>
+        </div>
+        <label class="busca"><span data-ico="search"></span><span class="oculto">Buscar combinaciones</span><input id="q" type="search" placeholder="Número, nombre o #hex" autocomplete="off" spellcheck="false"><button type="button" class="ib busca-b" id="q-gotero" hidden aria-label="Tomar un color de la pantalla" title="Tomar un color de la pantalla"><span data-ico="gotero"></span></button><span class="busca-c" title="Buscar por un color"><input type="color" id="q-color" value="#793327" aria-label="Buscar por un color elegido"></span></label>
+        <a class="ir-tarjetas" id="ir-tarjetas" href="#grupos">Ir a las combinaciones</a>
+      </div>
+    </div>
+    <!-- pestañas al borde, como en un diccionario: una por grupo -->
+    <nav class="riel" id="riel" aria-label="Grupos del índice"></nav>
+    <div class="grupos" id="grupos"></div>
+    <div class="vacio" id="vacio" hidden><p>Ninguna combinación con esa búsqueda.</p><button class="btn" id="limpiar">Quitar los filtros</button></div>
+  </section>
+</main>
+
+<!-- Lo que acompaña al recorrido: dónde estás (arriba) y qué puedes hacer (abajo) -->
+<div class="guia" id="guia">
+  <button class="miga" id="miga"><span class="miga-w">Wada</span><span class="miga-p" aria-hidden="true">·</span><span id="miga-t"></span></button>
+  <nav class="acc" aria-label="Acciones">
+    <a class="chip-p" id="saltar" href="#indice"><span data-ico="right"></span><span>Ir al índice</span></a>
+    <button class="chip-p" id="abrir-buscar"><span data-ico="search"></span><span>Buscar</span></button>
+    <button class="chip-p solo-icono" id="tema" aria-label="Cambiar a modo oscuro"><span class="tema-i"></span><span class="chip-t">Modo oscuro</span></button>
+    <button class="chip-p solo-icono" id="azar" aria-label="Al azar"><span data-ico="dado"></span><span class="chip-t">Al azar</span></button>
+    <button class="chip-p solo-icono" id="acerca-b" aria-label="Acerca de los datos"><span data-ico="info"></span><span class="chip-t">Acerca</span></button>
+  </nav>
+</div>
+
+<dialog class="detalle" id="detalle" aria-labelledby="d-titulo">
+  <div class="d-fondo" id="d-fondo"></div>
+  <p class="d-pista" id="d-pista" aria-hidden="true"><span data-ico="up"></span><span class="pista-esc">Mueve el papel con la rueda</span><span class="pista-cel">Arrastra el papel</span></p>
+  <div class="d-hoja" id="d-hoja">
+    <div class="d-scroll" id="d-scroll">
+      <div class="d-bar">
+        <button class="ib" id="d-cerrar" aria-label="Cerrar" title="Cerrar (Esc)" data-ico="x"></button>
+        <span class="sp"></span>
+        <span class="d-pos" id="d-pos"></span>
+        <button class="ib" id="d-prev" aria-label="Combinación anterior" title="Anterior (←)" data-ico="left"></button>
+        <button class="ib" id="d-next" aria-label="Combinación siguiente" title="Siguiente (→)" data-ico="right"></button>
+      </div>
+      <h2 class="d-titulo" id="d-titulo" tabindex="-1"></h2>
+      <p class="d-sub" id="d-sub"></p>
+      <div class="d-motivos" id="d-motivos" role="group" aria-label="Patrón del papel"></div>
+      <ul class="d-colores" id="d-colores"></ul>
+      <section class="d-sec" aria-labelledby="d-sec-con">
+        <h3 class="d-sec-t" id="d-sec-con">Contraste</h3>
+        <p class="d-sec-n">Qué tan bien se lee un color sobre otro, del par más legible al menos.</p>
+        <ul class="d-pares" id="d-pares"></ul>
+      </section>
+      <section class="d-sec" aria-labelledby="d-sec-uso">
+        <h3 class="d-sec-t" id="d-sec-uso">En una interfaz</h3>
+        <p class="d-sec-n">Qué color va de fondo, cuál de texto y cuál de acento para que se lea: con el más claro de fondo y con el más oscuro.</p>
+        <div class="d-roles" id="d-roles"></div>
+      </section>
+      <section class="d-sec" aria-labelledby="d-sec-esc">
+        <h3 class="d-sec-t" id="d-sec-esc">Escalas</h3>
+        <p class="d-sec-n">Nueve tonos de cada color con el mismo matiz, para fondos, bordes y estados. El punto marca el más cercano al original; tocar uno copia su HEX.</p>
+        <div class="d-escalas" id="d-escalas"></div>
+        <button class="btn" id="d-esc-css"><span data-ico="copiar"></span>Copiar las escalas (CSS)</button>
+      </section>
+      <section class="d-sec" id="d-llevar" aria-labelledby="d-sec-lle">
+        <h3 class="d-sec-t" id="d-sec-lle">Llevar</h3>
+        <div class="d-fila" role="group" aria-labelledby="d-l-cop"><span class="d-fila-t" id="d-l-cop">Copiar los colores</span>
+          <button class="btn" id="d-hex"><span data-ico="copiar"></span>HEX</button><button class="btn" data-fmt="css">CSS</button><button class="btn" data-fmt="scss">SCSS</button><button class="btn" data-fmt="json">JSON</button><button class="btn" data-fmt="tailwind">Tailwind</button></div>
+        <div class="d-fila" role="group" aria-labelledby="d-l-com"><span class="d-fila-t" id="d-l-com">Compartir</span>
+          <button class="btn" data-enlace><span data-ico="enlace"></span>Copiar el enlace</button></div>
+        <div class="d-fila" id="d-paleta" role="group" aria-labelledby="d-l-pal"><span class="d-fila-t" id="d-l-pal">Paleta para otros programas</span>
+          <button class="btn" data-paleta="ase"><span data-ico="descargar"></span>Adobe (.ase)</button><button class="btn" data-paleta="gpl"><span data-ico="descargar"></span>GIMP e Inkscape (.gpl)</button></div>
+        <div class="d-fila" role="group" aria-labelledby="d-l-baj"><span class="d-fila-t" id="d-l-baj">Descargar el papel</span>
+          <button class="btn" data-bajar="esc"><span data-ico="descargar"></span>Escritorio</button><button class="btn" data-bajar="cel"><span data-ico="descargar"></span>Celular</button><button class="btn" data-bajar="svg"><span data-ico="descargar"></span>SVG</button></div>
+      </section>
+      <section class="d-sec" aria-labelledby="d-sec-par">
+        <h3 class="d-sec-t" id="d-sec-par">Parecidas</h3>
+        <ol class="d-parecidas" id="d-parecidas"></ol>
+      </section>
+      <p class="nota">Los HEX vienen de tintas CMYK impresas: en pantalla son una aproximación. Para imprimir, usa el CMYK.</p>
+      <p class="oculto" id="d-anuncio" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="acerca" id="acerca" aria-labelledby="a-titulo">
+  <div class="a-in">
+    <h2 class="a-titulo" id="a-titulo">Acerca de los datos</h2>
+    <p>Sanzo Wada (1883–1967), pintor y diseñador de vestuario, publicó el <i lang="ja-Latn">Haishoku Sōkan</i> (<span lang="ja">配色総鑑</span>) en seis tomos entre 1933 y 1934. La editorial Seigensha lo reeditó como <i lang="en">A Dictionary of Color Combinations</i>, con 348 combinaciones de 2, 3 y 4 colores; aquí están esas y las 233 del tomo II: <span id="dato-n">581</span> en total.</p>
+    <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas. El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
+    <p>Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y por sus huecos aparecen los demás, uno por hoja. Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
+    <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
+    <p><button class="enlace" id="ver-intro">Volver a ver la introducción</button></p>
+    <p class="a-v">Versión 27, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+    <button class="btn" id="acerca-c">Cerrar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual" hidden></div>
+
+<script>
+const DATA = {"colors":[{"en":"Hermosa Pink","ja":"鴇色","kana":"ときいろ","ro":"tokiiro","hex":"#f9c1ce","cmyk":[0,30,6,0],"g":0},{"en":"Corinthian Pink","ja":"肉色","kana":"にくいろ","ro":"nikuiro","hex":"#f8b6ba","cmyk":[0,35,15,0],"g":0},{"en":"Cameo Pink","ja":"一斤染","kana":"いっこんぞめ","ro":"ikkonzome","hex":"#e0b3b6","cmyk":[10,32,19,0],"g":0},{"en":"Fawn","ja":"桜鼠","kana":"さくらねずみ","ro":"sakuranezumi","hex":"#d1b0a7","cmyk":[18,31,30,0],"g":0},{"en":"Light Brown Drab","ja":"梅鼠","kana":"うめねず","ro":"umenezu","hex":"#b59392","cmyk":[8,30,20,25],"g":0},{"en":"Coral Red","ja":"珊瑚珠色","kana":"さんごしゅいろ","ro":"sangoshuiro","hex":"#f58e84","cmyk":[0,55,40,0],"g":0},{"en":"Fresh Color","ja":"柿色","kana":"かきいろ","ro":"kakiiro","hex":"#f6917e","cmyk":[0,53,45,0],"g":0},{"en":"Grenadine Pink","ja":"洗朱","kana":"あらいしゅ","ro":"araishu","hex":"#f48067","cmyk":[0,62,58,0],"g":0},{"en":"Eosine Pink","ja":"浅紅","kana":"うすくれない","ro":"usukurenai","hex":"#f37f94","cmyk":[0,63,23,0],"g":0},{"en":"Spinel Red","ja":"紅梅色","kana":"こうばいいろ","ro":"koubaiiro","hex":"#f27291","cmyk":[0,70,21,0],"g":0},{"en":"Old Rose","ja":"長春色","kana":"ちょうしゅんいろ","ro":"choushun'iro","hex":"#d46d7a","cmyk":[15,70,40,0],"g":0},{"en":"Eugenia Red (A)","ja":"緋褪色","kana":"ひざめいろ","ro":"hizameiro","hex":"#e2625e","cmyk":[7,76,60,0],"g":0},{"en":"Eugenia Red (B)","ja":"浅緋","kana":"うすひ","ro":"usuhi","hex":"#da525d","cmyk":[0,80,50,10],"g":0},{"en":"Raw Sienna","ja":"檜皮色","kana":"ひわだいろ","ro":"hiwadairo","hex":"#bb7125","cmyk":[18,58,100,12],"g":0},{"en":"Vinaceous Tawny","ja":"柿渋色","kana":"かきしぶいろ","ro":"kakishibuiro","hex":"#c56127","cmyk":[17,72,100,6],"g":0},{"en":"Jasper Red","ja":"紅柿色","kana":"べにかきいろ","ro":"benikakiiro","hex":"#eb5324","cmyk":[2,83,100,0],"g":0},{"en":"Spectrum Red","ja":"赤色","kana":"あかいろ","ro":"akairo","hex":"#e31f26","cmyk":[5,100,100,0],"g":0},{"en":"Red Orange","ja":"朱色","kana":"しゅいろ","ro":"shuiro","hex":"#dd4027","cmyk":[9,90,100,0],"g":0},{"en":"Etruscan Red","ja":"雀茶","kana":"すずめちゃ","ro":"suzumecha","hex":"#c55347","cmyk":[16,80,74,6],"g":0},{"en":"Burnt Sienna","ja":"栗梅","kana":"くりうめ","ro":"kuriume","hex":"#ae5224","cmyk":[22,76,100,15],"g":0},{"en":"Ocher Red","ja":"小豆茶","kana":"あずきちゃ","ro":"azukicha","hex":"#ab544d","cmyk":[18,73,63,20],"g":0},{"en":"Scarlet","ja":"紅","kana":"くれない","ro":"kurenai","hex":"#cb2f43","cmyk":[10,95,72,7],"g":0},{"en":"Carmine","ja":"臙脂色","kana":"えんじいろ","ro":"enjiiro","hex":"#cc1236","cmyk":[0,100,75,16],"g":0},{"en":"Indian Lake","ja":"浅蘇芳","kana":"うすすおう","ro":"ususuou","hex":"#c53c69","cmyk":[12,89,35,9],"g":0},{"en":"Rosolanc Purple","ja":"牡丹色","kana":"ぼたんいろ","ro":"botan'iro","hex":"#b73f74","cmyk":[30,90,33,0],"g":0},{"en":"Pomegranate Purple","ja":"苺色","kana":"いちごいろ","ro":"ichigoiro","hex":"#b71f57","cmyk":[23,100,50,6],"g":0},{"en":"Hydrangea Red","ja":"小豆色","kana":"あずきいろ","ro":"azukiiro","hex":"#a94151","cmyk":[38,90,70,0],"g":0},{"en":"Brick Red","ja":"柿色","kana":"かきいろ","ro":"kakiiro","hex":"#a84222","cmyk":[22,84,100,18],"g":0},{"en":"Carmine Red","ja":"紅色","kana":"べにいろ","ro":"beniiro","hex":"#a62c37","cmyk":[25,95,80,16],"g":0},{"en":"Pompeian Red","ja":"紅樺色","kana":"べにかばいろ","ro":"benikabairo","hex":"#ab2439","cmyk":[18,97,74,19],"g":0},{"en":"Red","ja":"茜色","kana":"あかねいろ","ro":"akaneiro","hex":"#a72144","cmyk":[30,100,70,10],"g":0},{"en":"Brown","ja":"鳶茶色","kana":"とびちゃいろ","ro":"tobichairo","hex":"#7c4226","cmyk":[35,74,90,35],"g":0},{"en":"Hay's Russet","ja":"鳶色","kana":"とびいろ","ro":"tobiiro","hex":"#793327","cmyk":[37,85,87,35],"g":0},{"en":"Vandyke Red","ja":"紅海老茶","kana":"べにえびちゃ","ro":"beniebicha","hex":"#82241f","cmyk":[32,95,95,33],"g":0},{"en":"Pansy Purple","ja":"蘇芳色","kana":"すおういろ","ro":"suouiro","hex":"#7d133a","cmyk":[34,100,60,34],"g":0},{"en":"Pale Burnt Lake","ja":"海老茶色","kana":"えびちゃいろ","ro":"ebichairo","hex":"#802626","cmyk":[25,90,80,40],"g":0},{"en":"Violet Red","ja":"京紫","kana":"きょうむらさき","ro":"kyoumurasaki","hex":"#642d5e","cmyk":[75,100,50,5],"g":0},{"en":"Vistoris Lake","ja":"栗皮色","kana":"くりかわいろ","ro":"kurikawairo","hex":"#6d4145","cmyk":[40,71,55,40],"g":0},{"en":"Sulphur Yellow","ja":"蒸栗色","kana":"むしくりいろ","ro":"mushikuriiro","hex":"#f5ecc2","cmyk":[4,4,28,0],"g":1},{"en":"Pale Lemon Yellow","ja":"淡卵色","kana":"うすたまごいろ","ro":"usutamagoiro","hex":"#ffefae","cmyk":[0,4,38,0],"g":1},{"en":"Naples Yellow","ja":"淡黄蘗","kana":"うすきはだ","ro":"usukihada","hex":"#fbe6a0","cmyk":[2,7,44,0],"g":1},{"en":"Ivory Buff","ja":"白茶","kana":"しらちゃ","ro":"shiracha","hex":"#ebd3a2","cmyk":[8,15,40,0],"g":1},{"en":"Seashell Pink","ja":"肌色","kana":"はだいろ","ro":"hadairo","hex":"#fdd4bd","cmyk":[0,19,23,0],"g":1},{"en":"Light Pinkish Cinnamon","ja":"淡香色","kana":"うすこういろ","ro":"usukouiro","hex":"#fcc79b","cmyk":[0,25,40,0],"g":1},{"en":"Pinkish Cinnamon","ja":"砥粉色","kana":"とのこいろ","ro":"tonokoiro","hex":"#eeb480","cmyk":[5,32,53,0],"g":1},{"en":"Cinnamon Buff","ja":"玉蜀黍色","kana":"とうもろこしいろ","ro":"toumorokoshiiro","hex":"#fdc57e","cmyk":[0,25,57,0],"g":1},{"en":"Cream Yellow","ja":"卵色","kana":"たまごいろ","ro":"tamagoiro","hex":"#fdbf68","cmyk":[0,28,68,0],"g":1},{"en":"Golden Yellow","ja":"金茶","kana":"きんちゃ","ro":"kincha","hex":"#f3a257","cmyk":[2,42,74,0],"g":1},{"en":"Vinaceous Cinnamon","ja":"香色","kana":"こういろ","ro":"kouiro","hex":"#eea78c","cmyk":[4,40,42,0],"g":1},{"en":"Ochraceous Salmon","ja":"欵冬色","kana":"ふきいろ","ro":"fukiiro","hex":"#d8a37b","cmyk":[15,38,55,0],"g":1},{"en":"Isabella Color","ja":"落葉色","kana":"おちばいろ","ro":"ochibairo","hex":"#c5a56e","cmyk":[15,28,60,10],"g":1},{"en":"Maple","ja":"幹色","kana":"みきいろ","ro":"mikiiro","hex":"#c59f6b","cmyk":[5,26,56,20],"g":1},{"en":"Olive Buff","ja":"桑色白茶","kana":"くわいろしらちゃ","ro":"kuwairoshiracha","hex":"#c1c494","cmyk":[16,6,42,12],"g":1},{"en":"Ecru","ja":"灰汁色","kana":"あくいろ","ro":"akuiro","hex":"#c2ae93","cmyk":[20,25,40,6],"g":1},{"en":"Yellow","ja":"黄色","kana":"きいろ","ro":"kiiro","hex":"#fff200","cmyk":[0,0,100,0],"g":1},{"en":"Lemon Yellow","ja":"金絲雀色","kana":"かなりやいろ","ro":"kanariyairo","hex":"#f8ed43","cmyk":[5,0,85,0],"g":1},{"en":"Apricot Yellow","ja":"鬱金色","kana":"うこんいろ","ro":"ukon'iro","hex":"#ffdd00","cmyk":[0,10,100,0],"g":1},{"en":"Pyrite Yellow","ja":"淡青朽葉","kana":"うすあおくちば","ro":"usuaokuchiba","hex":"#cab356","cmyk":[23,25,80,0],"g":1},{"en":"Olive Ocher","ja":"油色","kana":"あぶらいろ","ro":"aburairo","hex":"#d6b43e","cmyk":[18,26,90,0],"g":1},{"en":"Yellow Ocher","ja":"山吹茶","kana":"やまぶきちゃ","ro":"yamabukicha","hex":"#e2b540","cmyk":[12,28,88,0],"g":1},{"en":"Orange Yellow","ja":"山吹色","kana":"やまぶきいろ","ro":"yamabukiiro","hex":"#fcb315","cmyk":[0,33,100,0],"g":1},{"en":"Yellow Orange","ja":"柑子色","kana":"こうじいろ","ro":"koujiiro","hex":"#f99d1b","cmyk":[0,45,100,0],"g":1},{"en":"Apricot Orange","ja":"深支子","kana":"こきくちなし","ro":"kokikuchinashi","hex":"#f68c50","cmyk":[0,55,75,0],"g":1},{"en":"Orange","ja":"橙色","kana":"とうしょく","ro":"toushoku","hex":"#f37420","cmyk":[0,68,100,0],"g":1},{"en":"Peach Red","ja":"杏色","kana":"あんずいろ","ro":"anzuiro","hex":"#f15a30","cmyk":[0,80,90,0],"g":1},{"en":"English Red","ja":"蒲色","kana":"かばいろ","ro":"kabairo","hex":"#d96629","cmyk":[13,73,100,0],"g":1},{"en":"Cinnamon Rufous","ja":"代赭色","kana":"たいしゃいろ","ro":"taishairo","hex":"#c27544","cmyk":[20,60,82,5],"g":1},{"en":"Orange Rufous","ja":"飴色","kana":"あめいろ","ro":"ameiro","hex":"#c16b27","cmyk":[18,65,100,8],"g":1},{"en":"Sulphine Yellow","ja":"黄蘗色","kana":"きはだいろ","ro":"kihadairo","hex":"#c19f2c","cmyk":[24,32,100,4],"g":1},{"en":"Khaki","ja":"黄茶","kana":"きちゃ","ro":"kicha","hex":"#bc892b","cmyk":[24,45,100,6],"g":1},{"en":"Citron Yellow","ja":"菜種油色","kana":"なたねゆいろ","ro":"nataneyuiro","hex":"#b2b73e","cmyk":[35,17,95,0],"g":1},{"en":"Citrine","ja":"青朽葉","kana":"あおくちば","ro":"aokuchiba","hex":"#b09f36","cmyk":[36,32,100,0],"g":1},{"en":"Buffy Citrine","ja":"黄海松茶","kana":"きみるちゃ","ro":"kimirucha","hex":"#96874d","cmyk":[42,40,82,8],"g":1},{"en":"Dark Citrine","ja":"路考茶","kana":"ろこうちゃ","ro":"rokoucha","hex":"#8b835b","cmyk":[38,34,67,20],"g":1},{"en":"Light Grayish Olive","ja":"利久茶","kana":"りきゅうちゃ","ro":"rikyuucha","hex":"#848061","cmyk":[43,36,62,19],"g":1},{"en":"Kronbergs Green","ja":"鶯色","kana":"うぐいすいろ","ro":"uguisuiro","hex":"#84875e","cmyk":[48,35,70,12],"g":1},{"en":"Olive","ja":"橄欖色","kana":"オリーブ","ro":"oriibu","hex":"#837e31","cmyk":[48,38,100,15],"g":1},{"en":"Orange Citrine","ja":"銀煤竹","kana":"ぎんすすたけ","ro":"ginsusutake","hex":"#986f2d","cmyk":[28,48,92,24],"g":1},{"en":"Sudan Brown","ja":"丁字茶","kana":"ちょうじちゃ","ro":"choujicha","hex":"#a36752","cmyk":[25,60,65,19],"g":1},{"en":"Olive Green","ja":"海松茶","kana":"みるちゃ","ro":"mirucha","hex":"#6b7140","cmyk":[56,40,85,22],"g":1},{"en":"Light Brownish Olive","ja":"鶯茶","kana":"うぐいすちゃ","ro":"uguisucha","hex":"#806e4b","cmyk":[42,46,73,24],"g":1},{"en":"Deep Grayish Olive","ja":"生壁色","kana":"なまかべいろ","ro":"namakabeiro","hex":"#635a3a","cmyk":[50,48,78,37],"g":1},{"en":"Pale Raw Umber","ja":"媚茶色","kana":"こびちゃいろ","ro":"kobichairo","hex":"#71502f","cmyk":[46,63,87,32],"g":1},{"en":"Sepia","ja":"憲法色","kana":"けんぼういろ","ro":"kenbouiro","hex":"#644b1e","cmyk":[48,60,100,40],"g":1},{"en":"Madder Brown","ja":"赤白橡","kana":"あかしろつるばみ","ro":"akashirotsurubami","hex":"#762c19","cmyk":[36,88,100,38],"g":1},{"en":"Mars Brown / Tobacco","ja":"煙草色","kana":"たばこいろ","ro":"tabakoiro","hex":"#653514","cmyk":[39,76,100,47],"g":1},{"en":"Vandyke Brown","ja":"焦茶色","kana":"こげちゃいろ","ro":"kogechairo","hex":"#4b3317","cmyk":[56,71,97,52],"g":1},{"en":"Turquoise Green","ja":"白緑","kana":"びゃくろく","ro":"byakuroku","hex":"#b5decc","cmyk":[29,0,24,0],"g":2},{"en":"Glaucous Green","ja":"裏葉色","kana":"うらはいろ","ro":"urahairo","hex":"#b4cdc2","cmyk":[30,9,24,0],"g":2},{"en":"Dark Greenish Glaucous","ja":"若苗色","kana":"わかなえいろ","ro":"wakanaeiro","hex":"#b7c2a9","cmyk":[30,15,36,0],"g":2},{"en":"Yellow Green","ja":"若草色","kana":"わかくさいろ","ro":"wakakusairo","hex":"#afd472","cmyk":[35,0,72,0],"g":2},{"en":"Light Green Yellow","ja":"鶸色","kana":"ひわいろ","ro":"hiwairo","hex":"#c7d14f","cmyk":[26,5,85,0],"g":2},{"en":"Night Green","ja":"鶸萌木","kana":"ひわもえぎ","ro":"hiwamoegi","hex":"#87c540","cmyk":[52,0,100,0],"g":2},{"en":"Olive Yellow","ja":"苔色","kana":"こけいろ","ro":"kokeiro","hex":"#a6a159","cmyk":[40,30,80,0],"g":2},{"en":"Artemisia Green","ja":"千草鼠","kana":"ちぐさねずみ","ro":"chigusanezumi","hex":"#709390","cmyk":[57,28,39,8],"g":2},{"en":"Andover Green","ja":"山鳩色","kana":"やまばといろ","ro":"yamabatoiro","hex":"#6d7e77","cmyk":[60,40,50,10],"g":2},{"en":"Rainette Green","ja":"松葉色","kana":"まつばいろ","ro":"matsubairo","hex":"#8fa071","cmyk":[42,20,62,10],"g":2},{"en":"Chromium Green","ja":"老緑","kana":"おいみどり","ro":"oimidori","hex":"#719470","cmyk":[50,16,58,20],"g":2},{"en":"Pistachio Green","ja":"木賊色","kana":"とくさいろ","ro":"tokusairo","hex":"#648f7b","cmyk":[64,29,56,6],"g":2},{"en":"Sea Green","ja":"若竹色","kana":"わかたけいろ","ro":"wakatakeiro","hex":"#00b49b","cmyk":[80,0,51,0],"g":2},{"en":"Benzol Green","ja":"青竹色","kana":"あおたけいろ","ro":"aotakeiro","hex":"#00978d","cmyk":[100,15,55,0],"g":2},{"en":"Light Porcelain Green","ja":"老竹色","kana":"おいたけいろ","ro":"oitakeiro","hex":"#00908a","cmyk":[86,22,50,3],"g":2},{"en":"Green","ja":"緑色","kana":"みどりいろ","ro":"midoriiro","hex":"#489b6e","cmyk":[75,21,73,0],"g":2},{"en":"Dull Viridian Green","ja":"草色","kana":"くさいろ","ro":"kusairo","hex":"#009465","cmyk":[90,20,80,0],"g":2},{"en":"Oil Green","ja":"麹塵","kana":"きくじん","ro":"kikujin","hex":"#819238","cmyk":[53,28,100,8],"g":2},{"en":"Diamine Green","ja":"常磐色","kana":"ときわいろ","ro":"tokiwairo","hex":"#1a7444","cmyk":[87,32,91,18],"g":2},{"en":"Cossack Green","ja":"萌木色","kana":"もえぎいろ","ro":"moegiiro","hex":"#437742","cmyk":[76,32,91,18],"g":2},{"en":"Lincoln Green","ja":"海松色","kana":"みるいろ","ro":"miruiro","hex":"#555832","cmyk":[60,48,86,37],"g":2},{"en":"Blackish Olive","ja":"藍海松茶","kana":"あいみるちゃ","ro":"aimirucha","hex":"#42533e","cmyk":[56,32,63,55],"g":2},{"en":"Deep Slate Olive","ja":"千斎茶","kana":"せんさいちゃ","ro":"sensaicha","hex":"#253122","cmyk":[76,60,80,62],"g":2},{"en":"Nile Blue","ja":"水色","kana":"みずいろ","ro":"mizuiro","hex":"#bce4e5","cmyk":[25,0,10,0],"g":3},{"en":"Pale King's Blue","ja":"瓶覗","kana":"かめのぞき","ro":"kamenozoki","hex":"#a7d4e4","cmyk":[33,4,7,0],"g":3},{"en":"Light Glaucous Blue","ja":"深川鼠","kana":"ふかがわねずみ","ro":"fukagawanezumi","hex":"#a5c8d1","cmyk":[35,10,14,0],"g":3},{"en":"Salvia Blue","ja":"空色","kana":"そらいろ","ro":"sorairo","hex":"#97acc8","cmyk":[41,25,10,0],"g":3},{"en":"Cobalt Green","ja":"青磁色","kana":"せいじいろ","ro":"seijiiro","hex":"#96d1aa","cmyk":[42,0,42,0],"g":3},{"en":"Calamine Blue","ja":"淡浅葱","kana":"うすあさぎ","ro":"usuasagi","hex":"#78cdd0","cmyk":[50,0,20,0],"g":3},{"en":"Venice Green","ja":"水浅葱","kana":"みずあさぎ","ro":"mizuasagi","hex":"#62c6bf","cmyk":[58,0,30,0],"g":3},{"en":"Cerulian Blue","ja":"花浅葱","kana":"はなあさぎ","ro":"hanaasagi","hex":"#0093a5","cmyk":[84,26,32,0],"g":3},{"en":"Peacock Blue","ja":"浅葱色","kana":"あさぎいろ","ro":"asagiiro","hex":"#00939b","cmyk":[100,19,43,0],"g":3},{"en":"Green Blue","ja":"納戸鼠","kana":"なんどねずみ","ro":"nandonezumi","hex":"#099197","cmyk":[82,24,40,3],"g":3},{"en":"Olympic Blue","ja":"浅縹","kana":"うすはなだ","ro":"usuhanada","hex":"#5a82b3","cmyk":[69,44,10,0],"g":3},{"en":"Blue","ja":"青色","kana":"あおいろ","ro":"aoiro","hex":"#006eb8","cmyk":[95,54,0,0],"g":3},{"en":"Antwarp Blue","ja":"納戸色","kana":"なんどいろ","ro":"nandoiro","hex":"#007190","cmyk":[100,40,30,10],"g":3},{"en":"Helvetia Blue","ja":"勝色","kana":"かついろ","ro":"katsuiro","hex":"#005b8d","cmyk":[100,62,19,10],"g":3},{"en":"Dark Medici Blue","ja":"藍鼠","kana":"あいねずみ","ro":"ainezumi","hex":"#547076","cmyk":[70,45,45,15],"g":3},{"en":"Dusky Green","ja":"海松藍","kana":"みるあい","ro":"miruai","hex":"#004f46","cmyk":[100,30,64,50],"g":3},{"en":"Deep Lyons Blue","ja":"群青色","kana":"ぐんじょういろ","ro":"gunjouiro","hex":"#1c4286","cmyk":[100,85,15,6],"g":3},{"en":"Violet Blue","ja":"花色","kana":"はないろ","ro":"hanairo","hex":"#40456a","cmyk":[85,79,38,16],"g":3},{"en":"Vandar Poel's Blue","ja":"縹色","kana":"はなだいろ","ro":"hanadairo","hex":"#064f6e","cmyk":[100,73,43,10],"g":3},{"en":"Dark Tyrian Blue","ja":"深縹","kana":"こきはなだ","ro":"kokihanada","hex":"#12354e","cmyk":[90,66,36,50],"g":3},{"en":"Dull Violet Black","ja":"褐色","kana":"かちいろ","ro":"kachiiro","hex":"#1e0e3f","cmyk":[95,106,38,50],"g":3},{"en":"Deep Indigo","ja":"紺色","kana":"こんいろ","ro":"kon'iro","hex":"#051230","cmyk":[100,92,52,60],"g":3},{"en":"Deep Slate Green","ja":"鉄色","kana":"てついろ","ro":"tetsuiro","hex":"#112f2c","cmyk":[80,50,60,70],"g":3},{"en":"Grayish Lavender (A)","ja":"藤色","kana":"ふじいろ","ro":"fujiiro","hex":"#b5b1d8","cmyk":[28,28,0,0],"g":4},{"en":"Grayish Lavender (B)","ja":"薄色","kana":"うすいろ","ro":"usuiro","hex":"#c0a9b3","cmyk":[25,33,20,0],"g":4},{"en":"Laelia Pink","ja":"紅藤","kana":"べにふじ","ro":"benifuji","hex":"#ca92a8","cmyk":[20,48,18,0],"g":4},{"en":"Lilac","ja":"鳩羽紫","kana":"はとばむらさき","ro":"hatobamurasaki","hex":"#b984af","cmyk":[28,54,8,0],"g":4},{"en":"Eupatorium Purple","ja":"梅紫","kana":"うめむらさき","ro":"umemurasaki","hex":"#bf5892","cmyk":[25,79,12,0],"g":4},{"en":"Light Mauve","ja":"浅紫","kana":"うすむらさき","ro":"usumurasaki","hex":"#9a72aa","cmyk":[43,62,5,0],"g":4},{"en":"Aconite Violet","ja":"半色","kana":"はしたいろ","ro":"hashitairo","hex":"#a36aa5","cmyk":[39,68,5,0],"g":4},{"en":"Dull Blue Violet","ja":"藤納戸","kana":"ふじなんど","ro":"fujinando","hex":"#80719e","cmyk":[57,60,17,0],"g":4},{"en":"Dark Soft Violet","ja":"二藍","kana":"ふたあい","ro":"futaai","hex":"#66629c","cmyk":[70,68,13,0],"g":4},{"en":"Blue Violet","ja":"桔梗色","kana":"ききょういろ","ro":"kikyouiro","hex":"#6450a1","cmyk":[72,80,0,0],"g":4},{"en":"Purple Drab","ja":"浅滅紫","kana":"うすけしむらさき","ro":"usukeshimurasaki","hex":"#84565b","cmyk":[38,65,49,26],"g":4},{"en":"Deep Violet / Plumbeous","ja":"藤鼠","kana":"ふじねずみ","ro":"fujinezumi","hex":"#70727c","cmyk":[61,52,43,7],"g":4},{"en":"Vernonia Purple","ja":"牡丹鼠","kana":"ぼたんねずみ","ro":"botannezumi","hex":"#8c4c62","cmyk":[42,78,46,15],"g":4},{"en":"Dark Slate Purple","ja":"葡萄色","kana":"えびいろ","ro":"ebiiro","hex":"#704357","cmyk":[64,85,60,10],"g":4},{"en":"Taupe Brown","ja":"濃色","kana":"こきいろ","ro":"kokiiro","hex":"#7a4456","cmyk":[30,70,35,40],"g":4},{"en":"Violet Carmine","ja":"桑染色","kana":"くわぞめいろ","ro":"kuwazomeiro","hex":"#713b4c","cmyk":[64,90,70,10],"g":4},{"en":"Violet","ja":"紫色","kana":"むらさきいろ","ro":"murasakiiro","hex":"#4f4086","cmyk":[85,90,18,0],"g":4},{"en":"Red Violet","ja":"菖蒲色","kana":"あやめいろ","ro":"ayameiro","hex":"#59256a","cmyk":[76,100,25,15],"g":4},{"en":"Cotinga Purple","ja":"杜若色","kana":"かきつばたいろ","ro":"kakitsubatairo","hex":"#501345","cmyk":[66,100,42,40],"g":4},{"en":"Dusky Madder Violet","ja":"黒紫","kana":"こくし","ro":"kokushi","hex":"#4e1d4c","cmyk":[75,100,46,30],"g":4},{"en":"White","ja":"白色","kana":"しろいろ","ro":"shiroiro","hex":"#ffffff","cmyk":[0,0,0,0],"g":5},{"en":"Neutral Gray","ja":"銀鼠","kana":"ぎんねず","ro":"ginnezu","hex":"#b6bfc1","cmyk":[29,18,20,0],"g":5},{"en":"Mineral Gray","ja":"鼠色","kana":"ねずみいろ","ro":"nezumiiro","hex":"#a2b0ad","cmyk":[33,18,25,7],"g":5},{"en":"Warm Gray","ja":"灰色","kana":"はいいろ","ro":"haiiro","hex":"#a1a39a","cmyk":[37,28,36,3],"g":5},{"en":"Slate Color","ja":"石板色","kana":"せきばんいろ","ro":"sekiban'iro","hex":"#34454c","cmyk":[85,70,62,30],"g":5},{"en":"Black","ja":"黒色","kana":"くろいろ","ro":"kuroiro","hex":"#111314","cmyk":[20,10,15,100],"g":5},{"en":"Pale Purplish Vinaceous","ja":"櫻色","kana":"さくらいろ","ro":"sakurairo","hex":"#fde1e2","cmyk":[0,13,8,0],"g":0,"v2only":1},{"en":"Pale Cinnamon-Pink","ja":"灰櫻","kana":"はいさくら","ro":"haisakura","hex":"#f6e0cd","cmyk":[3,12,19,0],"g":1,"v2only":1},{"en":"Pale Ecru-Drab","ja":"薄梅鼠","kana":"うすうめねずみ","ro":"usuumenezumi","hex":"#c5b7ad","cmyk":[23,25,27,0],"g":1,"v2only":1},{"en":"Sea-foam Yellow","ja":"利休白茶","kana":"りきゅうしらちゃ","ro":"rikyuushiracha","hex":"#f0e9be","cmyk":[6,6,29,0],"g":1,"v2only":1},{"en":"Dull Citrine","ja":"鶸茶","kana":"ひわちゃ","ro":"hiwacha","hex":"#8a8259","cmyk":[52,45,78,0],"g":1,"v2only":1},{"en":"Pale Turtle Green","ja":"錆青磁","kana":"さびせいじ","ro":"sabiseiji","hex":"#c2d895","cmyk":[25,10,45,0],"g":2,"v2only":1},{"en":"Grape Green","ja":"柳茶","kana":"やなぎちゃ","ro":"yanagicha","hex":"#a3b063","cmyk":[41,25,74,0],"g":2,"v2only":1},{"en":"Pale King's Blue","ja":"藍白","kana":"あいじろ","ro":"aijiro","hex":"#f1f6e9","cmyk":[5,1,9,0],"g":3,"v2only":1},{"en":"Pale Methy Blue","ja":"錆浅葱","kana":"さびあさぎ","ro":"sabiasagi","hex":"#50b4b8","cmyk":[65,12,30,0],"g":3,"v2only":1},{"en":"Violet Ultramarine","ja":"濃桔梗色","kana":"こいききょういろ","ro":"koikikyouiro","hex":"#4822b4","cmyk":[85,100,0,0],"g":4,"v2only":1},{"en":"Dark Perilla Purple","ja":"紫紺","kana":"しこん","ro":"shikon","hex":"#4e2b1c","cmyk":[77,95,85,20],"g":4,"v2only":1},{"en":"Dull Purplish Black","ja":"茄子紺","kana":"なすこん","ro":"nasukon","hex":"#3a381b","cmyk":[85,85,90,20],"g":4,"v2only":1}],"combos":[[65,117],[129,61],[39,13],[150,50],[106,128],[131,7],[88,63],[66,133],[140,36],[73,66],[155,41],[119,50],[13,145],[40,9],[133,100],[111,33],[12,99],[152,3],[92,85],[135,115],[7,99],[126,54],[138,45],[145,83],[18,110],[82,47],[1,157],[131,84],[113,75],[155,29],[39,17],[92,49],[13,157],[8,154],[28,4],[68,87],[150,27],[105,126],[22,123],[14,70],[73,115],[149,59],[139,1],[120,101],[42,55],[63,158],[134,18],[24,123],[111,121],[152,41],[121,28],[158,38],[61,152],[100,112],[10,153],[134,149],[147,157],[99,32],[71,8],[129,39],[151,91],[158,54],[37,117],[139,141],[68,115],[79,58],[129,120],[54,4],[158,156],[107,13],[49,29],[111,38],[96,82],[119,87],[111,127],[39,156],[12,128],[116,44],[119,84],[38,138],[47,156],[32,152],[127,52],[42,132],[122,14],[13,99],[70,1],[121,42],[61,127],[139,8],[37,67],[5,100],[112,71],[125,41],[32,130],[76,59],[1,18],[84,127],[39,117],[72,140],[126,2],[41,67],[152,66],[38,28],[2,97],[130,122],[74,56],[8,27],[39,108],[31,86],[39,90],[158,7],[42,86],[122,60],[40,64],[142,2],[22,158],[86,59],[129,112],[2,29],[107,49,31],[100,46,22],[5,147,55],[93,59,35],[117,3,127],[59,126,41],[45,98,141],[116,138,1],[69,113,56],[28,149,13],[65,118,13],[71,47,38],[99,33,71],[8,138,150],[113,38,106],[150,21,103],[18,98,45],[47,116,55],[154,131,113],[47,157,122],[63,129,90],[26,113,68],[156,121,136],[63,158,24],[130,31,70],[69,105,81],[87,33,9],[60,117,58],[132,63,58],[42,70,88],[61,128,38],[18,112,32],[8,60,70],[22,54,121],[100,15,131],[149,58,114],[34,58,120],[66,92,55],[115,69,133],[124,82,68],[44,123,31],[96,10,136],[87,122,56],[60,149,17],[37,9,2],[7,40,132],[111,53,128],[128,55,145],[1,156,39],[24,60,150],[61,88,35],[122,150,66],[55,84,87],[147,134,1],[52,44,142],[115,0,42],[72,35,133],[112,41,119],[17,126,47],[138,154,45],[151,149,28],[86,13,131],[145,150,144],[74,41,9],[39,4,18],[32,121,49],[134,123,139],[114,96,113],[116,55,109],[158,65,41],[121,4,59],[46,144,86],[101,40,7],[15,120,42],[9,39,154],[70,142,111],[141,8,154],[102,56,19],[126,20,80],[52,28,97],[76,7,114],[114,157,87],[48,107,39],[24,112,66],[48,35,149],[1,66,47],[158,88,78],[119,38,122],[61,113,41],[55,107,45],[131,62,93],[77,113,29],[56,111,48],[78,41,149],[137,46,121],[15,158,102],[35,49,105],[144,133,123],[15,125,97],[139,25,49],[158,28,154],[61,59,67],[4,49,87],[124,9,147],[146,125,22],[149,46,37],[117,112,0],[28,154,39],[154,109,47],[7,87,114],[32,2,120],[131,22,44],[127,28,72],[111,82,45],[61,41,134],[143,126,69],[28,113,84],[156,151,49],[4,88,57],[6,117,54],[17,124,39,50],[8,105,19,158],[13,79,41,157],[4,122,14,95],[104,157,129,28],[27,1,38,45],[13,100,126,56],[133,69,8,146],[58,124,32,53],[57,64,99,110],[30,105,157,54],[12,68,119,13],[62,55,151,157],[135,76,38,1],[115,158,57,13],[158,63,48,103],[121,16,139,60],[44,76,35,122],[119,156,55,123],[10,99,88,48],[156,30,39,115],[41,12,106,71],[44,157,19,87],[1,117,17,89],[93,10,130,56],[16,41,96,100],[121,61,100,46],[109,4,110,13],[139,35,13,158],[38,12,79,106],[114,132,25,119],[113,87,63,39],[34,154,0,78],[73,138,64,120],[18,53,84,147],[42,158,8,90],[9,130,76,24],[58,125,106,46],[13,129,48,53],[107,147,12,135],[122,100,39,114],[136,51,114,12],[35,97,116,20],[11,99,56,125],[4,64,19,87],[60,118,19,127],[111,8,57,115],[61,147,83,158],[130,55,127,91],[107,37,39,114],[115,114,99,91],[39,53,44,50],[13,87,94,102],[106,46,113,38],[46,54,130,121],[82,49,38,157],[19,61,127,79],[55,64,13,158],[104,48,122,23],[115,46,7,87],[16,41,139,96],[46,53,122,110],[40,64,154,109],[100,46,73,32],[44,56,87,70],[103,110,100,55],[151,133,22,139],[65,3,114,21],[47,62,128,127],[76,44,109,38],[29,89,46,91],[19,94,123,61],[22,158,105,54],[152,126,8,32],[47,137,38,7],[150,33,103,149],[87,43,55,53],[80,132,125,108],[56,61,13,106],[104,5,112,38],[38,113,4,109],[142,137,27,16],[45,70,158,84],[29,139,120,154],[132,40,12,59],[92,38,64,90],[53,8,134,13],[27,101,62,86],[157,46,134,151],[110,113,52,119],[138,149,23,130],[109,125,5,21],[114,55,19,121],[76,122,90,42],[33,157,61,149],[32,8,39,108],[37,148,158,135],[60,134,125,28],[65,49,127,112],[64,99,158,154],[106,112,109,7],[109,46,1,77],[41,81,128,19],[139,45,158,126],[142,32,110,116],[91,24,95,87],[99,123,136,93],[151,106,109,52]],"combos2":[[42,153,38,88,134],[70,43,40,35,13,44,71],[86,101,53,73,144],[19,61,43,10,0,30],[158,16,41,129,114,156],[134,56,10,144,127,51],[112,30,116,153,71],[136,105,68,130,75],[163,131,65,69,95,59],[153,12,37,155,51],[23,3,30,9,16,139],[126,140,41,69,154],[131,102,39,64,110],[42,28,2,72,44,110,132],[21,151,78,52,137,6],[141,112,117,133,123,134,126],[112,20,124,48,131],[58,128,97,11,47,80],[41,126,133],[54,114,0,115,87],[123,130,13,38,9],[114,45,135,102],[134,70,39,112,154],[8,11,3,120,93],[120,8,42,143],[152,38,57,45],[34,40,3,1,7],[3,37,8],[71,57,40,108,94],[2,65,132,94,108,77],[63,132,94,111],[130,111,69],[48,55,135,153,52,113],[37,92,42,86],[103,25,6,169,4],[159,115,132,70,10],[123,127,154],[153,8,16,131],[67,127,142,136,134],[165,38,99],[114,118,83,153],[46,63,104,107],[92,160,41,135],[128,112,162,155],[24,170,45,118],[161,111,165,167,168],[40,167,5,12,170],[153,128,154,1],[161,151,0,26],[52,163,80],[121,89,153,125,98],[68,130,121],[125,106,16,90],[72,39,4,112],[100,38,130,33,147],[41,6,13],[109,17,80,77],[37,112,131],[88,43,85,70],[62,42,49,66,3,23],[95,131,67],[2,136,152,133],[157,88,25,38,111],[17,158,124,41],[103,107,18],[1,16,39,44,54],[67,59,130,94],[23,128,89,38,58],[158,15,111],[68,106,130,164],[3,78,157,111,155],[113,39,83,15,154],[114,158,59],[43,121,69],[158,17,69],[114,62,30,158,120],[117,97,153,40,37,63],[84,117,164,7,158],[170,1,21,153,97,69],[115,101,8,63],[158,48,148,41,122,137,30],[158,53,1,122,137,11],[120,154,158,153,57,67],[85,10,52,50,111],[158,39,87,1],[123,53,88,163],[41,64,122,125,153,91,77],[141,48,45,102,112,12],[41,17,40,102,145,129],[53,51,97,0,111,133],[72,124,153,46],[24,165,88,98,158],[82,112,111,46,158],[62,10,1,162],[153,16,158],[102,15,48,60],[49,40,17,168],[167,163,44,60],[14,102,153,156,37],[17,53,122,60],[158,153,17],[102,11,158,39,154],[121,158,153,105,15],[128,117,38,4,8,25,54],[113,120,40,153],[146,153,24,116],[153,56,102,148],[144,158,55,153,8],[9,158,153],[120,158,153],[32,111,153,5,121,154,116,45],[53,38,89,42,30,117],[12,16,60,117,111,87],[51,41,17,127],[122,92,0,16,153,158],[158,101,40,154],[5,38,158],[65,158,39],[155,141,5],[148,122,154,54],[158,24,153],[62,153,158],[158,25,153],[115,90,25,158],[94,44,82,158],[158,68,154],[102,158,60],[120,98,17,158],[123,68,100],[56,154,158],[59,7,120,158],[0,38,54],[154,25,158],[117,38,9],[41,154,23],[22,61,105],[103,153,41,16],[55,16,149],[158,117,153,54],[144,52,29,127,54],[158,156,153],[150,153,158],[154,158,23],[119,41,153,158],[158,154,17,8,52,111],[64,157,156],[153,59,117,158],[155,38,17,98],[158,154,153,16],[128,5,42,115,83],[96,99,113,40,78,134],[128,124,8,42,111,60,125,31],[32,82,61,135,18,111],[67,46,112,128,135,28,127,158,153],[148,77,57,128],[128,10,158,40,65,85],[158,49,153],[123,15,40,49,77],[134,142,16,42],[151,153,60],[21,153,157,98],[116,108,39,5],[144,127,10,111,58,85],[41,83,152,5,30],[153,158,46,99,117],[124,54,62,119],[153,115,125,56,17],[68,86,119,153],[119,111],[111,112,127],[25,153,56],[99,153],[16,77,109,153,164],[106,153],[28,153,59],[45,124,129,111,39,17],[106,19,91,101],[170,19,63,160],[77,129,153,5],[40,103,14,153,158],[22,153,60,158],[114,153,61],[62,153,21,119],[160,65,128,158],[16,59,105,158],[7,158,112],[112,158,5,39,75],[8,115,158,153],[113,57,153,158,25],[133,153,114],[153,158,11],[153,9,154,59],[144,22,153,56,91,111],[158,153,56],[120,97,153,65,85],[123,124,112,153,63],[58,158,153,29,100],[104,153,63,84],[65,153,106,158],[125,153,62],[46,153,103,158],[116,111,49,158],[23,0,4,86],[111,132,24],[21,111],[117,44,64,111,54,87,133],[134,159,69,84,110],[164,97,40,110,12,66,158],[47,25,158,153,120,85],[82,154,40,64,16,102],[86,120,51,153,91,114,102],[158,121,153,53,78,159,76],[156,2,12,116,158],[131,40,111,5],[58,158,26,134,128],[123,68,164,8,153,155,158],[158,115,120,113,78],[158,102,112,155,60,9,86,33],[158,124,90,5,27,115],[71,40,42,7,8,111,127],[135,27,45,52,64,115],[27,158,110,69,94,54],[120,158,41,112,135,141],[155,153,56,102],[124,87,111,116,59,108],[97,52,39,163,115],[41,6,94,17,86,2],[4,27,87,70,101,170],[128,158,68,115,124,11],[134,154,1,111,40,116],[97,158,65,51,46,1,149,167],[156,158,124,11,59,119],[154,60,8,123,116,158]]};
+/* ---------- Color ---------- */
+const hexToRgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const rgbToHex = c => '#' + c.map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const toLin = v => { v/=255; return v <= 0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+const fromLin = v => 255*(v <= 0.0031308 ? 12.92*v : 1.055*Math.pow(v,1/2.4)-0.055);
+function oklab(rgb){
+  const [r,g,b] = rgb.map(toLin);
+  const l = Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b);
+  const m = Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b);
+  const s = Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);
+  return [0.2104542553*l+0.7936177850*m-0.0040720468*s, 1.9779984951*l-2.4285922050*m+0.4505937099*s, 0.0259040371*l+0.7827717662*m-0.8086757660*s];
+}
+function oklch(rgb){ const [L,a,b] = oklab(rgb); let h = Math.atan2(b,a)*180/Math.PI; if (h<0) h+=360; return [L, Math.hypot(a,b), h]; }
+function oklchToHex(L,C,h){
+  const a = C*Math.cos(h*Math.PI/180), b = C*Math.sin(h*Math.PI/180);
+  const l = Math.pow(L+0.3963377774*a+0.2158037573*b,3), m = Math.pow(L-0.1055613458*a-0.0638541728*b,3), s = Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+  return rgbToHex([4.0767416621*l-3.3077115913*m+0.2309699292*s, -1.2684380046*l+2.6097574011*m-0.3413193965*s, -0.0041960863*l-0.7034186147*m+1.7076147010*s].map(v=>fromLin(Math.max(0,Math.min(1,v)))));
+}
+const lum = hex => { const [r,g,b] = hexToRgb(hex).map(toLin); return 0.2126*r+0.7152*g+0.0722*b; };
+const wcag = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+const SIM = { // Machado, Oliveira y Fernandes (2009), severidad 1.0, en RGB lineal
+  protan:[[0.152286,1.052583,-0.204868],[0.114503,0.786281,0.099216],[-0.003882,-0.048116,1.051998]],
+  deutan:[[0.367322,0.860646,-0.227968],[0.280085,0.672501,0.047413],[-0.011820,0.042940,0.968881]],
+  tritan:[[1.255528,-0.076749,-0.178779],[-0.078411,0.930809,0.147602],[0.004733,0.691367,0.303900]]
+};
+function simulate(hex, mode){
+  if (mode === 'none') return hex;
+  const lin = hexToRgb(hex).map(toLin);
+  if (mode === 'achro'){ const y = 0.2126*lin[0]+0.7152*lin[1]+0.0722*lin[2]; return rgbToHex([y,y,y].map(fromLin)); }
+  const M = SIM[mode];
+  return rgbToHex(M.map(r => fromLin(Math.max(0,Math.min(1,r[0]*lin[0]+r[1]*lin[1]+r[2]*lin[2])))));
+}
+/* ---------- Datos ---------- */
+const FAM = [
+  {ja:'赤・赤紫', es:'Rojos', rep:'Spectrum Red'},
+  {ja:'黄・黄赤', es:'Amarillos', rep:'Orange Yellow'},
+  {ja:'緑・黄緑', es:'Verdes', rep:'Dull Viridian Green'},
+  {ja:'青・青緑', es:'Azules', rep:'Peacock Blue'},
+  {ja:'紫・青紫', es:'Púrpuras', rep:'Light Mauve'},
+  {ja:'白・灰・黒', es:'Neutros', rep:'Warm Gray'}
+];
+const COLORS = DATA.colors.map((c,i) => {
+  const rgb = hexToRgb(c.hex); const [L,C,h] = oklch(rgb);
+  return {...c, i, rgb, L, C, h, lab: oklab(rgb), combos: []};
+});
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+COLORS.forEach(c => c.key = norm([c.en, c.ja, c.kana, c.ro].join(' ')));
+function hueDist(a,b){ const d = Math.abs(a-b)%360; return d > 180 ? 360-d : d; }
+// El tomo II se muestra en fila: su orden dentro de cada combinación no se comprobó contra las páginas
+const ALLC = [...DATA.combos.map(ids => ({ids, vol:1})), ...DATA.combos2.map(ids => { ids.row = true; return {ids, vol:2}; })];
+const COMBOS = ALLC.map((o,k) => { const ids = o.ids, vol = o.vol, num = vol === 1 ? k+1 : k+1-DATA.combos.length;
+  const cs = ids.map(i => COLORS[i]);
+  ids.forEach(i => COLORS[i].combos.push(k+1));
+  let best = 1, bestPair = null;
+  for (const a of cs) for (const b of cs) if (a !== b){ const r = wcag(a.hex,b.hex); if (r > best){ best = r; bestPair = [a.i,b.i]; } }
+  const meanL = cs.reduce((s,c)=>s+c.L,0)/cs.length, meanC = cs.reduce((s,c)=>s+c.C,0)/cs.length;
+  return {k:k+1, vol, num, ids, n:ids.length, fams:new Set(cs.map(c=>c.g)), best, bestPair, meanL, meanC,
+          key: norm(cs.map(c=>[c.en,c.ja,c.kana,c.ro].join(' ')).join(' '))};
+});
+/* ---------- Utilidades ---------- */
+document.documentElement.lang = 'es';   // el envoltorio de claude.ai no declara idioma
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const $ = id => document.getElementById(id);
+const pad = k => String(k).padStart(3, '0');
+const numLabel = k => { const c = COMBOS[k-1]; return (c.vol === 2 ? 'II · ' : '') + pad(c.num); };
+const fullLabel = k => { const c = COMBOS[k-1]; return (c.vol === 2 ? 'Tomo II · No. ' : 'No. ') + pad(c.num); };
+// Tinta que se lee (4.5:1 o más) sobre cualquier color: blanco, la tinta oscura o, en tonos medios, negro puro
+const SUMI = '#1d1d1c';
+const tintaSobre = hex => wcag('#ffffff', hex) >= 4.5 ? '#ffffff' : wcag(SUMI, hex) >= 4.5 ? SUMI : '#000000';
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const dLab = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
+const MOV = () => !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Íconos: Tabler Icons 3.49.0 (MIT, © Paweł Kuna), en línea para no depender de la red */
+const ICO = {"left":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M5 12l6 6\"/><path d=\"M5 12l6 -6\"/></svg>","right":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M13 18l6 -6\"/><path d=\"M13 6l6 6\"/></svg>","x":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6l-12 12\"/><path d=\"M6 6l12 12\"/></svg>","up":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5l0 14\"/><path d=\"M18 11l-6 -6\"/><path d=\"M6 11l6 -6\"/></svg>","check":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5l10 -10\"/></svg>","search":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/><path d=\"M21 21l-6 -6\"/></svg>","copiar":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\"/><path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\"/></svg>","info":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M12 9h.01\"/><path d=\"M11 12h1v4h1\"/></svg>","dado":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\"/><path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/><path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/><path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/></svg>"};
+ICO.gotero = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 7l6 6\"/><path d=\"M4 16l11.7 -11.7a1 1 0 0 1 1.4 0l2.6 2.6a1 1 0 0 1 0 1.4l-11.7 11.7h-4v-4z\"/></svg>";
+ICO.sol = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/></svg>";
+ICO.luna = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\"/></svg>";
+ICO.enlace = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 15l6 -6\"/><path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\"/><path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\"/></svg>";
+ICO.descargar = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\"/><path d=\"M7 11l5 5l5 -5\"/><path d=\"M12 4l0 12\"/></svg>";
+document.querySelectorAll('[data-ico]').forEach(el => { el.insertAdjacentHTML('afterbegin', ICO[el.dataset.ico] || ''); });
+
+/* ---------- Copiar y avisos ---------- */
+function copy(text, msg, el){
+  const fallback = () => { if (el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto seleccionado: cópialo con Ctrl+C'); } else toast('No se pudo copiar: ' + text.slice(0, 40)); };
+  try { navigator.clipboard.writeText(text).then(() => toast(msg), fallback); } catch(e){ fallback(); }
+}
+// Un <dialog> modal vive en la capa superior y tapa lo de fuera: el aviso se muda al diálogo abierto
+let tt, tt2;
+function toast(m){
+  const t = $('toast'), host = document.querySelector('dialog[open]') || document.body;
+  clearTimeout(tt); clearTimeout(tt2);
+  try { if (t.hidePopover && t.matches(':popover-open')) t.hidePopover(); } catch(e){}
+  if (t.parentNode !== host) host.appendChild(t);
+  t.classList.remove('out'); t.hidden = false; t.textContent = m;
+  try { if (t.showPopover) t.showPopover(); } catch(e){}
+  tt = setTimeout(() => { t.classList.add('out'); tt2 = setTimeout(() => { try { if (t.hidePopover && t.matches(':popover-open')) t.hidePopover(); } catch(e){} t.hidden = true; t.classList.remove('out'); }, 200); }, 2200);
+}
+/* ---------- Nombres de uso diario en español ----------
+   Aproximados a partir de OKLCH, para que el buscador entienda «rosa», «azul marino» o «verde oliva».
+   Los nombres de Wada siguen siendo los del libro. */
+function neutroComun(L, C, h){
+  if (C < 0.035) return L > 0.9 ? 'blanco' : L > 0.78 ? 'gris claro' : L < 0.25 ? 'negro' : L < 0.45 ? 'gris oscuro' : 'gris';
+  if (L < 0.3 && C < 0.09) return 'carbón';
+  if (h >= 35 && h <= 100 && (C < 0.10 || (L < 0.5 && C < 0.12))) return L >= 0.86 ? 'crema' : L >= 0.72 ? 'beige' : L >= 0.55 ? 'camel' : 'marrón';
+  if (h >= 230 && h <= 290 && L < 0.42 && C < 0.17) return 'azul marino';
+  if (h >= 225 && h <= 270 && L >= 0.42 && L <= 0.66 && C >= 0.025 && C <= 0.11) return 'azul mezclilla';
+  if (h >= 95 && h <= 140 && C < 0.10 && L < 0.66) return 'verde oliva';
+  if (h >= 70 && h <= 110 && C < 0.06) return 'caqui';
+  return null;
+}
+function nombreComun(L, C, h){
+  const n = neutroComun(L, C, h); if (n) return n;
+  const oscuro = L < 0.45;
+  if (h < 15 || h >= 345) return oscuro ? 'vino' : L > 0.78 ? 'rosa' : C > 0.15 ? 'frambuesa' : 'rosa viejo';
+  if (h < 40) return oscuro ? 'burdeos' : L > 0.78 ? 'rosa claro' : C < 0.1 ? 'palo de rosa' : 'rojo';
+  if (h < 65) return oscuro ? 'teja' : L > 0.8 ? 'melocotón' : h < 52 ? (L > 0.66 ? 'coral' : 'bermellón') : 'naranja';
+  if (h < 95) return L < 0.55 ? 'ocre' : L > 0.86 ? 'marfil' : C > 0.1 ? 'mostaza' : 'arena';
+  if (h < 125) return L > 0.82 ? 'amarillo' : L < 0.6 ? 'verde oliva' : 'mostaza';
+  if (h < 165) return oscuro ? 'verde bosque' : L > 0.8 ? 'verde pálido' : C < 0.08 ? 'verde salvia' : (h < 140 && C > 0.14) ? 'verde lima' : 'verde';
+  if (h < 205) return oscuro ? 'verde petróleo' : L > 0.8 ? 'menta' : h < 182 ? 'esmeralda' : 'turquesa';
+  if (h < 235) return oscuro ? 'azul petróleo' : L > 0.75 ? 'celeste' : C < 0.08 ? 'azul acero' : 'azul cerúleo';
+  if (h < 275) return oscuro ? 'azul marino' : L > 0.78 ? 'azul claro' : C > 0.15 ? 'azul cobalto' : 'azul';
+  if (h < 305) return oscuro ? 'índigo' : L > 0.75 ? 'lavanda' : 'violeta';
+  return oscuro ? 'ciruela' : L > 0.75 ? 'lila' : C > 0.15 ? 'magenta' : 'morado';
+}
+COLORS.forEach(c => { c.comun = nombreComun(c.L, c.C, c.h); c.key += ' ' + norm(c.comun); });
+COMBOS.forEach(c => { c.key += ' ' + norm([...new Set(c.ids.map(i => COLORS[i].comun))].join(' ')); });
+/* ---------- Papel calado ----------
+   Cada combinación es una pila de hojas de papel: la de arriba lleva el primer color del libro y está calada;
+   por los huecos se ve la siguiente, que también está calada, y así hasta la última, que es lisa.
+   Así el primer color ocupa más superficie y los demás aparecen por capas, todos visibles.
+   Los huecos de cada capa van dentro de los de la capa de arriba, para que ningún color quede escondido.
+   Coordenadas de una celda: 0 a 100 de ancho (y de alto, salvo los motivos que piden otro alto, como el kikkō);
+   la celda se repite con <pattern>.
+   Además de los motivos propios hay siete clásicos de Japón (wagara): seigaiha, shippō, kikkō, ichimatsu, uroko,
+   kanoko y yagasuri. El seigaiha se corta con una máscara: cada escama tapa a la de atrás, como en el dibujo. */
+const P = {
+  rect: (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}Z`,
+  circ: (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`,
+  // media luna: la mitad de un círculo, del lado que se pide (abajo, arriba, izq, der)
+  media: (cx, cy, r, lado) => ({
+    abajo: `M${cx - r} ${cy}A${r} ${r} 0 0 0 ${cx + r} ${cy}Z`,
+    arriba: `M${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}Z`,
+    der: `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}Z`,
+    izq: `M${cx} ${cy - r}A${r} ${r} 0 0 0 ${cx} ${cy + r}Z`
+  })[lado],
+  // pétalo (lente) entre dos puntos: dos arcos del mismo radio; a más radio, más delgado
+  lente: (x1, y1, x2, y2, r) => `M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}A${r} ${r} 0 0 1 ${x1} ${y1}Z`,
+  // polígono por sus vértices
+  poli: pts => 'M' + pts.map(([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`).join('L') + 'Z',
+  // hexágono con punta arriba
+  hex: (cx, cy, r) => P.poli([0, 1, 2, 3, 4, 5].map(k => { const a = (-90 + 60 * k) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; })),
+  // rombo (cuadrado girado) de media diagonal a
+  rombo: (cx, cy, a) => P.poli([[cx, cy - a], [cx + a, cy], [cx, cy + a], [cx - a, cy]]),
+  // cuarto de círculo con el vértice en el centro
+  cuarto: (cx, cy, r, q) => ({
+    ai: `M${cx} ${cy}L${cx} ${cy + r}A${r} ${r} 0 0 1 ${cx - r} ${cy}Z`,   // abajo a la izquierda
+    ad: `M${cx} ${cy}L${cx + r} ${cy}A${r} ${r} 0 0 1 ${cx} ${cy + r}Z`,
+    ri: `M${cx} ${cy}L${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx} ${cy - r}Z`,   // arriba a la izquierda
+    rd: `M${cx} ${cy}L${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx + r} ${cy}Z`
+  })[q]
+};
+const triEsc = (pts, s) => { const cx = (pts[0][0] + pts[1][0] + pts[2][0]) / 3, cy = (pts[0][1] + pts[1][1] + pts[2][1]) / 3; return P.poli(pts.map(([x, y]) => [cx + (x - cx) * s, cy + (y - cy) * s])); };
+// Escamas del uroko: triángulos hacia arriba en dos filas (la segunda corrida media escama)
+const URO = (() => { const t = []; for (const [fila, dx] of [[0, 0], [1, -25]]) for (let x = dx; x <= 100; x += 50) { const y = fila * 50; t.push([[x + 25, y], [x, y + 50], [x + 50, y + 50]]); } return t; })();
+// Plumas del yagasuri: bandas en V; una columna baja (V) y la otra sube (Λ), corrida media pluma
+function pluma(x0, y, t, abajo){
+  return abajo ? P.poli([[x0, y], [x0 + 25, y + 15], [x0 + 50, y], [x0 + 50, y + t], [x0 + 25, y + 15 + t], [x0, y + t]])
+               : P.poli([[x0, y + 15], [x0 + 25, y], [x0 + 50, y + 15], [x0 + 50, y + 15 + t], [x0 + 25, y + t], [x0, y + 15 + t]]);
+}
+const YAGA = d => { const t = [30, 14, 5, 2][d], o = (30 - t) / 2, out = [];
+  for (const y of [-50, 0, 50, 100]) out.push(pluma(0, y + o, t, true));
+  for (const y of [-75, -25, 25, 75]) out.push(pluma(50, y + o, t, false));
+  return out; };
+// Kikkō: hexágonos con punta arriba; la celda mide 100 × 173.2 (dos filas)
+const KR = 100 / Math.sqrt(3), KALTO = +(3 * KR).toFixed(3);
+const KCEN = [[0, 0], [100, 0], [0, KALTO], [100, KALTO], [50, KALTO / 2]];
+// Seigaiha: escamas de radio 25 en filas cada 12.5, corridas media escama; cada fila tapa a la de atrás
+function seigaiha(d, L){
+  const R = 25, rho = R * (0.82 - d * 0.62 / Math.max(L, 1)); let s = '';
+  for (let f = -2; f <= 6; f++){ const y = f * 12.5, dx = (f % 2 + 2) % 2 ? 25 : 0;
+    for (let x = dx - 50; x <= 125; x += 50) s += `<circle cx="${x}" cy="${y}" r="${R}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${rho.toFixed(2)}" fill="#000"/>`; }
+  return s;
+}
+
+// Cada motivo da los huecos de la capa d (0 es la de arriba) cuando hay L capas caladas.
+// Un hueco puede salirse del de arriba: solo se ve lo que cae dentro, y eso da los cortes en cuarto y media luna.
+// La prueba tests/papel.py dibuja cada motivo con cada número de capas y comprueba que todas las hojas se ven.
+const MOTIVOS = {
+  ventana: { nombre: 'Ventana', max: 3, capa: d => [
+    [P.rect(12, 12, 76, 76)],
+    [P.circ(58, 76, 30), P.circ(20, 20, 17)],
+    [P.rect(44, 46, 26, 60), P.rect(12, 12, 14, 40)],
+    [P.rect(30, 78, 60, 30)]][d] },
+  lunas: { nombre: 'Medias lunas', max: 3, capa: d => [
+    [P.rect(10, 10, 80, 80)],
+    [P.circ(50, 10, 23), P.circ(90, 50, 23), P.circ(50, 90, 23), P.circ(10, 50, 23)],
+    [P.rect(50, 0, 50, 100)],
+    [P.rect(0, 50, 100, 50)]][d] },
+  cuadros: { nombre: 'Cuadros', max: 3, capa: d => [
+    [P.rect(8, 8, 38, 38), P.rect(54, 54, 38, 38)],
+    [P.circ(46, 46, 24), P.circ(8, 8, 24), P.circ(92, 92, 24)],
+    [P.circ(46, 46, 13), P.circ(8, 8, 13), P.circ(92, 92, 13)],
+    [P.circ(46, 46, 6), P.circ(8, 8, 6), P.circ(92, 92, 6)]][d] },
+  esquinas: { nombre: 'Esquinas', max: 3, capa: d => [
+    [P.circ(50, 50, 32), P.cuarto(0, 0, 18, 'ad'), P.cuarto(100, 0, 18, 'ai'), P.cuarto(0, 100, 18, 'rd'), P.cuarto(100, 100, 18, 'ri')],
+    [P.media(50, 50, 32, 'abajo'), P.cuarto(0, 0, 11, 'ad'), P.cuarto(100, 0, 11, 'ai'), P.cuarto(0, 100, 11, 'rd'), P.cuarto(100, 100, 11, 'ri')],
+    [P.cuarto(50, 50, 32, 'ai'), P.rect(60, 60, 30, 8)],
+    [P.circ(50, 50, 15)]][d] },
+  // Los dos que siguen aceptan cualquier número de capas: son los de las combinaciones de 5 a 9 colores
+  anillos: { nombre: 'Anillos', max: 99, capa: (d, L) => [d === 0 ? P.rect(10, 10, 80, 80) : P.circ(50, 50, 40 - (d - 1) * (30 / Math.max(L - 1, 1)))] },
+  franjas: { nombre: 'Franjas', max: 99, capa: (d, L) => { const w = 76 / L; return [d === 0 ? P.rect(12, 12, 76, 76) : P.rect(12 + d * w, 12, 76 - d * w, 76)]; } },
+  // Clásicos de Japón (wagara)
+  seigaiha: { nombre: 'Seigaiha', ja: '青海波', es: 'olas del mar', max: 99, alto: 50, escala: 1.7, mascara: seigaiha },
+  shippo: { nombre: 'Shippō', ja: '七宝', es: 'siete tesoros', max: 3, capa: d => {
+    const r = [50, 70, 120][d];
+    return d > 2 ? [] : [P.lente(0, 0, 50, 50, r), P.lente(100, 0, 50, 50, r), P.lente(50, 50, 0, 100, r), P.lente(50, 50, 100, 100, r)]; } },
+  kikko: { nombre: 'Kikkō', ja: '亀甲', es: 'caparazón de tortuga', max: 99, alto: KALTO, capa: (d, L) => KCEN.map(([x, y]) => P.hex(x, y, KR * (0.8 - d * 0.66 / L))) },
+  ichimatsu: { nombre: 'Ichimatsu', ja: '市松', es: 'tablero', max: 99, capa: (d, L) => { const i = d * 20 / L; return [P.rect(i, i, 50 - 2 * i, 50 - 2 * i), P.rect(50 + i, 50 + i, 50 - 2 * i, 50 - 2 * i)]; } },
+  uroko: { nombre: 'Uroko', ja: '鱗', es: 'escamas', max: 7, capa: (d, L) => URO.map(t => triEsc(t, 1 - d * 0.7 / L)) },
+  kanoko: { nombre: 'Kanoko', ja: '鹿の子', es: 'manchas de cervatillo', max: 5, escala: 1.25, capa: (d, L) => [[25, 25], [75, 25], [25, 75], [75, 75]].map(([x, y]) => P.rombo(x, y, 18 * (1 - d * 0.75 / L))) },
+  yagasuri: { nombre: 'Yagasuri', ja: '矢絣', es: 'plumas de flecha', max: 3, capa: d => YAGA(d) },
+  // Solo para la introducción: marcos escalonados que dejan el centro liso, para poner texto encima
+  marco: { nombre: 'Marco', max: 99, capa: d => [P.rect(12 + d * 3, 12 + d * 3, 76 - d * 6, 76 - d * 6)] }
+};
+const ORDEN_MOTIVOS = ['ventana', 'seigaiha', 'lunas', 'shippo', 'cuadros', 'kikko', 'esquinas', 'ichimatsu', 'anillos', 'uroko', 'franjas', 'kanoko', 'yagasuri'];
+// El nombre que se muestra: los clásicos con su nombre japonés y lo que dibujan
+const nombreMotivo = m => { const x = MOTIVOS[m]; return x.ja ? `${x.nombre.toLowerCase()} (${x.ja}, ${x.es})` : x.nombre.toLowerCase(); };
+// Las hojas: los colores en el orden del libro y, si son menos de cuatro, se repiten (A B A B, A B C A)
+// para que el papel tenga profundidad; así el primero sigue siendo el que más se ve.
+const hojasDe = c => c.n >= 4 ? c.ids.slice() : Array.from({length: 4}, (_, j) => c.ids[j % c.n]);
+// El motivo de cada combinación es fijo (sale de su número) y siempre admite todas sus hojas
+function motivoDe(c){
+  const L = hojasDe(c).length - 1, aptos = ORDEN_MOTIVOS.filter(m => MOTIVOS[m].max >= L);
+  return aptos[(c.k * 7 + c.n) % aptos.length];
+}
+let SVGID = 0;
+// Las piezas de un papel: el filtro de sombra, el patrón de cada hoja y el alto de su celda
+function partesPapel(c, o = {}){
+  const id = 'p' + (++SVGID), m = MOTIVOS[o.motivo || motivoDe(c)], celda = (o.celda || 168) * (m.escala || 1);
+  const cols = o.hojas || hojasDe(c).map(i => COLORS[i].hex), L = cols.length - 1;
+  const sombra = Math.max(1.5, celda * 0.016);
+  const filtro = `<filter id="${id}s" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feDropShadow dx="${(sombra * 0.6).toFixed(1)}" dy="${sombra.toFixed(1)}" stdDeviation="${(sombra * 1.1).toFixed(1)}" flood-color="#000" flood-opacity="${o.sinSombra ? 0 : .42}"/></filter>`;
+  const alto = m.alto || 100, h = +(celda * alto / 100).toFixed(2);
+  const hojas = [{d:L, defs:'', capa:`<g class="capa" style="--d:${L}"><rect x="-6%" y="-6%" width="112%" height="112%" fill="${cols[L]}"/></g>`}];
+  for (let d = L - 1; d >= 0; d--){
+    let defs = '', hoja;
+    if (m.mascara){
+      // la máscara pinta la hoja (blanco) y sus huecos (negro) escama por escama, de atrás hacia adelante
+      defs += `<mask id="${id}m${d}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="${alto}"><rect width="100" height="${alto}" fill="#fff"/>${m.mascara(d, L)}</mask>`;
+      hoja = `<rect width="100" height="${alto}" fill="${cols[d]}" mask="url(#${id}m${d})"/>`;
+    } else hoja = `<path fill="${cols[d]}" fill-rule="evenodd" d="M0 0H100V${alto}H0Z${m.capa(d, L).join('')}"/>`;
+    defs += `<pattern id="${id}c${d}" width="${celda}" height="${h}" viewBox="0 0 100 ${alto}" patternUnits="userSpaceOnUse" x="${o.x || 0}" y="${o.y || 0}">${hoja}</pattern>`;
+    hojas.push({d, defs, capa:`<g class="capa" style="--d:${d}" filter="url(#${id}s)"><rect x="-6%" y="-6%" width="112%" height="112%" fill="url(#${id}c${d})"/></g>`});
+  }
+  return {id, filtro, hojas, h};
+}
+const svgPapel = (defs, capas, o) => `<svg class="papel${o.clase ? ' ' + o.clase : ''}" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true" focusable="false"${o.anim ? ' data-anim="despliega"' : ''}><defs>${defs}</defs>${capas}</svg>`;
+// o = {celda (px), anim (bool), clase, motivo, hojas (colores), x e y (dónde empieza la celda, para centrar una ventana)}
+function papelSVG(c, o = {}){
+  const pp = partesPapel(c, o);
+  return svgPapel(pp.filtro + pp.hojas.map(x => x.defs).join(''), pp.hojas.map(x => x.capa).join(''), o);
+}
+// El mismo papel con cada hoja en su propia capa (un SVG por hoja), para moverlas con transform sin redibujarlas:
+// cada capa mide una celda de más arriba y abajo, y se desliza dentro de esa celda (el patrón se repite igual).
+function papelEnCapas(c, o = {}){
+  const pp = partesPapel(c, o);
+  return pp.hojas.map(x => `<div class="d-capa" data-d="${x.d}" style="--h:${pp.h}px">${svgPapel(pp.filtro + x.defs, x.capa, o)}</div>`).join('');
+}
+// Grano de papel: una textura de ruido que se dibuja una vez y cubre bandas y panel
+(function grano(){
+  try {
+    const n = 180, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const g = cv.getContext('2d'), img = g.createImageData(n, n);
+    let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n * n; i++){ const v = 128 + (r() - 0.5) * 120 + (r() - 0.5) * 60; img.data[i*4] = img.data[i*4+1] = img.data[i*4+2] = v; img.data[i*4+3] = 255; }
+    g.putImageData(img, 0, 0);
+    document.documentElement.style.setProperty('--grano', `url(${cv.toDataURL('image/png')})`);
+  } catch(e){}
+})();
+/* ---------- Índice dinámico ----------
+   Las 581 combinaciones como tarjetas de papel calado, en grupos que cambian según «Ver por» (número, color o
+   cantidad de colores), el tomo y la búsqueda. Debajo de «Ver por», el riel lista sus grupos con su conteo, marca el
+   que se está viendo y salta a cualquiera. Las miniaturas solo se dibujan cerca de la pantalla.
+   Al cambiar una opción, las tarjetas que se veían vuelan a su nuevo lugar (View Transitions, si el navegador
+   las tiene y no se pidió reducir el movimiento). */
+const S = {q:'', vol:0, agr:'num', color:null};   // color: un color de Wada elegido desde el detalle
+let LISTA = [], GRUPOS = [], GRUPO_ACTUAL = null;
+// «#793327» (o «793327», si trae algún número) busca por color
+const hexDe = q => { const s = q.trim().toLowerCase(), m = s.match(/^#?([0-9a-f]{6})$/); return m && (s[0] === '#' || /\d/.test(m[1])) ? '#' + m[1] : null; };
+const distA = (c, lab) => Math.min(...c.ids.map(i => dLab(COLORS[i].lab, lab))) * 100;
+const nombresJa = c => c.ids.map(i => COLORS[i].ja).join('・');
+const etiqueta = c => `${fullLabel(c.k)}: ${c.ids.map(i => `${COLORS[i].ja} ${COLORS[i].ro}`).join(', ')}`;
+function filtrar(){
+  const crudo = S.q.trim(), q = norm(crudo), hex = hexDe(crudo);
+  let l = COMBOS.filter(c => {
+    if (S.vol && c.vol !== S.vol) return false;
+    if (S.color !== null && !c.ids.includes(S.color)) return false;
+    if (!q || hex) return true;
+    const t2 = q.match(/^(?:tomo\s*)?(?:ii|2)[\s·.:\-]+(?:no\.?\s*)?0*(\d+)$/);
+    if (t2) return c.vol === 2 && c.num === +t2[1];
+    const t1 = q.match(/^(?:tomo\s*)?(?:i|1)[\s·.:\-]+(?:no\.?\s*)?0*(\d+)$/);
+    if (t1) return c.vol === 1 && c.num === +t1[1];
+    if (/^(?:no\.?\s*)?\d+$/.test(q)) return c.num === +q.replace(/\D/g, '');
+    return q.split(/\s+/).every(w => c.key.includes(w));
+  });
+  // Un HEX busca las combinaciones con un color cercano (menos de 0.14 en OKLab), de la más cercana a la más lejana
+  if (hex){ const lab = oklab(hexToRgb(hex)); l = l.map(c => [distA(c, lab), c]).filter(x => x[0] < 14).sort((a, b) => a[0] - b[0]).map(x => x[1]); return {lista:l, hex}; }
+  return {lista:l, hex:null};
+}
+// Grupos: cada uno con su clave (para el riel y las direcciones), su nombre y sus combinaciones en orden
+const bloque = n => { const a = Math.floor((n - 1) / 50) * 50 + 1; return [a, a + 49]; };
+const REP_FAM = FAM.map(f => (COLORS.find(c => c.en === f.rep) || COLORS.find(c => c.g === FAM.indexOf(f))).hex);
+const AGRUPAR = {
+  num: c => { const [a, z] = bloque(c.num), ult = COMBOS.filter(x => x.vol === c.vol).length, fin = Math.min(z, ult); return {clave:`t${c.vol}-${a}`, nombre:`${c.vol === 2 ? 'II · ' : ''}${pad(a)}–${pad(fin)}`, corto:`${c.vol === 2 ? 'II ' : ''}${pad(a)}`, orden:(c.vol - 1) * 1000 + a}; },
+  color: c => { const g = COLORS[c.ids[0]].g; return {clave:`f${g}`, nombre:FAM[g].es, corto:FAM[g].es, orden:g, color:REP_FAM[g]}; },
+  n: c => { const n = Math.min(c.n, 5); return {clave:`n${n}`, nombre: n === 5 ? '5 colores o más' : `${n} colores`, corto: n === 5 ? '5+' : String(n), orden:n, puntos:n}; }
+};
+function agrupar(l, hex){
+  if (hex) return [{clave:'hex', nombre:`Cercanas a ${hex}`, items:l}];
+  if (S.color !== null){ const x = COLORS[S.color]; return [{clave:'col', nombre:`Con ${x.ja} · ${x.ro}`, color:x.hex, items:l}]; }
+  const m = new Map(), f = AGRUPAR[S.agr];
+  for (const c of l){ const g = f(c); if (!m.has(g.clave)) m.set(g.clave, {...g, items:[]}); m.get(g.clave).items.push(c); }
+  const gs = [...m.values()].sort((a, b) => a.orden - b.orden);
+  // dentro de cada familia de color, por matiz del primer color (y luego por número)
+  if (S.agr === 'color') gs.forEach(g => g.items.sort((a, b) => (COLORS[a.ids[0]].h - COLORS[b.ids[0]].h) || (a.k - b.k)));
+  return gs;
+}
+function tarjetaHtml(c){
+  const top = COLORS[c.ids[0]].hex;
+  return `<li><button class="tarjeta" data-abrir="${c.k}" data-k="${c.k}" aria-label="${esc(etiqueta(c))}. Ver colores y códigos"><span class="t-papel" style="--b0:${top}"></span><span class="t-pie"><b class="t-num">${numLabel(c.k)}</b><span class="t-nom" lang="ja">${nombresJa(c)}</span></span></button></li>`;
+}
+const decoGrupo = g => g.puntos ? `<span class="r-puntos" aria-hidden="true">${'<i></i>'.repeat(g.puntos)}</span>` : g.color && !g.dia ? `<i class="r-color" style="--c:${g.color}" aria-hidden="true"></i>` : g.puntos ? `<span class="r-puntos" aria-hidden="true">${'<i></i>'.repeat(g.puntos)}</span>` : '';
+const MINI = () => innerWidth < 760 ? 38 : 46;
+function llenar(b){ if (b.dataset.lleno) return; b.querySelector('.t-papel').innerHTML = papelSVG(COMBOS[+b.dataset.k - 1], {celda:MINI()}); b.dataset.lleno = '1'; }
+function vaciar(b){ if (!b.dataset.lleno) return; b.querySelector('.t-papel').innerHTML = ''; delete b.dataset.lleno; }
+// root: document hace que rootMargin cuente también dentro del iframe de claude.ai (sin él, en un iframe de otro origen se ignora)
+const obsCerca = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? llenar(e.target) : vaciar(e.target)), {root:document, rootMargin:'120% 0px'});
+const obsGrupo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ponerGrupo(e.target.dataset.g); }), {root:document, rootMargin:'-35% 0px -60% 0px'});
+function pintarIndice(){
+  const {lista, hex} = filtrar();
+  GRUPOS = agrupar(lista, hex);
+  // los grupos sin color propio toman, por turno, los colores de la combinación del día (como la introducción)
+  const dia = typeof HOY !== 'undefined' ? hojasDe(HOY).map(i => COLORS[i].hex) : [];
+  GRUPOS.forEach((g, i) => { if (!g.color){ g.color = g.clave === 'hex' ? hex : dia.length ? dia[i % dia.length] : null; g.dia = true; } });
+  LISTA = GRUPOS.flatMap(g => g.items);
+  [obsCerca, obsGrupo].forEach(o => o.disconnect());
+  $('grupos').innerHTML = GRUPOS.map(g => `<section class="grupo" id="g-${g.clave}" data-g="${g.clave}" aria-labelledby="gh-${g.clave}"${g.color ? ` style="--c:${g.color};--ct:${tintaSobre(g.color)}" data-color` : ''}>
+      <h3 class="g-tit" id="gh-${g.clave}">${g.puntos ? decoGrupo(g) : ''}<span class="g-nom">${esc(g.nombre)}</span><span class="g-n">${g.items.length} ${g.items.length === 1 ? 'combinación' : 'combinaciones'}</span></h3>
+      <ol class="tarjetas">${g.items.map(tarjetaHtml).join('')}</ol></section>`).join('');
+  document.querySelectorAll('#grupos .tarjeta').forEach(b => obsCerca.observe(b));
+  $('riel').innerHTML = GRUPOS.length > 1 ? GRUPOS.map((g, i) => `<a href="#g-${g.clave}" data-g="${g.clave}" style="--i:${i}${g.color ? `;--c:${g.color};--ct:${tintaSobre(g.color)}` : ''}" aria-label="${esc(g.nombre)}: ${g.items.length}"${g.color ? ' data-color' : ''}><span class="r-t">${esc(g.corto || g.nombre)}</span>${g.puntos ? decoGrupo(g) : ''}<span class="r-n">${g.items.length}</span></a>`).join('') : '';
+  $('riel').dataset.n = GRUPOS.length;
+  $('vacio').hidden = LISTA.length > 0;
+  document.querySelectorAll('#grupos .grupo').forEach(s => obsGrupo.observe(s));
+  const n = LISTA.length;
+  $('conteo').innerHTML = `<b>${n}</b> ${n === 1 ? 'combinación' : 'combinaciones'}${n < COMBOS.length ? ` de ${COMBOS.length}` : ''}`;
+  $('b-quitar').hidden = !(S.q.trim() || S.vol || S.color !== null);
+  GRUPO_ACTUAL = null; ponerGrupo(GRUPOS[0] ? GRUPOS[0].clave : null);
+  medirBarra();
+}
+// El grupo que se está viendo: se marca en el riel (y en celular el riel se corre hasta él) y lo dice la barra
+function ponerGrupo(clave){
+  if (clave === GRUPO_ACTUAL) return;
+  GRUPO_ACTUAL = clave;
+  const g = GRUPOS.find(x => x.clave === clave);
+  const ia = $('ind-actual'); ia.textContent = g ? g.nombre : '';
+  const tag = $('ind-h'), bg = g ? (g.color || COLORS[g.items[0].ids[0]].hex) : null;
+  if (bg){ tag.style.setProperty('--m', bg); tag.style.setProperty('--mt', tintaSobre(bg)); } else { tag.style.removeProperty('--m'); tag.style.removeProperty('--mt'); }
+  if (MOV()){ ia.removeAttribute('data-anim'); ia.getBoundingClientRect(); ia.setAttribute('data-anim', 'cambia'); }
+  document.querySelectorAll('#riel a').forEach(a => { const on = a.dataset.g === clave; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  const a = document.querySelector(`#riel a[data-g="${clave}"]`), r = $('riel');
+  if (a && r.scrollWidth > r.clientWidth + 2) r.scrollTo({left: a.offsetLeft - 16, behavior: MOV() ? 'smooth' : 'auto'});
+  else if (a && r.scrollHeight > r.clientHeight + 2) r.scrollTo({top: a.offsetTop - 40, behavior: MOV() ? 'smooth' : 'auto'});
+  if (typeof enIndice === 'function' && enIndice()) actualizarMiga();
+}
+// Saltar a un grupo desde el riel, dejando su título justo debajo de lo que está fijo arriba
+$('riel').addEventListener('click', e => {
+  const a = e.target.closest('a[data-g]'); if (!a) return;
+  e.preventDefault();
+  const s = $('g-' + a.dataset.g); if (!s) return;
+  scrollTo({top: scrollY + s.getBoundingClientRect().top - altoFijo() - 8, behavior: MOV() ? 'smooth' : 'auto'});
+  ponerGrupo(a.dataset.g);
+  const t = s.querySelector('.tarjeta'); if (t) setTimeout(() => t.focus({preventScroll:true}), MOV() ? 300 : 0);
+});
+// Lo que queda fijo arriba del índice (la barra en escritorio, el riel en celular)
+function altoFijo(){ const b = $('ind-barra'), r = $('riel'); return getComputedStyle(b).position === 'sticky' ? b.offsetHeight : (getComputedStyle(r).position === 'sticky' ? r.offsetHeight : 0); }
+function medirBarra(){ document.documentElement.style.setProperty('--barra-h', $('ind-barra').offsetHeight + 'px'); }
+addEventListener('resize', () => requestAnimationFrame(medirBarra));
+// Filtros
+function marcar(grupo, v){ document.querySelectorAll(`#${grupo} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); }
+// Después de cambiar algo, el índice vuelve a su inicio
+const alIndice = () => { const t = $('grupos').getBoundingClientRect().top - altoFijo() - 70; if (t < 0) scrollTo({top: scrollY + t, behavior:'auto'}); };
+// Las miniaturas que quedan a la vista se dibujan en el acto (sin esperar al observador), para la transición
+function llenarVisibles(){ document.querySelectorAll('#grupos .tarjeta').forEach(b => { const r = b.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) llenar(b); }); }
+// Cambiar una opción: con View Transitions, las tarjetas que se veían vuelan a su nuevo lugar y lo demás se funde
+const conVT = () => MOV() && typeof document.startViewTransition === 'function';
+function reordenar(fn, nuevaVista){
+  const hacer = () => { fn(); pintarIndice(); alIndice(); llenarVisibles(); if (nuevaVista) animarRiel(); };
+  if (!conVT()){ hacer(); return; }
+  const vis = [...document.querySelectorAll('#grupos .tarjeta')].filter(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).slice(0, 60);
+  const ks = new Set(vis.map(b => b.dataset.k));
+  vis.forEach(b => { b.style.viewTransitionName = 'tj' + b.dataset.k; });
+  const vt = document.startViewTransition(() => { hacer(); document.querySelectorAll('#grupos .tarjeta').forEach(b => { if (ks.has(b.dataset.k)) b.style.viewTransitionName = 'tj' + b.dataset.k; }); });
+  vt.finished.finally(() => document.querySelectorAll('#grupos .tarjeta').forEach(b => { b.style.viewTransitionName = ''; }));
+}
+// Al cambiar «Ver por», los grupos del riel entran uno tras otro
+function animarRiel(){ const r = $('riel'); if (!MOV()) return; r.removeAttribute('data-anim'); r.getBoundingClientRect(); r.setAttribute('data-anim', 'entra'); clearTimeout(r._a); r._a = setTimeout(() => r.removeAttribute('data-anim'), 1200); }
+// Las opciones son piezas de origami: la que se elige se pliega y se vuelve a abrir
+function pliega(b){ if (!MOV()) return; b.removeAttribute('data-anim'); b.getBoundingClientRect(); b.setAttribute('data-anim', 'pliega'); clearTimeout(b._p); b._p = setTimeout(() => b.removeAttribute('data-anim'), 500); }
+$('f-agr').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === S.agr) return; pliega(b); reordenar(() => { S.agr = b.dataset.v; marcar('f-agr', S.agr); }, true); });
+$('f-vol').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || +b.dataset.v === S.vol) return; pliega(b); reordenar(() => { S.vol = +b.dataset.v; marcar('f-vol', S.vol); }); });
+// «En N combinaciones» (desde el detalle): el índice muestra solo las que usan ese color
+function verCombinacionesDe(j){
+  S.color = j; S.q = ''; $('q').value = '';
+  pintarIndice();
+  scrollTo({top: $('indice').offsetTop, behavior:'auto'});
+  $('ind-h').focus({preventScroll:true});
+}
+// Con teclado: «Ir a las combinaciones» lleva el foco a la primera tarjeta, sin pasar por las pestañas
+$('ir-tarjetas').addEventListener('click', e => { e.preventDefault(); const t = document.querySelector('#grupos .tarjeta'); if (t){ t.scrollIntoView({block:'center'}); t.focus({preventScroll:true}); } });
+// Al llegar al índice, las piezas se despliegan una tras otra
+document.querySelectorAll('#indice .ori').forEach((b, i) => b.style.setProperty('--i', i));
+function desplegarOrigami(){
+  if (!MOV()) return;
+  animarRiel();
+  ['ind-barra'].forEach(id => { const e = $(id); e.removeAttribute('data-anim'); e.getBoundingClientRect(); e.setAttribute('data-anim', 'ori'); clearTimeout(e._o); e._o = setTimeout(() => e.removeAttribute('data-anim'), 1700); });
+}
+let tq;
+$('q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { S.q = e.target.value; S.color = null; pintarIndice(); alIndice(); }, 120); });
+// En un campo de búsqueda, Esc borra lo escrito; aquí deja el texto y saca el foco del buscador
+$('q').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.preventDefault(); $('q').blur(); } });
+// Los ejemplos: tocarlos los pone en el buscador
+function quitarFiltros(){ S.q = ''; S.vol = 0; S.color = null; $('q').value = ''; marcar('f-vol', 0); pintarIndice(); alIndice(); }
+$('limpiar').addEventListener('click', () => { quitarFiltros(); $('q').focus(); });
+$('b-quitar').addEventListener('click', () => { reordenar(() => { S.q = ''; S.vol = 0; S.color = null; $('q').value = ''; marcar('f-vol', 0); }); $('q').focus({preventScroll:true}); });
+// Al azar: abre una combinación de la lista
+$('azar').addEventListener('click', () => { if (!LISTA.length) return; abrir(LISTA[Math.floor(Math.random() * LISTA.length)].k, $('azar')); });
+// Al cambiar el ancho, las miniaturas se vuelven a dibujar con la celda que toca
+let anchoAntes = innerWidth < 760;
+addEventListener('resize', () => { const a = innerWidth < 760; if (a === anchoAntes) return; anchoAntes = a; document.querySelectorAll('#grupos .tarjeta[data-lleno]').forEach(b => { vaciar(b); llenar(b); }); });
+/* ---------- Saludo, introducción y la guía ----------
+   Como en la página de referencia: un saludo mientras arranca («Hola de nuevo.» si ya se vino antes) y, sin portada,
+   la introducción en capítulos que avanza al bajar; al final, el índice. Las acciones no viven en una columna:
+   una miga arriba (dónde estás) y botones de papel abajo (qué puedes hacer). */
+const VISTO = (() => { try { return localStorage.getItem('wada-visto') === '1'; } catch(e){ return false; } })();
+const marcarVisto = () => { try { localStorage.setItem('wada-visto', '1'); } catch(e){} };
+// La combinación del día: una de 3 o 4 colores, distinta cada día; viste la introducción
+const HOY = (() => {
+  const ds = COMBOS.filter(c => c.n === 3 || c.n === 4), f = new Date(), d = Math.floor(Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) / 864e5);
+  return ds[(d * 7919) % ds.length];
+})();
+
+/* Siempre se empieza en la introducción: al recargar, el navegador no devuelve la página a donde estaba */
+try { history.scrollRestoration = 'manual'; } catch(e){}
+if (!/^#c\d+$/.test(location.hash)) scrollTo(0, 0);
+
+/* Saludo */
+const SALUDO = {contar(){}};
+(function saludo(){
+  const h = $('hola');
+  if (/^#c\d+$/.test(location.hash)){ h.hidden = true; return; }
+  $('hola-t').textContent = VISTO ? 'Hola de nuevo.' : 'Hola.';
+  const espera = !MOV() ? 350 : VISTO ? 700 : 1200;
+  // la cuenta empieza al terminar el arranque (90-inicio llama a SALUDO.contar), no al empezar el script: si armar
+  // la página tarda, el saludo igual se alcanza a ver. Sin DOMContentLoaded ni requestAnimationFrame: con una hoja
+  // de estilos colgada no llega ninguno de los dos y el saludo no se iría nunca.
+  SALUDO.contar = () => setTimeout(() => { h.classList.add('fuera'); setTimeout(() => { h.hidden = true; }, MOV() ? 700 : 0); }, espera);
+})();
+if (VISTO) $('saltar').classList.add('destacado');
+
+/* Escenas de los capítulos: se dibujan con la combinación del día y se rehacen si cambia el tamaño */
+function escenas(){
+  const W = innerWidth, H = innerHeight, hojas = hojasDe(HOY).map(i => COLORS[i].hex), L = hojas.length - 1, cel = W < 760;
+  const fondo = (sel, hex) => { const e = document.querySelector(sel); e.style.setProperty('--fondo', hex); e.style.setProperty('--fondo-t', tintaSobre(hex)); };
+  // 1 · Color: una ventana enorme con marcos escalonados; el título y el texto van en su centro, sobre la hoja de abajo
+  const c1 = Math.round(Math.min(W * 0.92, H * 1.05));
+  document.querySelector('[data-escena="color"]').innerHTML = papelSVG(HOY, {motivo:'marco', celda:c1, x:Math.round(W / 2 - c1 / 2), y:Math.round(H / 2 - c1 / 2)});
+  fondo('#cap1', hojas[L]);
+  // 2 · Forma: un biombo (byōbu) de hojas de papel calado, plegado en zigzag, que se abre al bajar. Cada hoja
+  // dibuja su parte del patrón (corrido con x), así al abrirse el patrón queda continuo de una a otra.
+  const bi = document.querySelector('#cap2 .biombo'), N = cel ? 3 : 4, pw = bi.offsetWidth / N;
+  const panel = i => `<div class="pl${i % 2 ? ' impar' : ''}"><div class="pl-cara">${papelSVG(HOY, {motivo:'lunas', celda: cel ? 110 : 150, x: -Math.round(i * pw)})}</div>${i < N - 1 ? panel(i + 1) : ''}</div>`;
+  bi.style.setProperty('--n', N); bi.innerHTML = panel(0);
+  fondo('#cap2', hojas[1]);
+  // 3 · Capas: una carta doblada en tres que se desdobla (primero la solapa de arriba, luego la de abajo); ya
+  // abierta, sus hojas se separan y se vuelven a juntar. El dorso de las solapas es la hoja de abajo.
+  const ca = document.querySelector('#cap3 .carta'), ph = ca.offsetHeight / 3;
+  const cara = y => `<div class="ct-cara">${papelSVG(HOY, {motivo:'ventana', celda: cel ? 120 : 190, y: -Math.round(y)})}</div>`;
+  ca.innerHTML = `<div class="ct ct-medio">${cara(ph)}</div><div class="ct ct-inf">${cara(2 * ph)}<div class="ct-dorso"></div></div><div class="ct ct-sup">${cara(0)}<div class="ct-dorso"></div></div>`;
+  ca.style.setProperty('--dorso', hojas[L]);
+  fondo('#cap3', hojas[2]);
+  // el índice sigue en el papel del día: su color más claro tiñe el fondo y el primero hace de canto
+  const ids = hojasDe(HOY), claro = ids.map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0];
+  const ind = $('indice'); ind.style.setProperty('--tinte', claro.hex); ind.style.setProperty('--canto-dia', COLORS[ids[0]].hex); ind.style.setProperty('--canto-t', tintaSobre(COLORS[ids[0]].hex));
+}
+escenas();
+let anchoEsc = innerWidth, altoEsc = innerHeight, tEsc;
+addEventListener('resize', () => { clearTimeout(tEsc); tEsc = setTimeout(() => { if (Math.abs(innerWidth - anchoEsc) > 40 || Math.abs(innerHeight - altoEsc) > 120){ anchoEsc = innerWidth; altoEsc = innerHeight; escenas(); } }, 200); });
+
+/* La miga: un papel del color de lo que se ve, con su tinta; en la introducción lleva a lo que sigue */
+function ponerMiga(texto, hex){
+  const m = $('miga'), bg = hex || getComputedStyle(document.documentElement).getPropertyValue('--papel').trim() || '#f2f2f2';
+  $('miga-t').textContent = texto;
+  m.style.setProperty('--m', bg); m.style.setProperty('--mt', tintaSobre(bg));
+  m.setAttribute('aria-label', `${texto}. Ir a lo que sigue`);
+}
+$('miga').addEventListener('click', () => {
+  const s = SECCION && document.getElementById(SECCION), sig = s && s.nextElementSibling;
+  if (!sig) return;
+  if (sig.id === 'indice'){ irAIndice(); return; }
+  scrollTo({top: scrollY + sig.getBoundingClientRect().top, behavior: MOV() ? 'smooth' : 'auto'});
+});
+const enIndice = () => $('indice').getBoundingClientRect().top <= innerHeight * 0.5;
+// En el índice la barra ya dice dónde se está; la miga solo se usa en la introducción
+function actualizarMiga(){ const en = enIndice() ? 'indice' : 'intro', antes = document.documentElement.dataset.en; $('guia').dataset.en = en; document.documentElement.dataset.en = en; if (en === 'indice' && antes !== 'indice') desplegarOrigami(); }
+
+/* Dónde está la persona: la sección que cruza la mitad de la pantalla */
+let SECCION = null;
+function avance(){
+  const H = innerHeight, mov = MOV();
+  // progreso de cada capítulo (0 al entrar, 1 al salir) y sus textos
+  document.querySelectorAll('.cap[data-cap]').forEach(s => {
+    const r = s.getBoundingClientRect();
+    if (r.bottom < -H || r.top > 2 * H){ s.querySelectorAll('[data-hasta][data-on]').forEach(x => x.removeAttribute('data-on')); s.removeAttribute('data-vista'); return; }
+    const total = Math.max(1, r.height - H), p = Math.min(1, Math.max(0, -r.top / total));
+    s.style.setProperty('--p', mov ? p.toFixed(3) : 1);
+    s.toggleAttribute('data-vista', r.bottom > -H * 0.2 && r.top < H * 1.2);
+    s.querySelectorAll('[data-desde]').forEach(t => t.toggleAttribute('data-on', !mov || p >= +t.dataset.desde));
+    s.querySelectorAll('[data-hasta]').forEach(t => t.toggleAttribute('data-on', mov && p < +t.dataset.hasta));
+    if (s.id === 'cap3') s.style.setProperty('--sep', mov ? (Math.sin(p * Math.PI) * 22).toFixed(1) : 0);
+  });
+  const sec = enIndice() ? 'indice' : [...document.querySelectorAll('.cap[data-cap]')].find(s => { const r = s.getBoundingClientRect(); return r.top <= H * 0.5 && r.bottom > H * 0.5; })?.id || 'cap1';
+  if (sec !== SECCION){
+    SECCION = sec;
+    actualizarMiga();
+    if (sec === 'indice') marcarVisto();
+    else { const s = $(sec); ponerMiga(`Capítulo ${s.dataset.cap}: ${s.dataset.nombre}`, getComputedStyle(s).getPropertyValue('--fondo').trim()); }
+  }
+}
+let rafAv = 0;
+addEventListener('scroll', () => { if (!rafAv) rafAv = requestAnimationFrame(() => { rafAv = 0; avance(); }); }, {passive:true});
+addEventListener('resize', () => requestAnimationFrame(avance));
+
+/* Ir al índice (saltando la introducción) o volver a ver la introducción */
+function irAIndice(e, sinFoco){
+  if (e && e.preventDefault) e.preventDefault();
+  marcarVisto();
+  scrollTo({top: scrollY + $('indice').getBoundingClientRect().top, behavior: MOV() && !sinFoco ? 'smooth' : 'auto'});
+  if (!sinFoco) setTimeout(() => $('ind-h').focus({preventScroll:true}), MOV() ? 550 : 0);
+}
+$('saltar').addEventListener('click', irAIndice);
+$('ver-intro').addEventListener('click', () => { $('acerca').close(); scrollTo({top:0, behavior:'auto'}); });
+// «Buscar» (en celular, cuando la barra del índice quedó arriba): lleva al buscador
+function irABuscar(){
+  if (!enIndice()) irAIndice(null, true);
+  const b = $('ind-barra');
+  if (b.getBoundingClientRect().top < 0) scrollTo({top: scrollY + $('indice').getBoundingClientRect().top, behavior:'auto'});
+  $('q').focus({preventScroll:true}); $('q').select();
+}
+$('abrir-buscar').addEventListener('click', irABuscar);
+/* ---------- Detalle: el patrón grande y una hoja con los colores y sus códigos ----------
+   Al tocar una tarjeta del índice, su papel se agranda hasta volverse el fondo del detalle; al cerrar, se encoge de
+   vuelta a su tarjeta (View Transitions, si el navegador las tiene y no se pidió reducir el movimiento).
+   En la hoja: el patrón (se puede cambiar), cada color con sus códigos y sus otras combinaciones, el contraste entre
+   los colores, cómo llevarse la combinación (copiar, enlace, descargar el papel) y las combinaciones parecidas. */
+const dlg = $('detalle');
+let DK = null, ORIGEN = null, MOT = null, PEND = null;   // PEND: la combinación a la que se está yendo   // MOT: el patrón elegido en el detalle (null = el de la combinación)
+const fmt = {
+  rgb: x => x.rgb.join(', '),
+  cmyk: x => x.cmyk.join(', '),
+  oklch: x => `${(x.L * 100).toFixed(1)}% ${x.C.toFixed(3)} ${x.h.toFixed(1)}`
+};
+const motivoActual = c => MOT || motivoDe(c);
+const aptosPara = c => ORDEN_MOTIVOS.filter(m => MOTIVOS[m].max >= hojasDe(c).length - 1);
+function codigo(et, valor, copia, quien){
+  return `<div class="cod"><dt>${et}</dt><dd><code>${valor}</code><button class="ib copia" data-copia="${esc(copia)}" data-msg="${et} de ${esc(quien)} copiado" aria-label="Copiar ${et} de ${esc(quien)}: ${esc(valor)}">${ICO.copiar}</button></dd></div>`;
+}
+function pintarFondo(c, anim){
+  panReset();
+  $('d-fondo').innerHTML = papelEnCapas(c, {celda: innerWidth < 760 ? 132 : 220, anim: anim && MOV(), motivo: motivoActual(c)});
+  $('d-sub').textContent = `${c.n} colores · tomo ${c.vol === 2 ? 'II' : 'I'} · patrón ${nombreMotivo(motivoActual(c))}`;
+  document.querySelectorAll('#d-motivos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === motivoActual(c))));
+  if (dlg.open) vivo();
+}
+// modo: «entra» (al abrir: la hoja entra de lado) o «pasa» (al cambiar de combinación: solo cambia el contenido)
+function pintarDetalle(anim, modo = 'entra'){
+  const c = COMBOS[DK - 1], i = LISTA.findIndex(x => x.k === DK);
+  $('d-titulo').textContent = fullLabel(DK);
+  // la hoja es papel teñido con el color más claro de la combinación, y su canto es el primer color
+  const claro = c.ids.map(i => COLORS[i]).sort((a, b) => b.L - a.L)[0], hj = $('d-hoja');
+  hj.style.setProperty('--h-t', claro.hex); hj.style.setProperty('--h-c', COLORS[c.ids[0]].hex);
+  hj.style.setProperty('--h-mix', claro.L > 0.8 ? '18%' : claro.L > 0.6 ? '13%' : '9%');   // con colores oscuros, menos tinte
+  $('d-pos').textContent = i >= 0 ? `${i + 1} de ${LISTA.length}` : '';
+  $('d-prev').disabled = i <= 0; $('d-next').disabled = i < 0 || i >= LISTA.length - 1;
+  $('d-motivos').innerHTML = aptosPara(c).map(m => `<button class="d-mot" data-m="${m}" aria-pressed="false" aria-label="Patrón ${esc(nombreMotivo(m))}${m === motivoDe(c) ? ' (el de esta combinación)' : ''}" title="${esc(MOTIVOS[m].nombre)}${MOTIVOS[m].ja ? ' ' + MOTIVOS[m].ja : ''}">${papelSVG(c, {celda: 22, motivo: m, sinSombra: true})}${m === motivoDe(c) ? '<i class="d-mot-o" aria-hidden="true"></i>' : ''}</button>`).join('');
+  pintarFondo(c, anim);
+  $('d-colores').innerHTML = c.ids.map((j, n) => {
+    const x = COLORS[j], quien = x.ja + ' ' + x.ro, otras = x.combos.length;
+    return `<li class="dcol" style="--i:${n}">
+      <button class="dmuestra" style="background:${x.hex};--c:${x.hex}" data-copia="${x.hex}" data-msg="HEX de ${esc(quien)} copiado" aria-label="Copiar HEX de ${esc(quien)}: ${x.hex}"></button>
+      <div class="dnom"><p class="dja"><b lang="ja">${x.ja}</b> <span lang="ja">${x.kana}</span></p>
+        <p class="dro"><i lang="ja-Latn">${x.ro}</i> · <span lang="en">${esc(x.en)}</span> · ${esc(x.comun)}</p>
+        <button class="d-en" data-color="${j}" aria-label="Ver las ${otras} combinaciones con ${esc(quien)}"><i style="--c:${x.hex}" aria-hidden="true"></i>En ${otras} ${otras === 1 ? 'combinación' : 'combinaciones'}${ICO.right}</button></div>
+      <dl class="dcods">${codigo('HEX', x.hex, x.hex, quien)}${codigo('RGB', fmt.rgb(x), 'rgb(' + fmt.rgb(x) + ')', quien)}${codigo('CMYK', fmt.cmyk(x), 'cmyk(' + x.cmyk.map(v => v + '%').join(', ') + ')', quien)}${codigo('OKLCH', fmt.oklch(x), 'oklch(' + fmt.oklch(x) + ')', quien)}</dl>
+    </li>`;
+  }).join('');
+  $('d-pares').innerHTML = paresHtml(c);
+  pintarHerramientas(c);
+  $('d-parecidas').innerHTML = parecidas(c).map(p => `<li><button class="d-par" data-k="${p.k}" aria-label="${esc(etiqueta(p))}"><span class="d-par-p">${papelSVG(p, {celda: 30})}</span><span class="d-par-n">${numLabel(p.k)}</span></button></li>`).join('');
+  $('d-anuncio').textContent = `${fullLabel(DK)}, ${c.n} colores`;
+  if (anim && MOV()){ const h = $('d-hoja'); h.removeAttribute('data-anim'); h.getBoundingClientRect(); h.setAttribute('data-anim', modo); }
+}
+
+/* ---------- Contraste: cada par de colores, su razón WCAG y para qué sirve ---------- */
+const usoDe = r => r >= 7 ? ['Texto (AAA)', 'aaa'] : r >= 4.5 ? ['Texto (AA)', 'aa'] : r >= 3 ? ['Texto grande e íconos', 'g'] : ['Solo decorativo', 'no'];
+function paresHtml(c){
+  const ps = [];
+  for (let a = 0; a < c.ids.length; a++) for (let b = a + 1; b < c.ids.length; b++){
+    const x = COLORS[c.ids[a]], y = COLORS[c.ids[b]];
+    if (x.hex === y.hex) continue;
+    // el más claro como fondo: así se lee la muestra
+    const [f, t] = x.L >= y.L ? [x, y] : [y, x];
+    ps.push({f, t, r: wcag(f.hex, t.hex)});
+  }
+  ps.sort((p, q) => q.r - p.r);
+  const li = p => { const [uso, cl] = usoDe(p.r); return `<li class="par"><span class="par-m" style="background:${p.f.hex};color:${p.t.hex}" aria-hidden="true">Aa</span><span class="par-nom"><span lang="ja">${p.t.ja}</span> sobre <span lang="ja">${p.f.ja}</span></span><b class="par-r">${p.r.toFixed(1)}:1</b><span class="par-u" data-u="${cl}">${uso}</span></li>`; };
+  const primero = ps.slice(0, 6).map(li).join(''), resto = ps.slice(6);
+  return primero + (resto.length ? `<li class="par-mas"><details><summary>${resto.length} pares más</summary><ul>${resto.map(li).join('')}</ul></details></li>` : '');
+}
+
+/* ---------- Parecidas: las cuatro combinaciones más cercanas en OKLab ---------- */
+function distCombos(a, b){
+  const m = (p, q) => p.ids.reduce((s, i) => s + Math.min(...q.ids.map(j => dLab(COLORS[i].lab, COLORS[j].lab))), 0) / p.ids.length;
+  return (m(a, b) + m(b, a)) / 2;
+}
+function parecidas(c){
+  return COMBOS.filter(x => x.k !== c.k).map(x => [distCombos(c, x), x]).sort((p, q) => p[0] - q[0]).slice(0, 4).map(p => p[1]);
+}
+
+/* ---------- Llevarse la combinación: copiar como CSS, JSON o Tailwind, el enlace y el papel como imagen ---------- */
+const slug = c => `wada-${c.vol === 2 ? 'ii-' : ''}${pad(c.num)}`;
+const formatos = {
+  css: c => `:root {\n${c.ids.map((i, n) => `  --${slug(c)}-${n + 1}: ${COLORS[i].hex}; /* ${COLORS[i].ja} ${COLORS[i].ro} */`).join('\n')}\n}`,
+  json: c => JSON.stringify({combinacion: fullLabel(c.k), tomo: c.vol, numero: c.num, colores: c.ids.map(i => ({nombre: COLORS[i].ja, kana: COLORS[i].kana, romaji: COLORS[i].ro, ingles: COLORS[i].en, hex: COLORS[i].hex, rgb: COLORS[i].rgb, cmyk: COLORS[i].cmyk}))}, null, 2),
+  tailwind: c => `// tailwind.config.js → theme.extend.colors\n'${slug(c)}': {\n${c.ids.map((i, n) => `  ${n + 1}: '${COLORS[i].hex}', // ${COLORS[i].ro}`).join('\n')}\n},`
+};
+// dentro de claude.ai la página vive en un marco de otro dominio: el enlace que sirve es el del artefacto
+const ENLACE = 'https://claude.ai/artifact/B5LyAmTDkfUhoTTMfxBjGf';
+const EN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+const enlaceDe = k => (EN_CLAUDE ? ENLACE : location.href.split('#')[0]) + '#c' + k;
+// el papel como archivo: un SVG del tamaño pedido, con los mismos patrones y sombras
+function svgArchivo(c, w, h){
+  const pp = partesPapel(c, {celda: Math.round(Math.min(w, h) / 5), motivo: motivoActual(c)});
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${pp.filtro}${pp.hojas.map(x => x.defs).join('')}</defs>${pp.hojas.map(x => x.capa).join('')}</svg>`;
+}
+function pngDe(svg, w, h){
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'})), img = new Image();
+    img.onload = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); cv.toBlob(b => b ? ok(b) : mal(new Error('png')), 'image/png'); };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('svg')); };
+    img.src = url;
+  });
+}
+// En claude.ai, la descarga pasa por la capacidad «downloads» (el visitante confirma); fuera, por un enlace normal
+const DESCARGAS = (window.claude && typeof claude.use === 'function') ? Promise.resolve().then(() => claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+async function guardar(nombre, datos){
+  const dl = await DESCARGAS;
+  if (dl){
+    // claude.ai solo descarga ciertas extensiones: lo demás (.ase, .gpl) va dentro de un .zip
+    if (!/\.(png|svg|json|txt|csv|zip|pdf)$/i.test(nombre)){ datos = zipDe([{nombre, datos}]); nombre = nombre.replace(/\.[^.]+$/, '') + '.zip'; }
+    try { await dl.save({filename: nombre, data: datos}); toast('Guardado: ' + nombre); }
+    catch (e){ if (!e || e.code !== 'declined') toast(e && e.code === 'rate_limited' ? 'Espera un momento y vuelve a intentarlo' : 'No se pudo descargar aquí'); }
+    return;
+  }
+  const url = URL.createObjectURL(datos instanceof Blob ? datos : new Blob([datos])), a = document.createElement('a');
+  a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('Descargando ' + nombre);
+}
+const TAMANOS = {svg: [2560, 1440], esc: [2560, 1440], cel: [1290, 2796]};
+async function descargar(tipo, boton){
+  const c = COMBOS[DK - 1], [w, h] = TAMANOS[tipo], svg = svgArchivo(c, w, h), base = `${slug(c)}-${motivoActual(c)}`;
+  if (tipo === 'svg') return guardar(`${base}.svg`, svg);
+  boton.setAttribute('aria-busy', 'true');
+  try { guardar(`${base}-${w}x${h}.png`, await pngDe(svg, w, h)); }
+  catch (e){ toast('No se pudo crear la imagen'); }
+  finally { boton.removeAttribute('aria-busy'); }
+}
+
+/* ---------- Abrir, cambiar y cerrar ---------- */
+const VT_OK = () => MOV() && typeof document.startViewTransition === 'function';
+// data-vt en <html> («abre», «cierra», «pasa», «motivo» o «color») deja que el CSS dé a cada transición su propio ritmo
+let VT_ACTIVA = null;
+function transicion(tipo, fn){
+  const r = document.documentElement;
+  if (VT_ACTIVA) VT_ACTIVA.skipTransition();
+  r.dataset.vt = tipo;
+  const vt = document.startViewTransition(fn);
+  VT_ACTIVA = vt;
+  vt.ready.catch(() => {});   // si otra la interrumpe (pasar varias seguidas), no es un error
+  vt.finished.catch(() => {}).finally(() => { if (VT_ACTIVA === vt){ VT_ACTIVA = null; if (r.dataset.vt === tipo) delete r.dataset.vt; } });
+  return vt;
+}
+const papelDe = k => document.querySelector(`#grupos .tarjeta[data-k="${k}"] .t-papel`);
+const aLaVista = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+function abrir(k, desde){
+  if (!COMBOS[k - 1]) return;
+  const tp = !dlg.open && desde && desde.classList && desde.classList.contains('tarjeta') ? desde.querySelector('.t-papel') : null;
+  if (tp && VT_OK() && aLaVista(tp)){
+    tp.style.viewTransitionName = 'papel-activo';
+    const vt = transicion('abre', () => { tp.style.viewTransitionName = ''; $('d-fondo').style.viewTransitionName = 'papel-activo'; abrirYa(k, desde); });
+    vt.finished.catch(() => {}).finally(() => { if (VT_ACTIVA === null || VT_ACTIVA === vt) $('d-fondo').style.viewTransitionName = ''; });
+    return;
+  }
+  abrirYa(k, desde);
+}
+function abrirYa(k, desde){
+  DK = k; MOT = null; PEND = null;
+  ORIGEN = desde || null;
+  CERRADO = false; SIN_VOLVER = false;
+  pintarDetalle(true);
+  if (!dlg.open){ dlg.showModal(); }
+  vivo();
+  $('d-scroll').scrollTop = 0;
+  $('d-titulo').focus({preventScroll:true});
+  if (location.hash !== '#c' + k) history.replaceState(null, '', '#c' + k);
+}
+// Cambiar de combinación sin salir: el papel nuevo se tiende sobre el anterior desde el lado hacia el que se va,
+// y en la hoja solo cambia el contenido (dir: 1 hacia adelante, -1 hacia atrás)
+function irA(k, dir){
+  if (!COMBOS[k - 1] || k === DK) return;
+  const r = document.documentElement;
+  PEND = k;
+  // si otra transición interrumpe a esta, su cambio igual se aplica: PEND solo se borra si nadie pidió otra después
+  const ir = () => { DK = k; if (PEND === k) PEND = null; MOT = null; pintarDetalle(true, 'pasa'); $('d-scroll').scrollTop = 0; history.replaceState(null, '', '#c' + DK); };
+  if (!VT_OK()){ ir(); return; }
+  r.dataset.dir = dir < 0 ? 'atras' : 'adelante';
+  $('d-fondo').style.viewTransitionName = 'papel-paso';
+  const vt = transicion('pasa', ir);
+  vt.finished.catch(() => {}).finally(() => { if (VT_ACTIVA === null || VT_ACTIVA === vt) $('d-fondo').style.viewTransitionName = ''; });
+}
+function paso(d){
+  // si se pasa varias veces seguidas, cada paso cuenta desde la que se está yendo, no desde la que se ve
+  const desde = PEND !== null ? PEND : DK, i = LISTA.findIndex(x => x.k === desde), j = i + d;
+  if (i < 0 || j < 0 || j >= LISTA.length) return;
+  irA(LISTA[j].k, d);
+}
+// Cambiar el patrón: el papel nuevo se abre desde el centro sobre el anterior
+function cambiarMotivo(m){
+  const c = COMBOS[DK - 1];
+  if (m === motivoActual(c)) return;
+  const hacer = () => { MOT = m === motivoDe(c) ? null : m; pintarFondo(c, false); };
+  if (!VT_OK()){ hacer(); return; }
+  $('d-fondo').style.viewTransitionName = 'papel-paso';
+  const vt = transicion('motivo', hacer);
+  vt.finished.catch(() => {}).finally(() => { if (VT_ACTIVA === null || VT_ACTIVA === vt) $('d-fondo').style.viewTransitionName = ''; });
+}
+// Si se abrió desde el índice (o con una dirección #c<k>), el índice queda en la combinación que se estaba viendo,
+// con el foco en su tarjeta; si se abrió desde otro lado (Al azar en la introducción), el foco vuelve ahí.
+let CERRADO = true, SIN_VOLVER = false;
+const vuelveATarjeta = () => !!document.querySelector(`#grupos .tarjeta[data-k="${DK}"]`) && (!ORIGEN || !ORIGEN.isConnected || ORIGEN.closest('#grupos'));
+function trasCerrar(){
+  if (CERRADO) return;
+  CERRADO = true;
+  cancelAnimationFrame(PAN.raf); PAN.raf = 0;
+  history.replaceState(null, '', location.pathname + location.search);
+  $('d-fondo').innerHTML = '';
+  if (SIN_VOLVER){ SIN_VOLVER = false; return; }
+  const t = document.querySelector(`#grupos .tarjeta[data-k="${DK}"]`);
+  if (t && vuelveATarjeta()){
+    const r = t.getBoundingClientRect(), arriba = altoFijo();
+    if (r.top < arriba || r.bottom > innerHeight) scrollTo({top: scrollY + r.top - arriba - 24, behavior:'auto'});
+    t.focus({preventScroll:true});
+  } else if (ORIGEN && ORIGEN.isConnected) ORIGEN.focus({preventScroll:true});
+}
+function cerrar(){
+  if (!dlg.open) return;
+  if (!VT_OK()){ dlg.close(); trasCerrar(); return; }
+  const volver = vuelveATarjeta();
+  if (volver) $('d-fondo').style.viewTransitionName = 'papel-activo';
+  const vt = transicion('cierra', () => {
+    $('d-fondo').style.viewTransitionName = '';
+    dlg.close(); trasCerrar();
+    const tp = volver && papelDe(DK); if (tp) tp.style.viewTransitionName = 'papel-activo';
+  });
+  vt.finished.catch(() => {}).finally(() => { const tp = papelDe(DK); if (tp) tp.style.viewTransitionName = ''; });
+}
+dlg.addEventListener('close', trasCerrar);
+// «En N combinaciones»: cierra el detalle y deja el índice con las combinaciones que usan ese color
+function verColor(j){
+  const hacer = () => { SIN_VOLVER = true; dlg.close(); trasCerrar(); verCombinacionesDe(j); };
+  if (VT_OK()) transicion('color', hacer); else hacer();
+}
+
+/* ---------- Mover el papel ----------
+   En el detalle, la rueda del ratón (o arrastrar con el dedo) sube y baja el papel, como al bajar por la página.
+   Las hojas de atrás siguen a la de arriba con un poco de retraso, así se nota que están debajo, y al detenerse
+   se vuelven a alinear. Con «reducir movimiento», todas se mueven juntas y sin inercia. */
+const PAN = {obj:0, pos:[], raf:0, ini:null, ultimo:0, total:0, movido:false};
+// Además de la rueda, el papel tiene vida propia: cada hoja flota despacio a su ritmo y las de arriba siguen
+// un poco al puntero del ratón (paralaje: la de arriba es la que más se mueve, como si estuviera más cerca).
+const AMB = {px:0, py:0, tx:0, ty:0};
+const capasPan = () => [...$('d-fondo').querySelectorAll('.d-capa')].map(el => ({el, d:+el.dataset.d, h:parseFloat(el.style.getPropertyValue('--h'))}));
+function panReset(){ cancelAnimationFrame(PAN.raf); PAN.raf = 0; PAN.obj = 0; PAN.pos = []; }
+function panPaso(ts){
+  const cs = capasPan(), mov = MOV(), L = Math.max(1, cs.length - 1), t = (ts || performance.now()) / 1000;
+  AMB.px += (AMB.tx - AMB.px) * 0.045; AMB.py += (AMB.ty - AMB.py) * 0.045;
+  let sigue = false;
+  for (const c of cs){
+    // más inercia: la de arriba alcanza al objetivo despacio y las de atrás todavía más despacio
+    const k = mov ? Math.max(0.09, 0.17 - 0.02 * c.d) : 1, p0 = PAN.pos[c.d] || 0, p1 = p0 + (PAN.obj - p0) * k;
+    PAN.pos[c.d] = Math.abs(PAN.obj - p1) < 0.25 ? PAN.obj : p1;
+    if (PAN.pos[c.d] !== PAN.obj) sigue = true;
+    let x = 0, y = PAN.pos[c.d];
+    if (mov){
+      const q = (L - c.d) / L;   // 1 arriba, 0 en la hoja lisa del fondo
+      x += Math.cos(t * 0.38 + c.d * 1.3) * (1 + 3 * q) + AMB.px * 12 * q;
+      y += Math.sin(t * 0.31 + c.d * 1.7) * (1.5 + 4 * q) + AMB.py * 10 * q;
+    }
+    // la capa se desliza dentro de una celda: el patrón se repite, así que moverla una celda entera no cambia nada
+    const yy = ((y % c.h) + c.h) % c.h;
+    c.el.style.transform = `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0)`;
+    c.el.dataset.pos = PAN.pos[c.d].toFixed(2);
+  }
+  // con movimiento, el papel sigue vivo mientras el detalle esté abierto; si no, se detiene al llegar
+  PAN.raf = (mov ? dlg.open : sigue) ? requestAnimationFrame(panPaso) : 0;
+}
+function vivo(){ if (MOV() && !PAN.raf) PAN.raf = requestAnimationFrame(panPaso); }
+dlg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; AMB.tx = (e.clientX / innerWidth - 0.5) * 2; AMB.ty = (e.clientY / innerHeight - 0.5) * 2; });
+function panMover(dy){
+  PAN.obj += dy;
+  if (!PAN.raf) PAN.raf = requestAnimationFrame(panPaso);
+  const pi = $('d-pista'); if (pi && !pi.hasAttribute('data-hecho')) pi.setAttribute('data-hecho', '');
+}
+// la rueda mueve el papel cuando el puntero está sobre él; sobre la hoja, la hoja se desplaza como siempre
+dlg.addEventListener('wheel', e => {
+  if (e.target.closest('#d-hoja')) return;
+  e.preventDefault();
+  panMover(-(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY));
+}, {passive:false});
+// arrastrar (dedo, lápiz o ratón) también lo mueve; si se arrastró, el clic no cierra el detalle
+$('d-fondo').addEventListener('pointerdown', e => { PAN.ini = e.pointerId; PAN.ultimo = e.clientY; PAN.total = 0; PAN.movido = false; });
+$('d-fondo').addEventListener('pointermove', e => {
+  if (PAN.ini !== e.pointerId) return;
+  const dy = e.clientY - PAN.ultimo; PAN.ultimo = e.clientY; PAN.total += Math.abs(dy);
+  if (PAN.total > 6){ PAN.movido = true; panMover(dy); }
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('d-fondo').addEventListener(ev, e => { if (PAN.ini === e.pointerId) PAN.ini = null; }));
+// Esc pasa por cerrar() para que también se anime
+dlg.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+$('d-cerrar').addEventListener('click', cerrar);
+$('d-prev').addEventListener('click', () => paso(-1));
+$('d-next').addEventListener('click', () => paso(1));
+$('d-hex').addEventListener('click', () => { const c = COMBOS[DK - 1]; copy(c.ids.map(i => COLORS[i].hex).join(' '), 'HEX de la combinación copiados'); });
+$('d-llevar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = COMBOS[DK - 1];
+  if (b.dataset.fmt) copy(formatos[b.dataset.fmt](c), `${b.textContent.trim()} de ${fullLabel(c.k)} copiado`);
+  else if (b.dataset.enlace !== undefined) copy(enlaceDe(c.k), 'Enlace copiado');
+  else if (b.dataset.bajar) descargar(b.dataset.bajar, b);
+});
+$('d-motivos').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) cambiarMotivo(b.dataset.m); });
+$('d-colores').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (b) verColor(+b.dataset.color); });
+$('d-parecidas').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const i = LISTA.findIndex(x => x.k === DK), j = LISTA.findIndex(x => x.k === +b.dataset.k); irA(+b.dataset.k, j >= 0 && i >= 0 && j < i ? -1 : 1); });
+dlg.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, summary')) return;
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); paso(-1); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); paso(1); }
+});
+// clic fuera de la hoja (sobre el patrón) cierra
+dlg.addEventListener('click', e => { if (PAN.movido){ PAN.movido = false; return; } if (e.target === dlg || e.target.closest('#d-fondo')) cerrar(); });
+/* ---------- Herramientas del detalle ----------
+   Para usar la combinación de verdad: qué color va de fondo, de texto y de acento en una interfaz (con su contraste),
+   escalas de nueve tonos de cada color con el mismo matiz, y paletas para llevar a otros programas
+   (.ase para Adobe, .gpl para GIMP e Inkscape). */
+
+/* Roles: el fondo es el color más claro (o el más oscuro), el texto el que más contrasta con él y el acento el más
+   vivo de los que quedan. Si ningún color llega a 4.5:1 sobre el fondo, el texto es tinta y se dice. */
+function rolesDe(c, oscuro){
+  const cs = [...new Map(c.ids.map(i => [COLORS[i].hex, COLORS[i]])).values()];
+  const fondo = cs.slice().sort((a, b) => oscuro ? a.L - b.L : b.L - a.L)[0];
+  const resto = cs.filter(x => x !== fondo);
+  let texto = resto.slice().sort((a, b) => wcag(fondo.hex, b.hex) - wcag(fondo.hex, a.hex))[0], tinta = false;
+  if (!texto || wcag(fondo.hex, texto.hex) < 4.5){ tinta = true; const h = tintaSobre(fondo.hex); texto = {hex: h, ja: h === '#ffffff' ? 'blanco' : h === '#000000' ? 'negro' : 'tinta', ro: ''}; }
+  const quedan = resto.filter(x => x.hex !== texto.hex);
+  const acento = (quedan.length ? quedan : resto).slice().sort((a, b) => b.C - a.C)[0] || texto;
+  return {fondo, texto, acento, tinta, r: wcag(fondo.hex, texto.hex)};
+}
+const nombreCorto = x => x.ro ? `<span lang="ja">${x.ja}</span>` : esc(x.ja);
+function rolHtml(c, oscuro){
+  const r = rolesDe(c, oscuro), at = tintaSobre(r.acento.hex);
+  const fila = (et, x, extra) => `<div><dt>${et}</dt><dd><i style="background:${x.hex}" aria-hidden="true"></i>${nombreCorto(x)} <code>${x.hex}</code>${extra || ''}</dd></div>`;
+  return `<div class="rol">
+    <div class="rol-m" style="background:${r.fondo.hex};color:${r.texto.hex}" aria-hidden="true"><b>Aa</b><span>${fullLabel(c.k)}</span><i style="background:${r.acento.hex};color:${at}">Acento</i></div>
+    <div class="rol-d"><p class="rol-t">${oscuro ? 'Sobre oscuro' : 'Sobre claro'}</p><dl>${fila('Fondo', r.fondo)}${fila('Texto', r.texto, ` <b>${r.r.toFixed(1)}:1</b>${r.tinta ? ' <small>(ningún color llega a 4.5:1)</small>' : ''}`)}${fila('Acento', r.acento)}</dl>
+    <button class="btn" data-roles="${oscuro ? 'oscuro' : 'claro'}"><span class="ico-c">${ICO.copiar}</span>Copiar como CSS</button></div>
+  </div>`;
+}
+const cssRoles = (c, oscuro) => { const r = rolesDe(c, oscuro); return `/* ${fullLabel(c.k)} · ${oscuro ? 'el más oscuro de fondo' : 'el más claro de fondo'} */\n:root {\n  --fondo: ${r.fondo.hex};\n  --texto: ${r.texto.hex}; /* ${r.r.toFixed(1)}:1 */\n  --acento: ${r.acento.hex};\n  --acento-texto: ${tintaSobre(r.acento.hex)};\n}`; };
+
+/* Escalas: nueve tonos en OKLCH con el mismo matiz; el croma baja lo necesario para caber en sRGB */
+const PASOS = [[100, .97], [200, .92], [300, .84], [400, .74], [500, .64], [600, .54], [700, .45], [800, .36], [900, .27]];
+function linDe(L, C, h){
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+}
+const enGama = (L, C, h) => linDe(L, C, h).every(v => v >= -0.0005 && v <= 1.0005);
+function tono(L, C, h){
+  if (!enGama(L, C, h)){ let lo = 0, hi = C; for (let i = 0; i < 18; i++){ const mid = (lo + hi) / 2; if (enGama(L, mid, h)) lo = mid; else hi = mid; } C = lo; }
+  return oklchToHex(L, C, h);
+}
+// los tonos muy claros y muy oscuros llevan menos croma, como en los sistemas de diseño
+const cromaEn = (x, L) => x.C * (L > x.L ? 1 - 0.55 * (L - x.L) / Math.max(0.01, 1 - x.L) : 1 - 0.35 * (x.L - L) / Math.max(0.01, x.L));
+const escalaDe = x => { const cerca = PASOS.reduce((m, p, i) => Math.abs(p[1] - x.L) < Math.abs(PASOS[m][1] - x.L) ? i : m, 0); return PASOS.map(([n, L], i) => ({n, hex: tono(L, cromaEn(x, L), x.h), cerca: i === cerca})); };
+const slugColor = x => norm(x.ro || x.en).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const unicos = c => [...new Map(c.ids.map(i => [COLORS[i].hex, COLORS[i]])).values()];
+function escalasHtml(c){
+  return unicos(c).map(x => `<div class="esc"><p class="esc-n"><span lang="ja">${x.ja}</span> <i lang="ja-Latn">${x.ro}</i></p><ol class="esc-t">${escalaDe(x).map(t => `<li><button class="esc-p" style="background:${t.hex};color:${tintaSobre(t.hex)}" data-copia="${t.hex}" data-msg="${x.ro} ${t.n} copiado" aria-label="Copiar ${x.ro} ${t.n}: ${t.hex}${t.cerca ? ' (el más cercano al original)' : ''}">${t.n}${t.cerca ? '<i aria-hidden="true"></i>' : ''}</button></li>`).join('')}</ol></div>`).join('');
+}
+const cssEscalas = c => `/* ${fullLabel(c.k)} · escalas OKLCH */\n:root {\n${unicos(c).map(x => escalaDe(x).map(t => `  --${slugColor(x)}-${t.n}: ${t.hex};`).join('\n')).join('\n')}\n}`;
+formatos.scss = c => c.ids.map((i, n) => `$${slug(c)}-${n + 1}: ${COLORS[i].hex}; // ${COLORS[i].ja} ${COLORS[i].ro}`).join('\n');
+
+/* Paletas para otros programas */
+function gplDe(c){
+  return `GIMP Palette\nName: Wada ${fullLabel(c.k)}\nColumns: ${c.n}\n#\n` + c.ids.map(i => { const x = COLORS[i]; return `${x.rgb.map(v => String(v).padStart(3)).join(' ')}\t${x.ja} ${x.ro}`; }).join('\n') + '\n';
+}
+// Adobe Swatch Exchange (ASE 1.0): un grupo con un color RGB por cada color de la combinación
+function aseDe(c){
+  const partes = [], u16 = v => { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, v); return b; }, u32 = v => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, v); return b; };
+  const f32 = v => { const b = new Uint8Array(4); new DataView(b.buffer).setFloat32(0, v); return b; };
+  const nombre = s => { const t = [...s].map(ch => ch.charCodeAt(0)); const b = new Uint8Array(2 + (t.length + 1) * 2); const dv = new DataView(b.buffer); dv.setUint16(0, t.length + 1); t.forEach((v, i) => dv.setUint16(2 + i * 2, v)); return b; };
+  const bloque = (tipo, cuerpo) => [u16(tipo), u32(cuerpo.reduce((s, x) => s + x.length, 0)), ...cuerpo];
+  const grupo = `Wada ${fullLabel(c.k)}`;
+  partes.push(...bloque(0xC001, [nombre(grupo)]));
+  c.ids.forEach(i => { const x = COLORS[i]; partes.push(...bloque(0x0001, [nombre(`${x.ro} ${x.hex}`), new TextEncoder().encode('RGB '), ...x.rgb.map(v => f32(v / 255)), u16(2)])); });
+  partes.push(...bloque(0xC002, []));
+  const cab = [new TextEncoder().encode('ASEF'), u16(1), u16(0), u32(c.ids.length + 2)];
+  return unir([...cab, ...partes]);
+}
+function unir(arr){ const n = arr.reduce((s, x) => s + x.length, 0), out = new Uint8Array(n); let o = 0; arr.forEach(x => { out.set(x, o); o += x.length; }); return out; }
+// ZIP sin compresión: dentro de claude.ai solo se descargan ciertas extensiones, así que .ase y .gpl van en un .zip
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipDe(archivos){
+  const loc = [], cen = []; let off = 0;
+  for (const f of archivos){
+    const nom = new TextEncoder().encode(f.nombre), dat = typeof f.datos === 'string' ? new TextEncoder().encode(f.datos) : f.datos, crc = crc32(dat);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, dat.length, true); h.setUint32(22, dat.length, true); h.setUint16(26, nom.length, true);
+    loc.push(new Uint8Array(h.buffer), nom, dat);
+    const d = new DataView(new ArrayBuffer(46));
+    d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x0800, true);
+    d.setUint32(16, crc, true); d.setUint32(20, dat.length, true); d.setUint32(24, dat.length, true); d.setUint16(28, nom.length, true); d.setUint32(42, off, true);
+    cen.push(new Uint8Array(d.buffer), nom);
+    off += 30 + nom.length + dat.length;
+  }
+  const tc = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, archivos.length, true); e.setUint16(10, archivos.length, true); e.setUint32(12, tc, true); e.setUint32(16, off, true);
+  return unir([...loc, ...cen, new Uint8Array(e.buffer)]);
+}
+
+function pintarHerramientas(c){
+  $('d-roles').innerHTML = rolHtml(c, false) + rolHtml(c, true);
+  $('d-escalas').innerHTML = escalasHtml(c);
+}
+$('d-roles').addEventListener('click', e => { const b = e.target.closest('[data-roles]'); if (!b) return; const c = COMBOS[DK - 1]; copy(cssRoles(c, b.dataset.roles === 'oscuro'), `Roles (${b.dataset.roles === 'oscuro' ? 'fondo oscuro' : 'fondo claro'}) copiados`); });
+$('d-esc-css').addEventListener('click', () => { const c = COMBOS[DK - 1]; copy(cssEscalas(c), `Escalas de ${fullLabel(c.k)} copiadas`); });
+$('d-paleta').addEventListener('click', e => {
+  const b = e.target.closest('[data-paleta]'); if (!b) return;
+  const c = COMBOS[DK - 1];
+  if (b.dataset.paleta === 'ase') guardar(`${slug(c)}.ase`, aseDe(c)); else guardar(`${slug(c)}.gpl`, gplDe(c));
+});
+
+/* ---------- Buscar por un color: el selector del sistema y, donde exista, el cuentagotas ---------- */
+function buscarHex(h){ $('q').value = h; S.q = h; S.color = null; pintarIndice(); alIndice(); }
+$('q-color').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => buscarHex(e.target.value), 160); });
+if ('EyeDropper' in window){
+  const g = $('q-gotero'); g.hidden = false;
+  g.addEventListener('click', async () => {
+    try { const r = await new EyeDropper().open(); if (r && r.sRGBHex){ const h = r.sRGBHex.startsWith('#') ? r.sRGBHex : rgbToHex((r.sRGBHex.match(/\d+/g) || []).slice(0, 3).map(Number)); $('q-color').value = h; buscarHex(h); } }
+    catch (e){ if (e && e.name !== 'AbortError') toast('El cuentagotas no está disponible aquí'); }
+  });
+}
+/* ---------- Clics globales, atajos y arranque ---------- */
+// Lo que se copió responde: la muestra de color late y el botón de copiar muestra una palomita un momento
+function copiado(el){
+  if (MOV()){ el.removeAttribute('data-anim'); el.getBoundingClientRect(); el.setAttribute('data-anim', 'copiado'); clearTimeout(el._a); el._a = setTimeout(() => el.removeAttribute('data-anim'), 650); }
+  if (el.classList.contains('copia')){ el.innerHTML = ICO.check; clearTimeout(el._c); el._c = setTimeout(() => { el.innerHTML = ICO.copiar; }, 1300); }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-abrir]');
+  if (a){ abrir(+a.dataset.abrir, a); return; }
+  const cp = e.target.closest('[data-copia]');
+  if (cp){ copy(cp.dataset.copia, cp.dataset.msg || 'Copiado'); copiado(cp); return; }
+});
+$('acerca-b').addEventListener('click', () => $('acerca').showModal());
+$('acerca-c').addEventListener('click', () => $('acerca').close());
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.target.matches('input, textarea') && !document.querySelector('dialog[open]')){ e.preventDefault(); irABuscar(); }
+});
+// #c82 abre la combinación 82. Las direcciones de versiones anteriores (#vestir, #colores, #guardadas…) llevan al inicio.
+/* Modo claro u oscuro: sigue al sistema hasta que se elige; lo elegido se recuerda. Al cambiar, el modo nuevo se
+   abre en círculo desde el botón. */
+const TEMA = 'wada-tema';
+const temaActual = () => document.documentElement.dataset.theme || (matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function pintarTema(){
+  const osc = temaActual() === 'dark', b = $('tema');
+  b.querySelector('.tema-i').innerHTML = osc ? ICO.sol : ICO.luna;
+  b.querySelector('.chip-t').textContent = osc ? 'Modo claro' : 'Modo oscuro';
+  b.setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  b.title = osc ? 'Modo claro' : 'Modo oscuro';
+}
+try { const t = localStorage.getItem(TEMA); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch(e){}
+pintarTema();
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintarTema); } catch(e){}
+$('tema').addEventListener('click', () => {
+  const nuevo = temaActual() === 'dark' ? 'light' : 'dark', r = document.documentElement;
+  const hacer = () => {
+    r.dataset.theme = nuevo;
+    try { localStorage.setItem(TEMA, nuevo); } catch(e){}
+    pintarTema();
+    SECCION = null; avance();   // la miga toma el papel del modo nuevo
+  };
+  if (!VT_OK()){ hacer(); toast(nuevo === 'dark' ? 'Modo oscuro' : 'Modo claro'); return; }
+  const q = $('tema').getBoundingClientRect();
+  r.style.setProperty('--tx', Math.round(q.left + q.width / 2) + 'px'); r.style.setProperty('--ty', Math.round(q.top + q.height / 2) + 'px');
+  transicion('tema', hacer);
+});
+function ruta(){
+  const m = location.hash.match(/^#c(\d+)$/);
+  if (m && COMBOS[+m[1] - 1]){ abrir(+m[1]); return; }
+  if (dlg.open) dlg.close();
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+addEventListener('hashchange', ruta);
+$('dato-n').textContent = COMBOS.length;
+pintarIndice();
+avance();
+ruta();
+SALUDO.contar();
+</script>
+<!-- Las fuentes van al final a propósito: así la página aparece y funciona aunque Google Fonts tarde o no responda. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+
+</body></html>
