@@ -2,7 +2,7 @@
 <title>Biblioteca Sanzo Wada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Biblioteca Sanzo Wada · versión 27
+/* Biblioteca Sanzo Wada · versión 28
    Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
    tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
    Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
@@ -199,7 +199,7 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .ir-tarjetas{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ir-tarjetas:focus-visible{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:var(--tinta);color:var(--papel);font-size:var(--fs-s);text-decoration:none;outline:2px solid var(--tinta);outline-offset:2px}
 .ctl-fila{display:contents}
-.grupo{padding-top:34px;scroll-margin-top:calc(var(--barra-h,90px) + 12px)}
+.grupo{padding-top:34px;scroll-margin-top:calc(var(--barra-h,90px) + 12px);content-visibility:auto}
 .g-tit{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:0 0 22px;padding:16px 22px 14px;background:var(--c,var(--papel-2));color:var(--ct,var(--tinta-2));font:500 var(--fs-2xl)/1.15 var(--f);box-shadow:0 1px 2px rgb(0 0 0 / .12),0 10px 16px -12px rgb(0 0 0 / .45)}
 .g-tit .r-puntos{align-self:center}
 .g-tit .r-puntos i{width:7px;height:7px}
@@ -264,6 +264,8 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 /* ---------- Detalle ---------- */
 dialog.detalle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:var(--tinta);overflow:hidden}
 dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
+/* con el detalle abierto, lo de atrás no se pinta (ver tapar() en el detalle) */
+:root[data-tapado] :is(#principal,#guia){visibility:hidden}
 .d-fondo{position:absolute;inset:0;cursor:zoom-out;touch-action:none}
 .d-fondo{overflow:hidden}
 /* cada hoja del papel del detalle en su propia capa: se mueve con transform, sin redibujarse */
@@ -494,7 +496,6 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
   .ori::after{transition:transform .3s var(--resp)}
   .ori::before{transition:background .3s var(--resp)}
   /* índice: el grupo actual se funde al cambiar; las pestañas se despliegan desde el borde, una tras otra */
-  .ind-actual[data-anim="cambia"]{animation:aparece .3s var(--resp)}
   .riel{transition:transform .45s var(--resp),opacity .3s var(--resp)}
   .riel[data-anim="entra"] a{animation:pestana .66s var(--lenta) backwards;animation-delay:calc(var(--i,0) * 40ms)}
   @keyframes pestana{from{transform:perspective(500px) rotateY(-95deg);opacity:0}}
@@ -715,7 +716,7 @@ dialog.acerca::backdrop{background:rgb(0 0 0 / .45)}
     <p>Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y por sus huecos aparecen los demás, uno por hoja. Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
     <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
     <p><button class="enlace" id="ver-intro">Volver a ver la introducción</button></p>
-    <p class="a-v">Versión 27, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+    <p class="a-v">Versión 28, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
     <button class="btn" id="acerca-c">Cerrar</button>
   </div>
 </dialog>
@@ -1002,7 +1003,16 @@ function papelEnCapas(c, o = {}){
     let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < n * n; i++){ const v = 128 + (r() - 0.5) * 120 + (r() - 0.5) * 60; img.data[i*4] = img.data[i*4+1] = img.data[i*4+2] = v; img.data[i*4+3] = 255; }
     g.putImageData(img, 0, 0);
-    document.documentElement.style.setProperty('--grano', `url(${cv.toDataURL('image/png')})`);
+    // La imagen (unos 69 KB) va escrita una sola vez en una regla propia, no en la variable --grano: una variable con
+    // un texto así de largo se vuelve a leer en cada elemento cada vez que cambian los estilos, y eso trababa la página
+    // (abrir una combinación tardaba 290 ms en vez de 80). Las reglas que llevan grano siguen diciendo var(--grano),
+    // que vale none; aquí se juntan sus selectores y reciben la imagen.
+    const sel = [];
+    for (const h of document.styleSheets){ try { for (const r of h.cssRules) if (r.selectorText && r.cssText.includes('var(--grano)')) sel.push(r.selectorText); } catch(e){} }
+    if (!sel.length) return;
+    const st = document.createElement('style'); st.id = 'grano';
+    st.textContent = `${sel.join(',')}{background-image:url(${cv.toDataURL('image/png')})!important}`;
+    document.body.appendChild(st);
   } catch(e){}
 })();
 /* ---------- Índice dinámico ----------
@@ -1064,6 +1074,21 @@ function vaciar(b){ if (!b.dataset.lleno) return; b.querySelector('.t-papel').in
 // root: document hace que rootMargin cuente también dentro del iframe de claude.ai (sin él, en un iframe de otro origen se ignora)
 const obsCerca = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? llenar(e.target) : vaciar(e.target)), {root:document, rootMargin:'120% 0px'});
 const obsGrupo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ponerGrupo(e.target.dataset.g); }), {root:document, rootMargin:'-35% 0px -60% 0px'});
+// Los grupos fuera de la pantalla no se calculan ni se pintan (content-visibility:auto en .grupo); mientras tanto
+// ocupan un alto estimado con su número de tarjetas, para que la barra de desplazamiento y los saltos del riel no brinquen.
+function altoGrupo(){
+  // con las medidas de la cuadrícula: el ancho de una lista que ya exista (todas miden igual) o, la primera vez, uno aproximado
+  const ol = document.querySelector('#grupos .tarjetas'), cel = matchMedia('(max-width:760px)').matches, gx = cel ? 12 : 18, gy = cel ? 18 : 22;
+  const W = (ol && ol.clientWidth) || Math.max(280, innerWidth - (cel ? 32 : innerWidth > 1100 ? 152 : 120));
+  const cols = cel ? 2 : Math.max(1, Math.floor((W + gx) / (160 + gx))), tarjeta = (W - gx * (cols - 1)) / cols * 0.75 + 30;
+  return n => { const f = Math.ceil(n / cols); return Math.round((cel ? 95 : 118) + f * tarjeta + (f - 1) * gy); };
+}
+// Las tarjetas que están cerca de la pantalla, mirando primero sus grupos (medir las 581 obligaría a calcularlas todas)
+function tarjetasCerca(margen){
+  const H = innerHeight, out = [];
+  document.querySelectorAll('#grupos .grupo').forEach(s => { const r = s.getBoundingClientRect(); if (r.bottom > -margen && r.top < H + margen) s.querySelectorAll('.tarjeta').forEach(b => { const q = b.getBoundingClientRect(); if (q.bottom > -margen && q.top < H + margen) out.push(b); }); });
+  return out;
+}
 function pintarIndice(){
   const {lista, hex} = filtrar();
   GRUPOS = agrupar(lista, hex);
@@ -1072,7 +1097,8 @@ function pintarIndice(){
   GRUPOS.forEach((g, i) => { if (!g.color){ g.color = g.clave === 'hex' ? hex : dia.length ? dia[i % dia.length] : null; g.dia = true; } });
   LISTA = GRUPOS.flatMap(g => g.items);
   [obsCerca, obsGrupo].forEach(o => o.disconnect());
-  $('grupos').innerHTML = GRUPOS.map(g => `<section class="grupo" id="g-${g.clave}" data-g="${g.clave}" aria-labelledby="gh-${g.clave}"${g.color ? ` style="--c:${g.color};--ct:${tintaSobre(g.color)}" data-color` : ''}>
+  const alto = altoGrupo();
+  $('grupos').innerHTML = GRUPOS.map(g => `<section class="grupo" id="g-${g.clave}" data-g="${g.clave}" aria-labelledby="gh-${g.clave}" style="contain-intrinsic-block-size:auto ${alto(g.items.length)}px${g.color ? `;--c:${g.color};--ct:${tintaSobre(g.color)}" data-color` : '"'}>
       <h3 class="g-tit" id="gh-${g.clave}">${g.puntos ? decoGrupo(g) : ''}<span class="g-nom">${esc(g.nombre)}</span><span class="g-n">${g.items.length} ${g.items.length === 1 ? 'combinación' : 'combinaciones'}</span></h3>
       <ol class="tarjetas">${g.items.map(tarjetaHtml).join('')}</ol></section>`).join('');
   document.querySelectorAll('#grupos .tarjeta').forEach(b => obsCerca.observe(b));
@@ -1094,19 +1120,31 @@ function ponerGrupo(clave){
   const ia = $('ind-actual'); ia.textContent = g ? g.nombre : '';
   const tag = $('ind-h'), bg = g ? (g.color || COLORS[g.items[0].ids[0]].hex) : null;
   if (bg){ tag.style.setProperty('--m', bg); tag.style.setProperty('--mt', tintaSobre(bg)); } else { tag.style.removeProperty('--m'); tag.style.removeProperty('--mt'); }
-  if (MOV()){ ia.removeAttribute('data-anim'); ia.getBoundingClientRect(); ia.setAttribute('data-anim', 'cambia'); }
+  // la animación se reinicia con la API de animaciones: forzar un reflujo para reiniciarla recalculaba todo el índice
+  if (MOV() && ia.animate) ia.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:300, easing:'cubic-bezier(.2,.9,.25,1)'});
   document.querySelectorAll('#riel a').forEach(a => { const on = a.dataset.g === clave; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   const a = document.querySelector(`#riel a[data-g="${clave}"]`), r = $('riel');
   if (a && r.scrollWidth > r.clientWidth + 2) r.scrollTo({left: a.offsetLeft - 16, behavior: MOV() ? 'smooth' : 'auto'});
   else if (a && r.scrollHeight > r.clientHeight + 2) r.scrollTo({top: a.offsetTop - 40, behavior: MOV() ? 'smooth' : 'auto'});
   if (typeof enIndice === 'function' && enIndice()) actualizarMiga();
 }
+// Ir a un grupo. Los grupos que se calculan en el camino pasan de su alto estimado al real y lo corren un poco:
+// al terminar el desplazamiento se ajusta al lugar exacto (unos cuadros seguidos, hasta que ya no se mueve).
+function irAGrupo(s){
+  const destino = () => scrollY + s.getBoundingClientRect().top - altoFijo() - 8, suave = MOV();
+  scrollTo({top: destino(), behavior: suave ? 'smooth' : 'auto'});
+  let n = 0;
+  const ajusta = () => { if (Math.abs(destino() - scrollY) > 2) scrollTo({top: destino(), behavior:'auto'}); if (++n < 4) requestAnimationFrame(ajusta); };
+  if (!suave){ requestAnimationFrame(ajusta); return; }
+  let hecho = false; const fin = () => { if (!hecho){ hecho = true; requestAnimationFrame(ajusta); } };
+  addEventListener('scrollend', fin, {once:true}); setTimeout(fin, 900);   // Safari antiguo no tiene scrollend
+}
 // Saltar a un grupo desde el riel, dejando su título justo debajo de lo que está fijo arriba
 $('riel').addEventListener('click', e => {
   const a = e.target.closest('a[data-g]'); if (!a) return;
   e.preventDefault();
   const s = $('g-' + a.dataset.g); if (!s) return;
-  scrollTo({top: scrollY + s.getBoundingClientRect().top - altoFijo() - 8, behavior: MOV() ? 'smooth' : 'auto'});
+  irAGrupo(s);
   ponerGrupo(a.dataset.g);
   const t = s.querySelector('.tarjeta'); if (t) setTimeout(() => t.focus({preventScroll:true}), MOV() ? 300 : 0);
 });
@@ -1119,20 +1157,26 @@ function marcar(grupo, v){ document.querySelectorAll(`#${grupo} button`).forEach
 // Después de cambiar algo, el índice vuelve a su inicio
 const alIndice = () => { const t = $('grupos').getBoundingClientRect().top - altoFijo() - 70; if (t < 0) scrollTo({top: scrollY + t, behavior:'auto'}); };
 // Las miniaturas que quedan a la vista se dibujan en el acto (sin esperar al observador), para la transición
-function llenarVisibles(){ document.querySelectorAll('#grupos .tarjeta').forEach(b => { const r = b.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) llenar(b); }); }
+// pausa y vuelta de los observadores del índice, mientras el detalle lo tapa
+function pausarIndice(){ obsCerca.disconnect(); obsGrupo.disconnect(); }
+function seguirIndice(){ document.querySelectorAll('#grupos .tarjeta').forEach(b => obsCerca.observe(b)); document.querySelectorAll('#grupos .grupo').forEach(s => obsGrupo.observe(s)); }
+function llenarVisibles(){ tarjetasCerca(200).forEach(llenar); }
 // Cambiar una opción: con View Transitions, las tarjetas que se veían vuelan a su nuevo lugar y lo demás se funde
 const conVT = () => MOV() && typeof document.startViewTransition === 'function';
 function reordenar(fn, nuevaVista){
   const hacer = () => { fn(); pintarIndice(); alIndice(); llenarVisibles(); if (nuevaVista) animarRiel(); };
   if (!conVT()){ hacer(); return; }
-  const vis = [...document.querySelectorAll('#grupos .tarjeta')].filter(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).slice(0, 60);
+  const vis = tarjetasCerca(0).slice(0, 60);
   const ks = new Set(vis.map(b => b.dataset.k));
   vis.forEach(b => { b.style.viewTransitionName = 'tj' + b.dataset.k; });
   const vt = document.startViewTransition(() => { hacer(); document.querySelectorAll('#grupos .tarjeta').forEach(b => { if (ks.has(b.dataset.k)) b.style.viewTransitionName = 'tj' + b.dataset.k; }); });
   vt.finished.finally(() => document.querySelectorAll('#grupos .tarjeta').forEach(b => { b.style.viewTransitionName = ''; }));
 }
 // Al cambiar «Ver por», los grupos del riel entran uno tras otro
-function animarRiel(){ const r = $('riel'); if (!MOV()) return; r.removeAttribute('data-anim'); r.getBoundingClientRect(); r.setAttribute('data-anim', 'entra'); clearTimeout(r._a); r._a = setTimeout(() => r.removeAttribute('data-anim'), 1200); }
+// (después de rehacer el índice, la animación se reinicia poniendo la marca en el cuadro siguiente: forzar un reflujo
+// para reiniciarla recalculaba el índice entero en ese momento)
+const reanimar = (e, v) => { e.removeAttribute('data-anim'); requestAnimationFrame(() => requestAnimationFrame(() => e.setAttribute('data-anim', v))); };
+function animarRiel(){ const r = $('riel'); if (!MOV()) return; reanimar(r, 'entra'); clearTimeout(r._a); r._a = setTimeout(() => r.removeAttribute('data-anim'), 1200); }
 // Las opciones son piezas de origami: la que se elige se pliega y se vuelve a abrir
 function pliega(b){ if (!MOV()) return; b.removeAttribute('data-anim'); b.getBoundingClientRect(); b.setAttribute('data-anim', 'pliega'); clearTimeout(b._p); b._p = setTimeout(() => b.removeAttribute('data-anim'), 500); }
 $('f-agr').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === S.agr) return; pliega(b); reordenar(() => { S.agr = b.dataset.v; marcar('f-agr', S.agr); }, true); });
@@ -1443,12 +1487,22 @@ function abrir(k, desde){
   }
   abrirYa(k, desde);
 }
+// Con el detalle abierto, la página de atrás no se ve (el detalle la cubre entera): se oculta y sus observadores se
+// pausan. Si no, cada cuadro del papel vivo recomponía también el índice de abajo, con sus 581 tarjetas.
+function tapar(on){
+  const r = document.documentElement;
+  if (on === r.hasAttribute('data-tapado')) return;
+  r.toggleAttribute('data-tapado', on);
+  if (on) pausarIndice(); else seguirIndice();
+}
 function abrirYa(k, desde){
   DK = k; MOT = null; PEND = null;
   ORIGEN = desde || null;
   CERRADO = false; SIN_VOLVER = false;
   pintarDetalle(true);
   if (!dlg.open){ dlg.showModal(); }
+  // se tapa cuando el papel ya creció hasta cubrirlo todo (durante la transición, la página todavía se ve)
+  if (VT_ACTIVA) VT_ACTIVA.finished.catch(() => {}).finally(() => { if (dlg.open) tapar(true); }); else tapar(true);
   vivo();
   $('d-scroll').scrollTop = 0;
   $('d-titulo').focus({preventScroll:true});
@@ -1489,6 +1543,7 @@ function cambiarMotivo(m){
 let CERRADO = true, SIN_VOLVER = false;
 const vuelveATarjeta = () => !!document.querySelector(`#grupos .tarjeta[data-k="${DK}"]`) && (!ORIGEN || !ORIGEN.isConnected || ORIGEN.closest('#grupos'));
 function trasCerrar(){
+  tapar(false);
   if (CERRADO) return;
   CERRADO = true;
   cancelAnimationFrame(PAN.raf); PAN.raf = 0;
@@ -1529,8 +1584,10 @@ const PAN = {obj:0, pos:[], raf:0, ini:null, ultimo:0, total:0, movido:false};
 // Además de la rueda, el papel tiene vida propia: cada hoja flota despacio a su ritmo y las de arriba siguen
 // un poco al puntero del ratón (paralaje: la de arriba es la que más se mueve, como si estuviera más cerca).
 const AMB = {px:0, py:0, tx:0, ty:0};
-const capasPan = () => [...$('d-fondo').querySelectorAll('.d-capa')].map(el => ({el, d:+el.dataset.d, h:parseFloat(el.style.getPropertyValue('--h'))}));
-function panReset(){ cancelAnimationFrame(PAN.raf); PAN.raf = 0; PAN.obj = 0; PAN.pos = []; }
+// las capas se buscan una vez por papel (panReset las olvida al pintar otro), no en cada cuadro
+let CAPAS = null;
+const capasPan = () => CAPAS || (CAPAS = [...$('d-fondo').querySelectorAll('.d-capa')].map(el => ({el, d:+el.dataset.d, h:parseFloat(el.style.getPropertyValue('--h'))})));
+function panReset(){ cancelAnimationFrame(PAN.raf); PAN.raf = 0; CAPAS = null; PAN.obj = 0; PAN.pos = []; }
 function panPaso(ts){
   const cs = capasPan(), mov = MOV(), L = Math.max(1, cs.length - 1), t = (ts || performance.now()) / 1000;
   AMB.px += (AMB.tx - AMB.px) * 0.045; AMB.py += (AMB.ty - AMB.py) * 0.045;
@@ -1549,7 +1606,7 @@ function panPaso(ts){
     // la capa se desliza dentro de una celda: el patrón se repite, así que moverla una celda entera no cambia nada
     const yy = ((y % c.h) + c.h) % c.h;
     c.el.style.transform = `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0)`;
-    c.el.dataset.pos = PAN.pos[c.d].toFixed(2);
+    c.el.pos = PAN.pos[c.d];   // para las pruebas; como propiedad y no como atributo, no invalida estilos en cada cuadro
   }
   // con movimiento, el papel sigue vivo mientras el detalle esté abierto; si no, se detiene al llegar
   PAN.raf = (mov ? dlg.open : sigue) ? requestAnimationFrame(panPaso) : 0;
