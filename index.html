@@ -2,7 +2,7 @@
 <title>Biblioteca Sanzo Wada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Biblioteca Sanzo Wada · versión 32
+/* Biblioteca Sanzo Wada · versión 33
    Un saludo, una introducción en capítulos que abre la página y un índice dinámico de las 581 combinaciones como
    tarjetas de papel calado. Las acciones van sobre el recorrido: una miga arriba y botones de papel abajo.
    Inspirado en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
@@ -734,7 +734,7 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
       <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas.</p>
       <p>El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
       <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
-      <p class="a-v">Versión 32, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+      <p class="a-v">Versión 33, del 2 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
     </article>
   </section>
 
@@ -1625,7 +1625,7 @@ function irAIndice(e, sinFoco){
 $('saltar').addEventListener('click', irAIndice);
 $('volver').addEventListener('click', () => {
   SON.reinicio();
-  const ir = () => scrollTo({top:0, behavior:'instant'});
+  const ir = () => saltarA(0);
   if (VT_OK()) document.startViewTransition(ir); else ir();
 });
 // «Buscar» (en celular, cuando la barra del índice quedó arriba): lleva al buscador
@@ -1644,7 +1644,17 @@ $('abrir-buscar').addEventListener('click', irABuscar);
    recorre libre. La barra de desplazamiento y los enlaces siguen funcionando: lo que se pinta va detrás con su resorte. */
 // easeInOutPaper de la referencia: 20 % para arrancar (cuártica), 30 % de tramo recto, 50 % para asentarse
 const PAPEL = x => x < .2 ? .1 * Math.pow(x / .2, 4) : x > .5 ? .8 + .2 * (1 - Math.pow(1 - (x - .5) / .5, 4)) : .1 + .7 * (x - .2) / .3;
-const JACK = {tw:null, cola:0, acum:0, tAcum:0, espera:false, ultT:0, ultAbs:0, ultDir:0};
+const JACK = {tw:null, cola:0, acum:0, tAcum:0, espera:false, ultT:0, ultAbs:0, ultDir:0, lento:false, lentos:0};
+/* Ir a una altura sin animación. No se usa {behavior:'instant'}: un Safari que no conoce ese valor lanza un error y el
+   paso se quedaba a medias para siempre (la página no avanzaba en iPhone). Con la página en scroll-behavior:smooth, el
+   salto se hace con el suave apagado un momento; el desplazamiento ya ocurrió cuando se vuelve a encender. Solo ahí:
+   tocar el estilo de <html> en cada cuadro recalcula toda la página, así que donde «instant» existe se usa. */
+const INSTANT_OK = (() => { try { scrollTo({top: scrollY, behavior:'instant'}); return true; } catch (e) { return false; } })();
+function saltarA(y){
+  if (INSTANT_OK){ scrollTo({top: y, behavior:'instant'}); return; }
+  const h = document.documentElement.style, antes = h.scrollBehavior;
+  h.scrollBehavior = 'auto'; scrollTo(0, y); h.scrollBehavior = antes;
+}
 // Los cuadros: en el 1, sus tres frases y la cámara alejada; en el 2 y el 3, sus pasos y la hoja de texto; luego el
 // capítulo siguiente ya tendido encima; en el final, el sobre que se cierra y la frase.
 function cuadros(){
@@ -1661,6 +1671,7 @@ function cuadros(){
 }
 // ¿Este gesto va por pasos? En la introducción (hasta que el índice queda arriba) y en el final; no en el índice.
 function porPasos(y, dir){
+  if (JACK.lento) return false;
   const H = innerHeight, it = $('indice').offsetTop, ft = $('fin').offsetTop, max = document.documentElement.scrollHeight - H;
   return dir > 0 ? (y < it - 2 || (y >= ft - H * .6 && y < max - 2)) : ((y > 2 && y <= it + 2) || y > ft + 2);
 }
@@ -1675,23 +1686,38 @@ function pasoIntro(dir){
 function irSuave(dest){
   const y0 = scrollY, d = dest - y0, H = innerHeight;
   if (Math.abs(d) < 1) return;
-  JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(2000, Math.max(900, 900 + Math.abs(d) / H * 550)), dest};
+  JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(2000, Math.max(900, 900 + Math.abs(d) / H * 550)), dest, n: 0};
   SON.paso();
   requestAnimationFrame(pasoCuadro);
 }
-function pasoCuadro(t){
+function pasoCuadro(){
   const w = JACK.tw; if (!w) return;
-  const k = Math.min(1, Math.max(0, (t - w.t0) / w.dur));
-  scrollTo({top: w.y0 + w.d * PAPEL(k), behavior:'instant'});
+  // el reloj propio y no el del cuadro: en Safari el tiempo de requestAnimationFrame puede quedar antes de t0
+  const now = performance.now();
+  let k = Math.min(1, Math.max(0, (now - w.t0) / w.dur));
+  w.n++;
+  try { saltarA(w.y0 + w.d * PAPEL(k)); } catch (e) { k = 1; }
   if (k < 1){ requestAnimationFrame(pasoCuadro); return; }
   JACK.tw = null;
+  // Si el aparato no alcanza a dibujar el paso (menos de ~15 cuadros por segundo), la animación se vería a saltos o
+  // quieta: desde ahí la introducción se recorre libre, como el índice, y lo que se pinta sigue al desplazamiento.
+  // Solo con el dedo (con rueda y teclado el paso se nota aunque vaya a saltos) y después de dos pasos lentos seguidos,
+  // para que un tropiezo de la máquina no apague los pasos.
+  if (!w.pausa && matchMedia('(pointer: coarse)').matches){ JACK.lentos = w.n < w.dur / 66 ? (JACK.lentos || 0) + 1 : 0; if (JACK.lentos >= 2) JACK.lento = true; }
   if (JACK.cola){ const c = JACK.cola; JACK.cola = 0; if (porPasos(scrollY, c)) pasoIntro(c); }
+}
+// Con la pestaña en segundo plano no hay cuadros: ese paso no dice nada del aparato y no se juzga.
+document.addEventListener('visibilitychange', () => { if (document.hidden && JACK.tw) JACK.tw.pausa = true; });
+// Un paso que no terminó (pestaña en segundo plano, un error) no puede dejar la página bloqueada.
+function pasoVivo(){
+  if (JACK.tw && performance.now() - JACK.tw.t0 > JACK.tw.dur + 1500) JACK.tw = null;
+  return !!JACK.tw;
 }
 const abierto = () => !!document.querySelector('dialog[open]');
 addEventListener('wheel', e => {
   if (!MOV() || e.ctrlKey || abierto()) return;
   const dir = Math.sign(e.deltaY); if (!dir) return;
-  if (!JACK.tw && !porPasos(scrollY, dir)) return;
+  if (!pasoVivo() && !porPasos(scrollY, dir)) return;
   e.preventDefault();
   // un gesto nuevo: después de una pausa, en otra dirección o con más fuerza que la cola de inercia que viene bajando
   const now = performance.now(), abs = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
@@ -1709,7 +1735,7 @@ addEventListener('wheel', e => {
 addEventListener('keydown', e => {
   if (!MOV() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || abierto() || e.target.closest('input, textarea, select')) return;
   const dir = {ArrowDown:1, PageDown:1, ArrowUp:-1, PageUp:-1}[e.key] || (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
-  if (!dir || (!JACK.tw && !porPasos(scrollY, dir))) return;
+  if (!dir || (!pasoVivo() && !porPasos(scrollY, dir))) return;
   e.preventDefault();
   if (JACK.tw){ JACK.cola = dir; return; }
   pasoIntro(dir);
@@ -1718,15 +1744,17 @@ let toque = null;
 addEventListener('touchstart', e => { toque = e.touches.length === 1 ? {y: e.touches[0].clientY} : null; }, {passive:true});
 addEventListener('touchmove', e => {
   if (!toque || !MOV() || abierto()) return;
-  const dy = toque.y - e.touches[0].clientY;
-  if (Math.abs(dy) > 3 && (JACK.tw || porPasos(scrollY, Math.sign(dy)))) e.preventDefault();
+  // Desde el primer movimiento, aunque sea de 1 px: en Safari de iPhone, si el primero no se detiene, el navegador
+  // empieza a desplazar la página y ya no deja detener los siguientes; el paso y el desplazamiento se pelean.
+  const dy = toque.y - e.touches[0].clientY, dir = Math.sign(dy);
+  if (pasoVivo() || (dir ? porPasos(scrollY, dir) : porPasos(scrollY, 1) && porPasos(scrollY, -1))) e.preventDefault();
 }, {passive:false});
 addEventListener('touchend', e => {
   if (!toque) return;
   const dy = toque.y - (e.changedTouches[0] ? e.changedTouches[0].clientY : toque.y); toque = null;
   if (Math.abs(dy) < 36 || !MOV() || abierto()) return;
   const dir = Math.sign(dy);
-  if (JACK.tw){ JACK.cola = dir; return; }
+  if (pasoVivo()){ JACK.cola = dir; return; }
   if (porPasos(scrollY, dir)) pasoIntro(dir);
 }, {passive:true});
 /* ---------- Detalle: el patrón grande y una hoja con los colores y sus códigos ----------
