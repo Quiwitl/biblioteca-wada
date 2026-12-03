@@ -422,6 +422,36 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
 .d-en .ico{width:14px;height:14px}
 .d-en:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 /* secciones de la hoja: contraste, llevar y parecidas */
+/* v34: qué se cala (patrón o letras), color de arriba, letras y muestra */
+.d-vista{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.d-tog{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:3px;background:var(--papel-2);box-shadow:inset 0 0 0 1.5px var(--ctl);color:var(--tinta);font:500 var(--fs-s)/1 var(--f);cursor:pointer}
+.d-tog-t{padding:0 14px}
+.d-tog[aria-pressed="true"]{background:var(--tinta);box-shadow:none;color:var(--papel)}
+.d-tog:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.d-tog .ico{width:18px;height:18px}
+.f-mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif}
+.f-mono{font-family:var(--f-mono)}
+.d-letras{margin-top:14px}
+.d-let-l{display:block;font-size:var(--fs-xs);color:var(--tinta-2)}
+.d-let-texto{box-sizing:border-box;width:100%;min-height:44px;margin-top:6px;padding:0 12px;border:0;border-radius:3px;background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--ctl);color:var(--tinta);font:500 var(--fs-m)/1 var(--f)}
+.d-let-texto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.d-let-fila{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.d-arriba{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.d-arriba-t{flex-basis:100%;font-size:var(--fs-xs);color:var(--tinta-2)}
+.d-arriba-c{display:contents}
+.d-arr{width:44px;height:44px;padding:0;border:0;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .16),0 1px 3px rgb(0 0 0 / .2);cursor:pointer}
+.d-arr[aria-pressed="true"],.d-arr:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.d-letras-papel{position:absolute;inset:0}
+.d-pista[hidden]{display:none}
+.d-letras-papel svg{display:block;width:100%;height:100%}
+.d-muestra{margin-top:12px}
+.mu-hoja{position:relative;padding:22px 22px 20px;border-radius:3px;background:var(--mu-f);box-shadow:0 1px 2px rgb(0 0 0 / .18),0 8px 18px -8px rgb(0 0 0 / .35);overflow:hidden}
+.mu-hoja::before{content:"";position:absolute;inset:0;background:var(--grano);mix-blend-mode:overlay;opacity:.25;pointer-events:none}
+.mu-tit{position:relative;margin:0;font-size:clamp(30px,5.5vw,46px);line-height:1.05;overflow-wrap:anywhere}
+.mu-txt{position:relative;margin:12px 0 0;color:var(--mu-t);font-size:var(--fs-s);line-height:1.5}
+.mu-acento{position:relative;display:block;width:56px;height:4px;margin-top:14px;background:var(--mu-a)}
+.mu-nota{margin:8px 0 0;font-size:var(--fs-xs);color:var(--tinta-2)}
+#d-mu-editar{margin-top:12px}
 .d-sec{margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
 .d-sec-t{font:600 var(--fs-xs)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
 .d-sec-n{margin-top:6px;font-size:var(--fs-xs);line-height:1.5;color:var(--tinta-3)}
@@ -807,7 +837,31 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
       </div>
       <h2 class="d-titulo" id="d-titulo" tabindex="-1"></h2>
       <p class="d-sub" id="d-sub"></p>
+      <div class="d-vista" id="d-vista" role="group" aria-label="Qué se cala en el papel">
+        <button class="d-tog d-tog-t" data-vista="patron" aria-pressed="true">Patrón</button><button class="d-tog d-tog-t" data-vista="letras" aria-pressed="false">Letras</button>
+      </div>
       <div class="d-motivos" id="d-motivos" role="group" aria-label="Patrón del papel"></div>
+      <div class="d-letras" id="d-letras" hidden>
+        <label class="d-let-l" for="d-let-texto">Texto</label>
+        <input class="d-let-texto" id="d-let-texto" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+        <div class="d-let-fila" role="group" aria-label="Estilo de la letra">
+          <button class="d-tog" data-let="b" aria-pressed="false" aria-label="Negrita" title="Negrita" data-ico="negrita"></button><button class="d-tog" data-let="i" aria-pressed="false" aria-label="Itálica" title="Itálica" data-ico="italica"></button><button class="d-tog" data-let="u" aria-pressed="false" aria-label="Subrayado" title="Subrayado" data-ico="subrayado"></button><button class="d-tog" data-let="s" aria-pressed="false" aria-label="Tachado" title="Tachado" data-ico="tachado"></button><button class="d-tog d-tog-t" data-let="may" aria-pressed="false" aria-label="Mayúsculas" title="Mayúsculas">AA</button>
+        </div>
+        <div class="d-let-fila" role="group" aria-label="Fuente">
+          <button class="d-tog d-tog-t" data-fuente="gotica" aria-pressed="true">Gótica</button><button class="d-tog d-tog-t f-mincho" data-fuente="mincho" aria-pressed="false">Mincho</button><button class="d-tog d-tog-t f-mono" data-fuente="mono" aria-pressed="false">Mono</button>
+        </div>
+        <div class="d-let-fila" role="group" aria-label="Tamaño">
+          <button class="d-tog d-tog-t" data-tam="1" aria-pressed="false" aria-label="Letra chica">A</button><button class="d-tog d-tog-t" data-tam="2" aria-pressed="true" aria-label="Letra mediana" style="font-size:1.2em">A</button><button class="d-tog d-tog-t" data-tam="3" aria-pressed="false" aria-label="Letra grande" style="font-size:1.45em">A</button>
+        </div>
+        <div class="d-let-fila" role="group" aria-label="Cómo se reparten los colores">
+          <button class="d-tog d-tog-t" data-reparto="letra" aria-pressed="true">Por letra</button><button class="d-tog d-tog-t" data-reparto="palabra" aria-pressed="false">Por palabra</button><button class="d-tog d-tog-t" data-reparto="uno" aria-pressed="false">Un color</button>
+        </div>
+      </div>
+      <div class="d-arriba" id="d-arriba" role="group" aria-labelledby="d-arriba-t">
+        <span class="d-arriba-t" id="d-arriba-t">Color de arriba</span>
+        <span class="d-arriba-c" id="d-arriba-c"></span>
+        <button class="d-tog" id="d-alternar" aria-label="Alternar el color de arriba" title="Alternar el color de arriba" data-ico="alternar"></button>
+      </div>
       <ul class="d-colores" id="d-colores"></ul>
       <section class="d-sec" aria-labelledby="d-sec-con">
         <h3 class="d-sec-t" id="d-sec-con">Contraste</h3>
@@ -818,6 +872,12 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
         <h3 class="d-sec-t" id="d-sec-uso">En una interfaz</h3>
         <p class="d-sec-n">Qué color va de fondo, cuál de texto y cuál de acento para que se lea: con el más claro de fondo y con el más oscuro.</p>
         <div class="d-roles" id="d-roles"></div>
+      </section>
+      <section class="d-sec" aria-labelledby="d-sec-let">
+        <h3 class="d-sec-t" id="d-sec-let">Letras</h3>
+        <p class="d-sec-n">El color de arriba de fondo, el título con los demás colores y el texto en el que más contrasta. El texto y el estilo son los de «Letras».</p>
+        <div class="d-muestra" id="d-muestra"></div>
+        <button class="btn" id="d-mu-editar"><span data-ico="up"></span>Editar las letras</button>
       </section>
       <section class="d-sec" aria-labelledby="d-sec-esc">
         <h3 class="d-sec-t" id="d-sec-esc">Escalas</h3>
@@ -923,6 +983,25 @@ const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
 const dLab = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
 const MOV = () => !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Diagnóstico en pantalla (v34): con «?diag» en la dirección (o #diag), una caja abajo dice qué pasa con cada gesto,
+   para revisar en un celular sin consola (Safari de iPhone). Sin eso, diag() no hace nada. */
+const DIAG = /[?&#]diag\b/.test(location.search + location.hash);
+const diag = (() => {
+  if (!DIAG) return () => {};
+  const caja = document.createElement('pre'), lineas = [];
+  caja.id = 'diag';
+  caja.style.cssText = 'position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;max-height:42vh;overflow:auto;margin:0;padding:8px;background:rgb(0 0 0 / .82);color:#fff;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;pointer-events:none;border-radius:4px';
+  const ui = () => { caja.textContent = lineas.join('\n'); };
+  const f = m => { lineas.push(new Date().toTimeString().slice(3, 8) + ' ' + m); if (lineas.length > 18) lineas.splice(1, 1); ui(); };
+  const pon = () => { if (!caja.isConnected) document.body.appendChild(caja); };
+  if (document.body) pon(); else document.addEventListener('DOMContentLoaded', pon);
+  lineas.push(`${navigator.userAgent.replace(/^Mozilla\/5\.0 /, '')} · mov=${MOV()} · táctil=${matchMedia('(pointer: coarse)').matches}`);
+  addEventListener('error', e => f('ERROR ' + e.message + ' @' + (e.lineno || '?')));
+  addEventListener('unhandledrejection', e => f('PROMESA ' + (e.reason && e.reason.message || e.reason)));
+  ui();
+  return f;
+})();
+
 /* Íconos: Tabler Icons 3.49.0 (MIT, © Paweł Kuna), en línea para no depender de la red */
 const ICO = {"left":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M5 12l6 6\"/><path d=\"M5 12l6 -6\"/></svg>","right":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M13 18l6 -6\"/><path d=\"M13 6l6 6\"/></svg>","x":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6l-12 12\"/><path d=\"M6 6l12 12\"/></svg>","up":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5l0 14\"/><path d=\"M18 11l-6 -6\"/><path d=\"M6 11l6 -6\"/></svg>","check":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5l10 -10\"/></svg>","search":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/><path d=\"M21 21l-6 -6\"/></svg>","copiar":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\"/><path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\"/></svg>","info":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M12 9h.01\"/><path d=\"M11 12h1v4h1\"/></svg>","dado":"<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\"/><path d=\"M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/><path d=\"M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/><path d=\"M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\"/></svg>"};
 ICO.gotero = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 7l6 6\"/><path d=\"M4 16l11.7 -11.7a1 1 0 0 1 1.4 0l2.6 2.6a1 1 0 0 1 0 1.4l-11.7 11.7h-4v-4z\"/></svg>";
@@ -930,6 +1009,12 @@ ICO.sol = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0
 ICO.luna = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\"/></svg>";
 ICO.enlace = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 15l6 -6\"/><path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\"/><path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\"/></svg>";
 ICO.descargar = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\"/><path d=\"M7 11l5 5l5 -5\"/><path d=\"M12 4l0 12\"/></svg>";
+// v34: alternar (arrows-exchange) y estilos de letra (bold, italic, underline, strikethrough), de Tabler Icons
+ICO.alternar = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10h14l-4 -4\"/><path d=\"M17 14h-14l4 4\"/></svg>";
+ICO.negrita = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 5h6a3.5 3.5 0 0 1 0 7h-6l0 -7\"/><path d=\"M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7\"/></svg>";
+ICO.italica = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5l6 0\"/><path d=\"M7 19l6 0\"/><path d=\"M14 5l-4 14\"/></svg>";
+ICO.subrayado = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 5v5a5 5 0 0 0 10 0v-5\"/><path d=\"M5 19h14\"/></svg>";
+ICO.tachado = "<svg class=\"ico\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M16 6.5a4 2 0 0 0 -4 -1.5h-1a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-1.5a4 2 0 0 1 -4 -1.5\"/></svg>";
 document.querySelectorAll('[data-ico]').forEach(el => { el.insertAdjacentHTML('afterbegin', ICO[el.dataset.ico] || ''); });
 
 /* ---------- Copiar y avisos ---------- */
@@ -1650,6 +1735,7 @@ const JACK = {tw:null, cola:0, acum:0, tAcum:0, espera:false, ultT:0, ultAbs:0, 
    salto se hace con el suave apagado un momento; el desplazamiento ya ocurrió cuando se vuelve a encender. Solo ahí:
    tocar el estilo de <html> en cada cuadro recalcula toda la página, así que donde «instant» existe se usa. */
 const INSTANT_OK = (() => { try { scrollTo({top: scrollY, behavior:'instant'}); return true; } catch (e) { return false; } })();
+diag(`instant=${INSTANT_OK} alto=${innerHeight} página=${document.documentElement.scrollHeight}`);
 function saltarA(y){
   if (INSTANT_OK){ scrollTo({top: y, behavior:'instant'}); return; }
   const h = document.documentElement.style, antes = h.scrollBehavior;
@@ -1687,8 +1773,9 @@ function irSuave(dest){
   const y0 = scrollY, d = dest - y0, H = innerHeight;
   if (Math.abs(d) < 1) return;
   JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(2000, Math.max(900, 900 + Math.abs(d) / H * 550)), dest, n: 0};
-  SON.paso();
+  // primero el cuadro y luego el sonido: si el sonido falla en algún navegador, el paso no se queda colgado
   requestAnimationFrame(pasoCuadro);
+  try { SON.paso(); } catch (e) { diag('sonido: ' + e.message); }
 }
 function pasoCuadro(){
   const w = JACK.tw; if (!w) return;
@@ -1740,8 +1827,21 @@ addEventListener('keydown', e => {
   if (JACK.tw){ JACK.cola = dir; return; }
   pasoIntro(dir);
 });
-let toque = null;
+/* Seguro del dedo (v34): en Safari de iPhone la introducción seguía sin avanzar y la causa no se reproduce fuera del
+   aparato. Pase lo que pase dentro del paso, si un deslizamiento por pasos no movió la página en 700 ms, la
+   introducción se recorre libre desde ahí (como cuando el aparato es lento): el desplazamiento propio del navegador
+   ya no se detiene y siempre avanza. */
+let toque = null, tVigia = 0;
+function vigilar(y0){
+  clearTimeout(tVigia);
+  tVigia = setTimeout(() => {
+    const movio = Math.abs(scrollY - y0) > 2;
+    diag(`paso ${movio ? 'movió' : 'NO movió'} (${Math.round(y0)} → ${Math.round(scrollY)})`);
+    if (!movio){ JACK.tw = null; JACK.cola = 0; JACK.lento = true; diag('→ recorrido libre'); }
+  }, 700);
+}
 addEventListener('touchstart', e => { toque = e.touches.length === 1 ? {y: e.touches[0].clientY} : null; }, {passive:true});
+addEventListener('touchcancel', () => { toque = null; diag('touchcancel'); }, {passive:true});
 addEventListener('touchmove', e => {
   if (!toque || !MOV() || abierto()) return;
   // Desde el primer movimiento, aunque sea de 1 px: en Safari de iPhone, si el primero no se detiene, el navegador
@@ -1752,10 +1852,11 @@ addEventListener('touchmove', e => {
 addEventListener('touchend', e => {
   if (!toque) return;
   const dy = toque.y - (e.changedTouches[0] ? e.changedTouches[0].clientY : toque.y); toque = null;
+  diag(`toque dy=${Math.round(dy)} y=${Math.round(scrollY)} vivo=${!!JACK.tw} lento=${JACK.lento} mov=${MOV()}`);
   if (Math.abs(dy) < 36 || !MOV() || abierto()) return;
   const dir = Math.sign(dy);
   if (pasoVivo()){ JACK.cola = dir; return; }
-  if (porPasos(scrollY, dir)) pasoIntro(dir);
+  if (porPasos(scrollY, dir)){ const y0 = scrollY; if (pasoIntro(dir)) vigilar(y0); else diag('sin cuadro siguiente'); }
 }, {passive:true});
 /* ---------- Detalle: el patrón grande y una hoja con los colores y sus códigos ----------
    Al tocar una tarjeta del índice, su papel se agranda hasta volverse el fondo del detalle; al cerrar, se encoge de
@@ -1776,8 +1877,11 @@ function codigo(et, valor, copia, quien){
 }
 function pintarFondo(c, anim){
   panReset();
-  $('d-fondo').innerHTML = papelEnCapas(c, {celda: innerWidth < 760 ? 132 : 220, anim: anim && MOV(), motivo: motivoActual(c)});
-  $('d-sub').textContent = `${c.n} colores · tomo ${c.vol === 2 ? 'II' : 'I'} · patrón ${nombreMotivo(motivoActual(c))}`;
+  // con letras (v34) el papel es el texto recortado; si no, el patrón, con el color elegido arriba
+  if (VISTA === 'letras') pintarLetras(c);
+  else $('d-fondo').innerHTML = papelEnCapas(c, {celda: innerWidth < 760 ? 132 : 220, anim: anim && MOV(), motivo: motivoActual(c), hojas: hojasVista(c).map(i => COLORS[i].hex)});
+  const arriba = ARRIBA == null ? '' : ` · ${COLORS[c.ids[ARRIBA]].ro} arriba`;
+  $('d-sub').textContent = `${c.n} colores · tomo ${c.vol === 2 ? 'II' : 'I'} · ${VISTA === 'letras' ? 'letras de papel' : 'patrón ' + nombreMotivo(motivoActual(c))}${arriba}`;
   document.querySelectorAll('#d-motivos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === motivoActual(c))));
   if (dlg.open) vivo();
 }
@@ -1793,6 +1897,7 @@ function pintarDetalle(anim, modo = 'entra'){
   $('d-prev').disabled = i <= 0; $('d-next').disabled = i < 0 || i >= LISTA.length - 1;
   $('d-motivos').innerHTML = aptosPara(c).map(m => `<button class="d-mot" data-m="${m}" aria-pressed="false" aria-label="Patrón ${esc(nombreMotivo(m))}${m === motivoDe(c) ? ' (el de esta combinación)' : ''}" title="${esc(MOTIVOS[m].nombre)}${MOTIVOS[m].ja ? ' ' + MOTIVOS[m].ja : ''}">${papelSVG(c, {celda: 22, motivo: m, sinSombra: true})}${m === motivoDe(c) ? '<i class="d-mot-o" aria-hidden="true"></i>' : ''}</button>`).join('');
   pintarFondo(c, anim);
+  pintarLetrasHoja(c);
   $('d-colores').innerHTML = c.ids.map((j, n) => {
     const x = COLORS[j], quien = x.ja + ' ' + x.ro, otras = x.combos.length;
     return `<li class="dcol" style="--i:${n}">
@@ -1850,7 +1955,8 @@ const EN_CLAUDE = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(locati
 const enlaceDe = k => (EN_CLAUDE ? ENLACE : location.href.split('#')[0]) + '#c' + k;
 // el papel como archivo: un SVG del tamaño pedido, con los mismos patrones y sombras
 function svgArchivo(c, w, h){
-  const pp = partesPapel(c, {celda: Math.round(Math.min(w, h) / 5), motivo: motivoActual(c)});
+  if (VISTA === 'letras') return letrasSVG(c, w, h, {x: 0, y: 0, w, h}).replace(' class="papel letras"', '').replace(' aria-hidden="true" focusable="false"', '');
+  const pp = partesPapel(c, {celda: Math.round(Math.min(w, h) / 5), motivo: motivoActual(c), hojas: hojasVista(c).map(i => COLORS[i].hex)});
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${pp.filtro}${pp.hojas.map(x => x.defs).join('')}</defs>${pp.hojas.map(x => x.capa).join('')}</svg>`;
 }
 function pngDe(svg, w, h){
@@ -1879,7 +1985,7 @@ async function guardar(nombre, datos){
 }
 const TAMANOS = {svg: [2560, 1440], esc: [2560, 1440], cel: [1290, 2796]};
 async function descargar(tipo, boton){
-  const c = COMBOS[DK - 1], [w, h] = TAMANOS[tipo], svg = svgArchivo(c, w, h), base = `${slug(c)}-${motivoActual(c)}`;
+  const c = COMBOS[DK - 1], [w, h] = TAMANOS[tipo], svg = svgArchivo(c, w, h), base = `${slug(c)}-${VISTA === 'letras' ? 'letras' : motivoActual(c)}`;
   if (tipo === 'svg') return guardar(`${base}.svg`, svg);
   boton.setAttribute('aria-busy', 'true');
   try { guardar(`${base}-${w}x${h}.png`, await pngDe(svg, w, h)); }
@@ -1923,7 +2029,7 @@ function tapar(on){
   if (on) pausarIndice(); else seguirIndice();
 }
 function abrirYa(k, desde){
-  DK = k; MOT = null; PEND = null;
+  DK = k; MOT = null; PEND = null; ARRIBA = null;
   ORIGEN = desde || null;
   CERRADO = false; SIN_VOLVER = false;
   pintarDetalle(true);
@@ -1942,7 +2048,7 @@ function irA(k, dir){
   const r = document.documentElement;
   PEND = k;
   // si otra transición interrumpe a esta, su cambio igual se aplica: PEND solo se borra si nadie pidió otra después
-  const ir = () => { DK = k; if (PEND === k) PEND = null; MOT = null; pintarDetalle(true, 'pasa'); $('d-scroll').scrollTop = 0; history.replaceState(null, '', '#c' + DK); };
+  const ir = () => { DK = k; if (PEND === k) PEND = null; MOT = null; ARRIBA = null; pintarDetalle(true, 'pasa'); $('d-scroll').scrollTop = 0; history.replaceState(null, '', '#c' + DK); };
   if (!VT_OK()){ ir(); return; }
   r.dataset.dir = dir < 0 ? 'atras' : 'adelante';
   $('d-fondo').style.viewTransitionName = 'papel-paso';
@@ -2038,9 +2144,10 @@ function panPaso(ts){
   // con movimiento, el papel sigue vivo mientras el detalle esté abierto; si no, se detiene al llegar
   PAN.raf = (mov ? dlg.open : sigue) ? requestAnimationFrame(panPaso) : 0;
 }
-function vivo(){ if (MOV() && !PAN.raf) PAN.raf = requestAnimationFrame(panPaso); }
+function vivo(){ if (MOV() && !PAN.raf && VISTA !== 'letras') PAN.raf = requestAnimationFrame(panPaso); }
 dlg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; AMB.tx = (e.clientX / innerWidth - 0.5) * 2; AMB.ty = (e.clientY / innerHeight - 0.5) * 2; });
 function panMover(dy){
+  if (VISTA === 'letras') return;   // las letras no se mueven: sus huecos y las hojas de abajo deben coincidir
   PAN.obj += dy;
   if (!PAN.raf) PAN.raf = requestAnimationFrame(panPaso);
   const pi = $('d-pista'); if (pi && !pi.hasAttribute('data-hecho')) pi.setAttribute('data-hecho', '');
@@ -2351,6 +2458,205 @@ $('sonido').addEventListener('click', () => { SON.poner(!SON.on); pintarSonido()
 if (SON.on){ const primero = () => { SON.poner(true); removeEventListener('pointerdown', primero, true); removeEventListener('keydown', primero, true); }; addEventListener('pointerdown', primero, true); addEventListener('keydown', primero, true); }
 document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('button, a, .tarjeta, [data-abrir]') && !(e.relatedTarget && e.target.closest('button, a, .tarjeta, [data-abrir]').contains(e.relatedTarget))) SON.pasar(); }, {passive:true});
 document.addEventListener('click', e => { if (e.target.closest('button:not(#sonido), a, .tarjeta, [data-abrir]')) SON.toque(); }, true);
+/* ---------- Color de arriba y letras de papel (v34) ----------
+   En el detalle se puede elegir qué color va arriba (el que domina el papel); los demás siguen debajo en el orden del
+   libro. Y el papel se puede calar con letras en vez del patrón: la hoja de arriba lleva el texto recortado y por
+   cada letra se ve una hoja de color de abajo, que alterna por letra, por palabra o es una sola. El texto lleva
+   negrita, itálica, subrayado, tachado, mayúsculas, tres fuentes y tres tamaños. La misma letra se prueba también
+   sin calar, en la sección «Letras» de la hoja: el color de arriba de fondo y el texto que más contrasta.
+   Con letras el papel no se mueve con la rueda ni flota: las letras de abajo y sus huecos deben coincidir. A cambio,
+   como se pinta una sola vez, lleva la textura del papel de cada hoja. */
+let ARRIBA = null;     // índice (en c.ids) del color que va arriba; null = el del libro
+let VISTA = 'patron';  // qué se cala en el papel del detalle: «patron» o «letras»
+const LET_CLAVE = 'wada-letras';
+const LET = Object.assign({texto: '', b: false, i: false, u: false, s: false, may: false, fuente: 'gotica', tam: 2, reparto: 'letra'},
+  (() => { try { return JSON.parse(localStorage.getItem(LET_CLAVE)) || {}; } catch (e) { return {}; } })());
+try { if (localStorage.getItem('wada-vista') === 'letras') VISTA = 'letras'; } catch (e) {}
+const guardarLet = () => { try { localStorage.setItem(LET_CLAVE, JSON.stringify(LET)); localStorage.setItem('wada-vista', VISTA); } catch (e) {} };
+const FUENTES = {
+  gotica: {n: 'Gótica', f: '"Hind","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif'},
+  mincho: {n: 'Mincho', f: '"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif'},
+  mono: {n: 'Mono', f: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'}
+};
+const REPARTOS = {letra: 'Por letra', palabra: 'Por palabra', uno: 'Un color'};
+const TAMANOS_LET = {1: 'Chica', 2: 'Mediana', 3: 'Grande'};
+
+// Los colores con el elegido arriba; los demás siguen en el orden del libro
+function idsVista(c){
+  if (ARRIBA == null || ARRIBA >= c.ids.length) return c.ids.slice();
+  return [c.ids[ARRIBA], ...c.ids.filter((_, n) => n !== ARRIBA)];
+}
+// Las hojas del patrón con ese orden (con menos de cuatro colores se repiten, como en hojasDe)
+const hojasVista = c => { const ids = idsVista(c); return ids.length >= 4 ? ids : Array.from({length: 4}, (_, j) => ids[j % ids.length]); };
+const textoLetras = c => { const t = (LET.texto || '').trim() || `Wada ${c.vol === 2 ? 'II ' : ''}${c.num}`; return LET.may ? t.toUpperCase() : t; };
+const fuenteLet = px => `${LET.i ? 'italic ' : ''}${LET.b ? 700 : 500} ${px}px ${FUENTES[LET.fuente] ? FUENTES[LET.fuente].f : FUENTES.gotica.f}`;
+const escXml = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+
+/* Dónde caben las letras: a la derecha de la hoja en escritorio y arriba de ella en celular (la hoja tapa el resto).
+   Sale del tamaño de la ventana y no de medir la hoja, porque el papel se pinta antes de abrir el diálogo. */
+function areaLetras(W, H){
+  if (W <= 760) return {x: 0, y: 0, w: W, h: Math.max(140, H * .28)};
+  const hoja = Math.min(540, W) + 12;
+  return {x: hoja, y: 0, w: Math.max(160, W - hoja), h: H};
+}
+// Repartir el texto en renglones que quepan y bajar el tamaño hasta que todo quepa en el área
+let MEDIDOR = null;
+function acomodar(texto, area){
+  const g = MEDIDOR || (MEDIDOR = document.createElement('canvas').getContext('2d'));
+  const anchoMax = area.w * .84, altoMax = area.h * .72, palabras = texto.split(/\s+/).filter(Boolean);
+  let s = Math.min(area.h * [0, .16, .26, .4][LET.tam || 2], area.w * .5), lineas = [];
+  for (let n = 0; n < 40; n++){
+    g.font = fuenteLet(s); lineas = [];
+    let actual = '', cabe = true;
+    for (const p of palabras){
+      const prueba = actual ? actual + ' ' + p : p;
+      if (g.measureText(prueba).width <= anchoMax || !actual) actual = prueba; else { lineas.push(actual); actual = p; }
+      if (g.measureText(actual).width > anchoMax) cabe = false;
+    }
+    if (actual) lineas.push(actual);
+    if (cabe && lineas.length * s * 1.08 <= altoMax) break;
+    if (s <= 14) break;
+    s *= .9;
+  }
+  g.font = fuenteLet(s);
+  return {s, lineas: lineas.map(t => ({t, w: g.measureText(t).width}))};
+}
+/* Las letras como SVG de w × h: el fondo liso, las letras de color (cada una del color que le toca) y encima la hoja de
+   arriba con el texto recortado (una máscara), con su sombra hacia dentro de los huecos y el filo de luz del corte.
+   area: dónde van las letras dentro del SVG. Devuelve el SVG entero (para el fondo del detalle y para descargar). */
+function letrasSVG(c, w, h, area, o = {}){
+  const id = 'l' + (++SVGID), ids = idsVista(c), arriba = ids[0];
+  const abajo = ids.slice(1).filter(i => COLORS[i].hex !== COLORS[arriba].hex);
+  const bajo = abajo.length ? abajo : [ids[ids.length - 1]];
+  const {s, lineas} = acomodar(textoLetras(c), area), lh = s * 1.08;
+  const cx = area.x + area.w / 2, y0 = area.y + (area.h - lineas.length * lh) / 2;
+  const fam = FUENTES[LET.fuente] ? FUENTES[LET.fuente].f : FUENTES.gotica.f;
+  const atr = `font-family='${fam.replace(/"/g, '')}' font-size="${s.toFixed(1)}" font-weight="${LET.b ? 700 : 500}" font-style="${LET.i ? 'italic' : 'normal'}" text-anchor="middle" style="white-space:pre"`;
+  let n = 0, palabra = 0, color = [], mascara = '';
+  const colorDe = () => COLORS[bajo[(LET.reparto === 'uno' ? 0 : LET.reparto === 'palabra' ? palabra : n) % bajo.length]].hex;
+  lineas.forEach((ln, k) => {
+    const by = y0 + k * lh + s * .82;
+    let spans = '';
+    for (const ch of ln.t){
+      if (/\s/.test(ch)){ spans += ' '; palabra++; continue; }
+      spans += `<tspan fill="${colorDe()}">${escXml(ch)}</tspan>`; n++;
+    }
+    palabra++;
+    color.push(`<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" ${atr}>${spans}</text>`);
+    mascara += `<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" ${atr} fill="#000">${escXml(ln.t)}</text>`;
+    // subrayado y tachado: tiras de papel recortadas igual que las letras, del primer color de abajo
+    const tira = (y) => { const r = `x="${(cx - ln.w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${ln.w.toFixed(1)}" height="${(s * .07).toFixed(1)}"`; color.push(`<rect ${r} fill="${COLORS[bajo[k % bajo.length]].hex}"/>`); mascara += `<rect ${r} fill="#000"/>`; };
+    if (LET.u) tira(by + s * .1);
+    if (LET.s) tira(by - s * .32);
+  });
+  const sombra = Math.max(2, s * .03), pap = {textura: o.textura !== false};
+  const fTop = filtroHoja(`${id}a`, sombra, pap, arriba, true), fBajo = filtroHoja(`${id}b`, sombra, pap, bajo[0], false);
+  return `<svg class="papel letras" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">` +
+    `<defs>${fBajo}${fTop}<mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff"/>${mascara}</mask></defs>` +
+    `<g filter="url(#${id}b)"><rect width="${w}" height="${h}" fill="${COLORS[bajo[0]].hex}"/>${color.join('')}</g>` +
+    `<g filter="url(#${id}a)"><rect width="${w}" height="${h}" fill="${COLORS[arriba].hex}" mask="url(#${id}m)"/></g></svg>`;
+}
+// El fondo del detalle con letras; si la fuente todavía no llega, se vuelve a pintar cuando llegue (las medidas cambian)
+function pintarLetras(c){
+  const W = innerWidth, H = innerHeight, f = fuenteLet(40), t = textoLetras(c);
+  $('d-fondo').innerHTML = `<div class="d-letras-papel">${letrasSVG(c, W, H, areaLetras(W, H))}</div>`;
+  try {
+    if (document.fonts && !document.fonts.check(f, t)) document.fonts.load(f, t).then(() => { if (dlg.open && VISTA === 'letras' && COMBOS[DK - 1] === c && document.fonts.check(f, t)) pintarLetras(c); }).catch(() => {});
+  } catch (e) {}
+}
+
+/* ---------- Los controles en la hoja ---------- */
+function pintarArriba(c){
+  const ids = c.ids, actual = ARRIBA == null ? 0 : ARRIBA;
+  $('d-arriba-c').innerHTML = ids.map((i, n) => { const x = COLORS[i];
+    return `<button class="d-arr" data-arriba="${n}" style="--c:${x.hex}" aria-pressed="${n === actual}" aria-label="${esc(x.ja + ' ' + x.ro)} arriba${n === 0 ? ' (el del libro)' : ''}" title="${esc(x.ro)} arriba"></button>`; }).join('');
+}
+function pintarVista(){
+  document.querySelectorAll('#d-vista [data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === VISTA)));
+  $('d-motivos').hidden = VISTA === 'letras';
+  $('d-letras').hidden = VISTA !== 'letras';
+  $('d-pista').hidden = VISTA === 'letras';   // con letras el papel no se mueve
+  const t = $('d-let-texto'); if (document.activeElement !== t) t.value = LET.texto || '';
+  t.placeholder = DK ? `Wada ${COMBOS[DK - 1].vol === 2 ? 'II ' : ''}${COMBOS[DK - 1].num}` : 'Wada';
+  document.querySelectorAll('#d-letras [data-let]').forEach(b => b.setAttribute('aria-pressed', String(!!LET[b.dataset.let])));
+  document.querySelectorAll('#d-letras [data-fuente]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fuente === LET.fuente)));
+  document.querySelectorAll('#d-letras [data-tam]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tam === LET.tam)));
+  document.querySelectorAll('#d-letras [data-reparto]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.reparto === LET.reparto)));
+}
+/* La muestra de la sección «Letras»: el color de arriba de fondo; el título con las letras de los demás colores (como
+   en el papel) y el párrafo en el color que más contrasta (si ninguno llega a 4.5:1, la tinta que se lee). */
+function pintarMuestra(c){
+  const ids = idsVista(c), fondo = COLORS[ids[0]];
+  const otros = ids.slice(1).map(i => COLORS[i]).filter(x => x.hex !== fondo.hex);
+  const orden = otros.slice().sort((a, b) => wcag(fondo.hex, b.hex) - wcag(fondo.hex, a.hex));
+  const mejor = orden[0], r = mejor ? wcag(fondo.hex, mejor.hex) : 0;
+  const texto = r >= 4.5 ? mejor.hex : tintaSobre(fondo.hex), rt = wcag(fondo.hex, texto);
+  const acento = (orden[1] || mejor || fondo).hex;
+  const bajo = otros.length ? otros : [mejor || fondo];
+  let n = 0, palabra = 0;
+  const tit = [...textoLetras(c)].map(ch => {
+    if (/\s/.test(ch)){ palabra++; return ' '; }
+    const x = bajo[(LET.reparto === 'uno' ? 0 : LET.reparto === 'palabra' ? palabra : n++) % bajo.length];
+    return `<span style="color:${x.hex}">${esc(ch)}</span>`;
+  }).join('');
+  const deco = [LET.u ? 'underline' : '', LET.s ? 'line-through' : ''].filter(Boolean).join(' ') || 'none';
+  const estilo = `font-family:${FUENTES[LET.fuente].f.replace(/"/g, "'")};font-weight:${LET.b ? 700 : 500};font-style:${LET.i ? 'italic' : 'normal'};text-decoration:${deco}`;
+  const [uso] = usoDe(rt), titR = mejor ? wcag(fondo.hex, bajo[0].hex) : rt;
+  $('d-muestra').innerHTML = `<div class="mu-hoja" style="--mu-f:${fondo.hex};--mu-t:${texto};--mu-a:${acento}">
+      <p class="mu-tit" style="${estilo}">${tit}</p>
+      <p class="mu-txt" style="${estilo.replace(/text-decoration:[^;]*/, 'text-decoration:none')}">${esc(fullLabel(c.k))}: ${ids.map(i => `<span lang="ja-Latn">${esc(COLORS[i].ro)}</span>`).join(', ')}. ${esc(fondo.ro)} de fondo y el texto en ${r >= 4.5 ? esc(mejor.ro) : 'la tinta que se lee'}.</p>
+      <span class="mu-acento" aria-hidden="true"></span>
+    </div>
+    <p class="mu-nota">Texto sobre el fondo: <b>${rt.toFixed(2)}:1</b> · ${uso}. Título: ${titR.toFixed(2)}:1${titR < 3 ? ', solo decorativo' : titR < 4.5 ? ', solo en grande' : ''}.</p>`;
+}
+function pintarLetrasHoja(c){ pintarArriba(c); pintarVista(); pintarMuestra(c); }
+
+/* ---------- Cambios ---------- */
+// Cambiar lo que se ve en el papel con la misma transición que el patrón (el papel nuevo se abre desde el centro)
+function rehacerPapel(fn){
+  const c = COMBOS[DK - 1];
+  const hacer = () => { fn(); pintarFondo(c, false); pintarLetrasHoja(c); guardarLet(); };
+  if (!VT_OK()){ hacer(); return; }
+  $('d-fondo').style.viewTransitionName = 'papel-paso';
+  const vt = transicion('motivo', hacer);
+  vt.finished.catch(() => {}).finally(() => { if (VT_ACTIVA === null || VT_ACTIVA === vt) $('d-fondo').style.viewTransitionName = ''; });
+}
+function ponerArriba(n){
+  const c = COMBOS[DK - 1]; if (!c || n === (ARRIBA == null ? 0 : ARRIBA)) return;
+  rehacerPapel(() => { ARRIBA = n === 0 ? null : n; });
+  $('d-anuncio').textContent = `${COLORS[c.ids[n]].ja} arriba`;
+}
+const alternarArriba = () => { const c = COMBOS[DK - 1]; if (c) ponerArriba(((ARRIBA == null ? 0 : ARRIBA) + 1) % c.ids.length); };
+function ponerVista(v){ if (v !== VISTA) rehacerPapel(() => { VISTA = v; }); }
+// Escribir y los estilos no llevan transición: se repinta al momento (el texto, con una pausa corta)
+let tLet = 0;
+function letrasCambian(espera){
+  clearTimeout(tLet);
+  const hacer = () => { const c = COMBOS[DK - 1]; if (!c) return; guardarLet(); pintarVista(); pintarMuestra(c); if (VISTA === 'letras') pintarFondo(c, false); };
+  if (espera) tLet = setTimeout(hacer, espera); else hacer();
+}
+$('d-arriba').addEventListener('click', e => {
+  const b = e.target.closest('[data-arriba], #d-alternar'); if (!b) return;
+  if (b.id === 'd-alternar') alternarArriba(); else ponerArriba(+b.dataset.arriba);
+});
+$('d-vista').addEventListener('click', e => { const b = e.target.closest('[data-vista]'); if (b) ponerVista(b.dataset.vista); });
+$('d-let-texto').addEventListener('input', e => { LET.texto = e.target.value.slice(0, 80); letrasCambian(140); });
+$('d-letras').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.let) LET[b.dataset.let] = !LET[b.dataset.let];
+  else if (b.dataset.fuente) LET.fuente = b.dataset.fuente;
+  else if (b.dataset.tam) LET.tam = +b.dataset.tam;
+  else if (b.dataset.reparto) LET.reparto = b.dataset.reparto;
+  else return;
+  letrasCambian(0);
+});
+$('d-mu-editar').addEventListener('click', () => {
+  const ir = () => { $('d-scroll').scrollTo({top: 0, behavior: MOV() ? 'smooth' : 'auto'}); $('d-let-texto').focus({preventScroll: true}); };
+  if (VISTA !== 'letras'){ ponerVista('letras'); setTimeout(ir, 60); } else ir();
+});
+// Con letras, el papel se acomoda al tamaño de la ventana
+let tLetR = 0;
+addEventListener('resize', () => { clearTimeout(tLetR); tLetR = setTimeout(() => { if (dlg.open && VISTA === 'letras' && DK) pintarFondo(COMBOS[DK - 1], false); }, 200); });
 /* ---------- Clics globales, atajos y arranque ---------- */
 // Lo que se copió responde: la muestra de color late y el botón de copiar muestra una palomita un momento
 function copiado(el){
@@ -2408,6 +2714,6 @@ ruta();
 SALUDO.contar();
 </script>
 <!-- Las fuentes van al final a propósito: así la página aparece y funciona aunque Google Fonts tarde o no responda. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap">
 
 </body></html>
