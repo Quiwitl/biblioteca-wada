@@ -1,5 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Biblioteca Sanzo Wada</title>
+<meta name="claude:search" content="Biblioteca interactiva de las 581 combinaciones de color de Sanzo Wada (Haishoku Sōkan, A Dictionary of Color Combinations). Se recorre una introducción de papel calado y luego un índice para buscar por número, nombre o color; cada combinación se abre con sus códigos HEX, RGB y CMYK, contraste, escalas y paletas para descargar. Paleta de colores japonesa, papel recortado en capas.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Biblioteca Sanzo Wada · versión 34
@@ -344,6 +345,9 @@ kbd{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:var(--r-s)
 .chip-n{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .4em;border-radius:var(--r-pill);background:var(--tinta);color:var(--papel);font-size:var(--fs-xs);font-weight:600}
 .chip-n[hidden]{display:none}
 .guia[data-en="indice"] #saltar,.guia[data-en="indice"] .miga,.guia[data-en="fin"] #saltar{display:none}
+/* en el índice los botones de abajo quedan solo con su icono: con texto tapaban la última columna de tarjetas (v35) */
+.guia[data-en="indice"] .chip-p.solo-icono{padding:0}
+.guia[data-en="indice"] .chip-p.solo-icono .chip-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .son-i{display:contents}
 #abrir-buscar{display:none}
 .chip-p.destacado{background:var(--tinta);color:var(--papel);box-shadow:0 2px 10px rgb(0 0 0 / .28)}
@@ -740,22 +744,22 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
     <div class="cap-escena">
       <div class="cap-hoja biombo" data-escena="forma" aria-hidden="true"></div>
       <h2 class="oculto" id="cap2-h">Capítulo 2: Forma</h2>
-      <p class="cap-txt cap-pie"><span data-desde=".18">Cuadros y círculos,</span> <span data-desde=".42">cortados en papel.</span><small data-desde=".64">Trece motivos: seis propios y siete clásicos de Japón, como el seigaiha (<span lang="ja">青海波</span>, olas), el kikkō (<span lang="ja">亀甲</span>, caparazón de tortuga) y el shippō (<span lang="ja">七宝</span>, siete tesoros).</small></p>
+      <p class="cap-txt cap-pie"><span data-desde=".18">Cuadros y círculos,</span> <span data-desde=".42">cortados en papel.</span><small data-desde=".64">Trece motivos: seis propios y siete clásicos de Japón, como el seigaiha (<span lang="ja">青海波</span>, olas) y el kikkō (<span lang="ja">亀甲</span>, caparazón de tortuga).</small></p>
     </div>
     <div class="cap-pista" aria-hidden="true"></div>
     <!-- Lo que antes estaba en «Acerca», en una hoja de papel que sube sobre la escena -->
     <article class="cap-texto grano" aria-labelledby="cap2-t">
       <p class="ct-eti">El libro</p>
       <h3 class="ct-tit" id="cap2-t">Sanzo Wada, <i lang="ja-Latn">Haishoku Sōkan</i></h3>
-      <p>Sanzo Wada (1883–1967), pintor y diseñador de vestuario, publicó el <i lang="ja-Latn">Haishoku Sōkan</i> (<span lang="ja">配色総鑑</span>) en seis tomos entre 1933 y 1934. La editorial Seigensha lo reeditó como <i lang="en">A Dictionary of Color Combinations</i>, con 348 combinaciones de 2, 3 y 4 colores; aquí están esas y las 233 del tomo II: <span id="dato-n">581</span> en total.</p>
-      <p>Los nombres en español («rosa», «azul marino») son aproximados y solo sirven para buscar.</p>
+      <p>Sanzo Wada (1883–1967), pintor y diseñador de vestuario, publicó el <i lang="ja-Latn">Haishoku Sōkan</i> (<span lang="ja">配色総鑑</span>) en seis tomos entre 1933 y 1934. La editorial Seigensha lo reeditó en dos volúmenes como <i lang="en">A Dictionary of Color Combinations</i>: 348 combinaciones en el tomo I y 233 en el II, <span id="dato-n">581</span> en total, todas aquí.</p>
+      <p>Los nombres en español son aproximados: sirven para buscar.</p>
     </article>
   </section>
   <section class="cap" id="cap3" data-cap="3" data-nombre="Capas" aria-labelledby="cap3-h">
     <div class="cap-escena">
       <div class="pila" data-escena="capas" aria-hidden="true"><div class="pila-3d"></div></div>
       <h2 class="oculto" id="cap3-h">Capítulo 3: Capas</h2>
-      <p class="cap-txt cap-pie izq"><span data-desde=".12">Una hoja sobre otra,</span> <span data-desde=".3">y por sus huecos, los demás colores.</span><small data-desde=".48">Cada combinación se dibuja como papel calado: la hoja de arriba lleva el primer color del libro y debajo va una hoja por cada color de la combinación.</small></p>
+      <p class="cap-txt cap-pie izq"><span data-desde=".12">Una hoja sobre otra,</span> <span data-desde=".3">y por sus huecos, los demás colores.</span><small data-desde=".48">Arriba, el primer color del libro; debajo, una hoja por cada color.</small></p>
     </div>
     <div class="cap-pista" aria-hidden="true"></div>
     <article class="cap-texto grano" aria-labelledby="cap3-t">
@@ -763,8 +767,8 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
       <h3 class="ct-tit" id="cap3-t">De dónde vienen</h3>
       <p>Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abierto <a href="https://github.com/mattdesl/dictionary-of-colour-combinations" target="_blank" rel="noopener">dictionary-of-colour-combinations</a> de Matt DesLauriers (licencia MIT), basado en el trabajo de Dain M. Blodorn Kim. Los nombres en japonés se transcribieron del índice de la edición de Seigensha, y el orden de los colores, de las páginas escaneadas.</p>
       <p>El tomo II viene del paquete <a href="https://github.com/estevesjh/sanzo-wada-colors" target="_blank" rel="noopener">sanzo-wada-colors</a> de Johnny Esteves, con la digitalización de <a href="https://shikifucodex.com" target="_blank" rel="noopener">Shikifu Codex</a>; su orden no se comprobó contra las páginas. Shikifu Codex no publica una licencia y pide apoyar la obra comprando los libros impresos.</p>
-      <p>Atajos: <kbd>/</kbd> buscar; en una combinación, <kbd>←</kbd> y <kbd>→</kbd> pasan a la anterior o la siguiente y <kbd>Esc</kbd> la cierra.</p>
-      <p class="a-v">Versión 34, del 3 de diciembre de 2026. El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.</p>
+      <p>Atajos: <kbd>/</kbd> busca; en una combinación, <kbd>←</kbd> <kbd>→</kbd> pasan de una a otra y <kbd>Esc</kbd> la cierra.</p>
+      <p class="a-v">Versión 35, del 9 de diciembre de 2026. Diseño inspirado en «Hyakuyozu» de Daimaru Matsuzakaya; patrones y textos propios.</p>
     </article>
   </section>
 
@@ -865,23 +869,23 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
       <ul class="d-colores" id="d-colores"></ul>
       <section class="d-sec" aria-labelledby="d-sec-con">
         <h3 class="d-sec-t" id="d-sec-con">Contraste</h3>
-        <p class="d-sec-n">Qué tan bien se lee un color sobre otro, del par más legible al menos.</p>
+        <p class="d-sec-n">Cada par, del más legible al menos.</p>
         <ul class="d-pares" id="d-pares"></ul>
       </section>
       <section class="d-sec" aria-labelledby="d-sec-uso">
         <h3 class="d-sec-t" id="d-sec-uso">En una interfaz</h3>
-        <p class="d-sec-n">Qué color va de fondo, cuál de texto y cuál de acento para que se lea: con el más claro de fondo y con el más oscuro.</p>
+        <p class="d-sec-n">Fondo, texto y acento que se leen bien, con el color más claro de fondo y con el más oscuro.</p>
         <div class="d-roles" id="d-roles"></div>
       </section>
       <section class="d-sec" aria-labelledby="d-sec-let">
         <h3 class="d-sec-t" id="d-sec-let">Letras</h3>
-        <p class="d-sec-n">El color de arriba de fondo, el título con los demás colores y el texto en el que más contrasta. El texto y el estilo son los de «Letras».</p>
+        <p class="d-sec-n">El color de arriba de fondo, el título con los demás y el texto en el que más contrasta.</p>
         <div class="d-muestra" id="d-muestra"></div>
         <button class="btn" id="d-mu-editar"><span data-ico="up"></span>Editar las letras</button>
       </section>
       <section class="d-sec" aria-labelledby="d-sec-esc">
         <h3 class="d-sec-t" id="d-sec-esc">Escalas</h3>
-        <p class="d-sec-n">Nueve tonos de cada color con el mismo matiz, para fondos, bordes y estados. El punto marca el más cercano al original; tocar uno copia su HEX.</p>
+        <p class="d-sec-n">Nueve tonos por color, con el mismo matiz. El punto marca el más cercano al original; toca uno para copiar su HEX.</p>
         <div class="d-escalas" id="d-escalas"></div>
         <button class="btn" id="d-esc-css"><span data-ico="copiar"></span>Copiar las escalas (CSS)</button>
       </section>
@@ -900,7 +904,7 @@ dialog.detalle::backdrop{background:rgb(0 0 0 / .5)}
         <h3 class="d-sec-t" id="d-sec-par">Parecidas</h3>
         <ol class="d-parecidas" id="d-parecidas"></ol>
       </section>
-      <p class="nota">Los HEX vienen de tintas CMYK impresas: en pantalla son una aproximación. Para imprimir, usa el CMYK.</p>
+      <p class="nota">Los HEX aproximan tintas CMYK impresas. Para imprimir, usa el CMYK.</p>
       <p class="oculto" id="d-anuncio" role="status"></p>
     </div>
   </div>
@@ -1609,7 +1613,7 @@ $('miga').addEventListener('click', () => {
   if (!sig) return;
   if (sig.id === 'indice'){ irAIndice(); return; }
   const y = scrollY + sig.getBoundingClientRect().top;
-  if (MOV()) irSuave(y); else scrollTo({top: y, behavior:'auto'});
+  if (MOV()) irSuave(y); else saltarA(y);
 });
 const enIndice = () => $('indice').getBoundingClientRect().top <= innerHeight * 0.5;
 const enFin = () => $('fin').getBoundingClientRect().top <= innerHeight * 0.5;
@@ -1617,10 +1621,15 @@ const zona = () => enFin() ? 'fin' : enIndice() ? 'indice' : 'intro';
 // En el índice la barra ya dice dónde se está; la miga se usa en la introducción y en el final
 function actualizarMiga(){ const en = zona(), antes = document.documentElement.dataset.en; $('guia').dataset.en = en; document.documentElement.dataset.en = en; if (en === 'indice' && antes !== 'indice') desplegarOrigami(); }
 
-/* Dónde está la persona y el avance de cada capítulo. El avance que se pinta no salta con la rueda: se acerca al
-   real con un resorte (~110 ms), como la cámara de la referencia; así cada hoja se mueve fluida aunque la rueda vaya
-   a saltos. Lo mismo el puntero (las hojas lo siguen a distinta distancia) y la luz que lo acompaña. */
+/* Dónde está la persona y el avance de cada capítulo. Lo que se pinta va pegado al desplazamiento: durante un paso
+   (que ya trae su curva) y con el dedo (el desplazamiento del navegador ya es suave) se pinta en el mismo cuadro que
+   se mueve la página. Solo al arrastrar la barra con el ratón, que va a saltos, el avance se acerca al real con un
+   resorte corto (~70 ms). Antes el resorte iba siempre (40 a 110 ms) y se pintaba un cuadro tarde: el texto y las
+   hojas que se mueven con la página llegaban antes que las que se animan (v35). El puntero y la luz sí van con
+   resorte: las hojas lo siguen a distinta distancia. */
 let SECCION = null;
+const TACTIL = matchMedia('(pointer: coarse)');
+const directo = () => !!JACK.tw || TACTIL.matches;
 const CAPS = [...document.querySelectorAll('.cap[data-cap]')];
 const PUNT = {x:0, y:0, tx:0, ty:0, lx:innerWidth / 2, ly:innerHeight / 2, tlx:innerWidth / 2, tly:innerHeight / 2};
 let ultimoY = scrollY;
@@ -1637,7 +1646,7 @@ function avance(){
     // el capítulo 1 lo tapa el 2 en su última pantalla (se tiende encima): su recorrido no la cuenta
     const total = Math.max(1, pista || r.height - (s.id === 'cap1' ? 2 : 1) * H), p = Math.min(1, Math.max(0, -r.top / total));
     e.tp = mov ? p : 1; e.tq = mov && txTop != null ? Math.min(1, Math.max(0, (H - txTop) / (H * 0.8))) : 0;
-    if (e.p === null || !mov){ e.p = e.tp; e.q = e.tq; pintarCap(s); }
+    if (e.p === null || !mov || directo()){ e.p = e.tp; e.q = e.tq; pintarCap(s); }
     s.toggleAttribute('data-vista', r.bottom > -H * 0.2 && r.top < H * 1.2);
     s.querySelectorAll('[data-desde]').forEach(t => t.toggleAttribute('data-on', !mov || p >= +t.dataset.desde));
     s.querySelectorAll('[data-hasta]').forEach(t => t.toggleAttribute('data-on', mov && p < +t.dataset.hasta));
@@ -1667,7 +1676,7 @@ function pintarCap(s){
 let rafS = 0, tPrev = 0;
 function suavizar(t){
   const dt = Math.min(64, tPrev ? t - tPrev : 16); tPrev = t;
-  const k = 1 - Math.exp(-dt / (JACK.tw ? 40 : 110)), kp = 1 - Math.exp(-dt / 160);
+  const k = directo() ? 1 : 1 - Math.exp(-dt / 70), kp = 1 - Math.exp(-dt / 160);
   let vivo = false;
   for (const s of CAPS){
     const e = s._e; if (!e || e.p === null) continue;
@@ -1704,8 +1713,10 @@ function irAIndice(e, sinFoco){
   if (e && e.preventDefault) e.preventDefault();
   JACK.tw = null; JACK.cola = 0;   // un paso en curso no pelea con el salto
   marcarVisto();
-  scrollTo({top: scrollY + $('indice').getBoundingClientRect().top, behavior: MOV() && !sinFoco ? 'smooth' : 'auto'});
-  if (!sinFoco) setTimeout(() => $('ind-h').focus({preventScroll:true}), MOV() ? 550 : 0);
+  // con la curva de papel y no con el suave del navegador: el suave nativo se quedaba corto (unos 140 px antes del
+  // índice) cuando la introducción repintaba a la vez
+  const y = scrollY + $('indice').getBoundingClientRect().top, dur = MOV() && !sinFoco ? irSuave(y, 1200) : (saltarA(y), 0);
+  if (!sinFoco){ const f = () => $('ind-h').focus({preventScroll:true}); if (dur) setTimeout(f, dur + 50); else f(); }
 }
 $('saltar').addEventListener('click', irAIndice);
 $('volver').addEventListener('click', () => {
@@ -1717,7 +1728,7 @@ $('volver').addEventListener('click', () => {
 function irABuscar(){
   if (!enIndice()) irAIndice(null, true);
   const b = $('ind-barra');
-  if (b.getBoundingClientRect().top < 0) scrollTo({top: scrollY + $('indice').getBoundingClientRect().top, behavior:'auto'});
+  if (b.getBoundingClientRect().top < 0) saltarA(scrollY + $('indice').getBoundingClientRect().top);
   $('q').focus({preventScroll:true}); $('q').select();
 }
 $('abrir-buscar').addEventListener('click', irABuscar);
@@ -1769,13 +1780,16 @@ function pasoIntro(dir){
   irSuave(dest);
   return true;
 }
-function irSuave(dest){
+// Duración de 750 a 1500 ms según la distancia (antes 900 a 2000: al deslizar seguido, la página se sentía atrás del
+// gesto). Devuelve la duración.
+function irSuave(dest, max = 1500){
   const y0 = scrollY, d = dest - y0, H = innerHeight;
-  if (Math.abs(d) < 1) return;
-  JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(2000, Math.max(900, 900 + Math.abs(d) / H * 550)), dest, n: 0};
+  if (Math.abs(d) < 1) return 0;
+  JACK.tw = {y0, d, t0: performance.now(), dur: Math.min(max, Math.max(750, 750 + Math.abs(d) / H * 450)), dest, n: 0};
   // primero el cuadro y luego el sonido: si el sonido falla en algún navegador, el paso no se queda colgado
   requestAnimationFrame(pasoCuadro);
   try { SON.paso(); } catch (e) { diag('sonido: ' + e.message); }
+  return JACK.tw.dur;
 }
 function pasoCuadro(){
   const w = JACK.tw; if (!w) return;
@@ -1784,6 +1798,7 @@ function pasoCuadro(){
   let k = Math.min(1, Math.max(0, (now - w.t0) / w.dur));
   w.n++;
   try { saltarA(w.y0 + w.d * PAPEL(k)); } catch (e) { k = 1; }
+  avance();   // en el mismo cuadro: el evento scroll llegaría al siguiente y lo animado iría un cuadro atrás
   if (k < 1){ requestAnimationFrame(pasoCuadro); return; }
   JACK.tw = null;
   // Si el aparato no alcanza a dibujar el paso (menos de ~15 cuadros por segundo), la animación se vería a saltos o
@@ -1813,7 +1828,7 @@ addEventListener('wheel', e => {
   const nuevo = (now - JACK.ultT > 200 && abs >= JACK.ultAbs * .9) || now - JACK.ultT > 600 || dir !== JACK.ultDir || abs > JACK.ultAbs * 1.6 + 6;
   JACK.ultT = now; JACK.ultAbs = abs; JACK.ultDir = dir;
   if (nuevo) JACK.espera = false;
-  if (JACK.tw){ if (nuevo && (now - JACK.tw.t0) / JACK.tw.dur > .45) JACK.cola = dir; return; }
+  if (JACK.tw){ if (nuevo && (now - JACK.tw.t0) / JACK.tw.dur > .3) JACK.cola = dir; return; }
   if (JACK.espera) return;
   if (now - JACK.tAcum > 250) JACK.acum = 0;
   JACK.tAcum = now; JACK.acum += abs;
