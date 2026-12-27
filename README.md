@@ -1,6 +1,6 @@
 # Biblioteca Sanzo Wada
 
-Las 581 combinaciones de color del *Haishoku Sōkan* (配色総鑑, 1933–1934) de Sanzo Wada, dibujadas como papel calado: la hoja de arriba lleva el primer color y por sus huecos aparecen los demás.
+Las 581 combinaciones de color del *Haishoku Sōkan* (配色総鑑, 1933–1934) de Sanzo Wada, ordenadas como lomos en un estante. Cada una se abre en cuatro páginas: sus colores, su papel calado, su uso en una interfaz y lo que te puedes llevar.
 
 **Ábrela aquí:** https://quiwitl.github.io/biblioteca-wada/
 
@@ -26,4 +26,4 @@ Los valores CMYK y las combinaciones del tomo I vienen del conjunto de datos abi
 
 Los HEX vienen de tintas CMYK impresas: en pantalla son una aproximación.
 
-El diseño se inspira en el sitio de identidad «Hyakuyozu» de Daimaru Matsuzakaya; los patrones y los textos son propios.
+Las transiciones siguen recetas de [transitions.dev](https://transitions.dev) y los íconos son de [Tabler](https://tabler.io/icons). Los patrones y los textos son propios.
