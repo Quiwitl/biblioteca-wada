@@ -4,7 +4,7 @@ Las 581 combinaciones de color del *Haishoku Sōkan* (1933–1934) de Sanzo Wada
 
 **Ábrela aquí:** https://quiwitl.github.io/biblioteca-wada/
 
-Es una sola página (`index.html`), sin instalación ni librerías. Los cuartos, las prendas y las fotos del inicio son archivos aparte (`cuarto-*.js`, `ropa-*.js` y `portada/`) que se piden solo al verlos. Funciona en el navegador, en computadora y en celular.
+Es una sola página (`index.html`), sin instalación ni librerías. Los cuartos, las prendas y las fotos del inicio son archivos aparte (`cuarto-*.js`, `sala-*.js`, `ropa-*.js` y `portada/`) que se piden solo al verlos. Funciona en el navegador, en computadora y en celular.
 
 ## Qué puedes hacer
 
@@ -14,10 +14,11 @@ Es una sola página (`index.html`), sin instalación ni librerías. Los cuartos,
 - **Ver todas las combinaciones de un color.**
 - **Contraste** WCAG de cada par de colores.
 - **Usarla en una interfaz:** qué color va de fondo, cuál de texto y cuál de acento, con el más claro y con el más oscuro de fondo.
-- **Verla en un cuarto:** sala, cocina o sala curva, con dos juegos de materiales, de día o de noche, y con luz neutra, fría o cálida.
+- **Armar tu sala:** cuatro sofás, dos mesas, dos lámparas, dos plantas, dos cuadros, tapete, ventana y piso. Los muebles se arrastran a su lugar y cada pieza toma el color que elijas. De día o de noche, con luz neutra, fría o cálida; también hay una cocina.
 - **Verla en ropa:** 98 prendas y seis conjuntos. Cada prenda se cambia y se pinta por separado, con sugerencias de color.
+- **Dibujar tu propia tela:** un patrón tuyo en cinco tejidos.
 - **Escalas** de nueve tonos de cada color, con el mismo matiz.
-- **Llevártela:** copiar como HEX, CSS, SCSS, JSON o Tailwind; descargar la paleta para Adobe (`.ase`) o GIMP e Inkscape (`.gpl`); descargar la tela como fondo de pantalla (PNG o SVG); copiar un enlace directo a la combinación, con el cuarto o la ropa como los dejaste.
+- **Llevártela:** copiar como HEX, CSS, SCSS, JSON o Tailwind; descargar la paleta para Adobe (`.ase`) o GIMP e Inkscape (`.gpl`); descargar la tela como fondo de pantalla (PNG o SVG); copiar un enlace directo a la combinación, con la sala, la tela o la ropa como las dejaste.
 - Modo claro u oscuro. Respeta «reducir movimiento».
 
 Atajos: `/` busca; en una combinación, `←` y `→` pasan a la anterior o la siguiente y `Esc` la cierra.
@@ -31,3 +32,7 @@ Los HEX vienen de tintas CMYK impresas: en pantalla son una aproximación.
 Los modelos de las prendas son de sus autores en Sketchfab: 94 con licencia CC BY 4.0 y 4 en CC0. La lista completa, con enlaces, está en «Acerca» dentro de la página. Se les cambió el material y el color.
 
 Las transiciones siguen recetas de [transitions.dev](https://transitions.dev) y los íconos son de [Tabler](https://tabler.io/icons). Los patrones, los cuartos y los textos son propios.
+
+## Autoría
+
+Diseño y dirección: Atlahua Quiahuitl Martínez Obregón.
