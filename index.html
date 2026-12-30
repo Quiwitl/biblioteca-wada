@@ -2100,7 +2100,10 @@ const MotorSonido = (() => {
        preguntarlo, así que se intenta y se espera un momento. Con la página en otra pestaña, espera a que se vea */
     M.antes = async (ms = 300) => { if (!M.on || !AC || navigator.getAutoplayPolicy?.('audiocontext') === 'disallowed' && !navigator.userActivation?.hasBeenActive) return false;
       if (document.hidden) await new Promise(r => { const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); });
-      try { if (!c || c.state === 'closed') c = new AC({ latencyHint: 'interactive' }); const n = c; if (n.state !== 'running') await Promise.race([n.resume(), new Promise(r => setTimeout(r, ms))]); if (n.state !== 'running') return false; libre = true; mesa(n); duerme(16000); return true; } catch (e) { return false; } };
+      try { if (!c || c.state === 'closed') c = new AC({ latencyHint: 'interactive' }); const n = c; if (n.state !== 'running') await Promise.race([n.resume(), new Promise(r => setTimeout(r, ms))]); if (n.state !== 'running') return false; libre = true; mesa(n); duerme(16000);
+        /* recién abierto, su reloj no sabe todavía cuánto tarda la bocina: se espera a que cinco lecturas seguidas coincidan */
+        const t0 = performance.now(); let antes = -1, van = 0; while (van < 5 && performance.now() - t0 < 450) { await new Promise(r => setTimeout(r, 12)); const s = n.getOutputTimestamp?.(), d = !s || s.contextTime > 0 ? M.retraso() : -1; van = d >= 0 && Math.abs(d - antes) < 6 ? van + 1 : 0; antes = d; }
+        return n.state === 'running'; } catch (e) { return false; } };
     /* cuánto tarda en oírse lo que se pide ahora: la intro arranca ese tanto después y su primera nota cae en su primer cuadro */
     M.retraso = () => { try { return c?.state === 'running' ? Math.max(0, Math.min(250, (c.currentTime - cuando(performance.now())) * 1000 + 12)) : 0; } catch (e) { return 0; } };
     /* una secuencia atada a una animación: [{ t, n, op }] en ms desde perf0. Devuelve cómo callarla */
