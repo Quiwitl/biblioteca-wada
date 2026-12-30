@@ -1461,17 +1461,17 @@ const W = (() => {
   const alAzar = no => { const l = estado.lista.length > 1 ? estado.lista : COMBOS.map(c => c.k); let k; do k = l[Math.floor(Math.random() * l.length)]; while (k === no); return k; };   // una de las que se ven, distinta de no
   const azar = op => abrir(alAzar(estado.k), op);
 
-  // ----- direcciones: #c82, #c82/papel. Atrás cierra el libro. Un enlace copiado puede traer además la escena de Uso como se dejó
-  // (#c82/uso_cuarto_cocina_base_noche_fria); todo va en una palabra, así una versión anterior abre al menos la combinación -----
+  // ----- direcciones: #c82, #c82-papel. Atrás cierra el libro. Un enlace copiado puede traer además la escena de Uso como se dejó
+  // (#c82-uso-cuarto-cocina-base-noche-fria). Solo letras, números y guiones: con «/» o «_», claude.ai no se lo pasa a la página. Las de antes, #c82/uso_cuarto_…, se siguen leyendo -----
   let leido = '';
-  const hash = () => estado.k === null ? '' : `#c${estado.k}${estado.pagina === 'color' ? '' : '/' + estado.pagina}`;
+  const hash = () => estado.k === null ? '' : `#c${estado.k}${estado.pagina === 'color' ? '' : '-' + estado.pagina}`;
   function ruta(como) {
     const url = location.pathname + location.search + hash();
     try { como === 'push' ? history.pushState({ libro: true }, '', url) : history.replaceState(estado.k === null ? null : history.state, '', url); } catch (e) {}
   }
   function deRuta() {
-    const m = /^#c(\d{1,3})(?:\/(\w+))?$/.exec(location.hash), k = m && +m[1] >= 1 && +m[1] <= COMBOS.length ? +m[1] : null;
-    const [pagina, ...puesto] = (m && m[2] || '').split('_'); if (k && puesto.length && leido !== location.hash && W.uso) { leido = location.hash; W.uso.recuerda(k, puesto); }   // una sola vez: al volver con Atrás manda lo que se cambió después
+    const m = /^#c(\d{1,3})(?:[/-]([\w-]+))?$/.exec(location.hash), k = m && +m[1] >= 1 && +m[1] <= COMBOS.length ? +m[1] : null;
+    const [pagina, ...puesto] = (m && m[2] || '').split(/[_-]/); if (k && puesto.length && leido !== location.hash && W.uso) { leido = location.hash; W.uso.recuerda(k, puesto); }   // una sola vez: al volver con Atrás manda lo que se cambió después
     poner(k ? { k, pagina: PAGINAS.includes(pagina) ? pagina : 'color' } : { k: null }, { sinRuta: true, deRuta: true });
     // direcciones de la v38 que siguen sirviendo; una que no lleva a nada se limpia
     const h = location.hash; if (k || !h) return;
@@ -3532,7 +3532,7 @@ W.uso = (() => {
   /* ----- Lo puesto, para el enlace: la escena, lo suyo (cuarto y luz, o prendas) y el orden de los colores si se cambió. Con la Página, nada ----- */
   function huella(k) {
     if (escena === 'pagina') return ''; const d = ESC.get(escena), n = editados.get(llaveEsc(k)), ids = W.combo(k).ids;
-    return '_' + [escena, ...(d.huella ? d.huella(k) : []), ...(n ? ['o' + n.map(i => ids.indexOf(i)).join('')] : [])].join('_');
+    return '-' + [escena, ...(d.huella ? d.huella(k) : []), ...(n ? ['o' + n.map(i => ids.indexOf(i)).join('')] : [])].join('-');
   }
   function recuerda(k, [id, ...r]) {
     const d = ESC.get(id); if (!d) return; ver(id); const ids = W.combo(k).ids, o = (r.find(p => /^o\d+$/.test(p)) || '').slice(1);
@@ -4334,7 +4334,7 @@ W.llevar = (() => {
   // dentro de claude.ai la página vive en un marco de otro dominio: el enlace que sirve es el del artefacto
   const ENLACE = 'https://claude.ai/artifact/B5LyAmTDkfUhoTTMfxBjGf';
   const EN_CLAUDE = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(location.hostname);
-  const enlace = k => { const u = W.uso ? W.uso.huella(k) : ''; return (EN_CLAUDE ? ENLACE : location.href.split('#')[0]) + '#c' + k + (u && '/uso' + u); };   // con el Cuarto o la Ropa, como se dejaron
+  const enlace = k => { const u = W.uso ? W.uso.huella(k) : ''; return (EN_CLAUDE ? ENLACE : location.href.split('#')[0]) + '#c' + k + (u && '-uso' + u); };   // con el Cuarto o la Ropa, como se dejaron
   // en claude.ai la descarga pasa por la capacidad «downloads» (quien visita confirma); fuera, por un enlace normal
   const DESCARGAS = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
   DESCARGAS.then(d => { enZip = !!d; if (r.nota) nota(); });
@@ -4555,7 +4555,7 @@ W.acerca = (() => {
           <div><dt>Obra</dt><dd>${titulo}, seis tomos</dd></div>
           <div><dt>Reedición</dt><dd>${libro}, de la editorial Seigensha, en dos tomos</dd></div>
           <div><dt>En este estante</dt><dd>${n1} combinaciones del tomo I y ${n2} del tomo II, hechas con ${COLORS.filter(c => c.combos.length).length} colores</dd></div>
-          <div><dt>Versión</dt><dd>48.0, del 29 de diciembre de 2026</dd></div>
+          <div><dt>Versión</dt><dd>48.1, del 29 de diciembre de 2026</dd></div>
         </dl>
         <div class="ac-cols">
           <section aria-labelledby="ac-datos">
