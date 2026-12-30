@@ -234,6 +234,26 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 /* ----- cambio de tema: un solo cruce de la página, y ningún elemento anima por su cuenta ----- */
 :root[data-cambia-tema] *:not(.hoja),:root[data-cambia-tema] *::before,:root[data-cambia-tema] *::after{transition:none!important}
 :root[data-cruce]::view-transition-group(root),:root[data-cruce]::view-transition-old(root),:root[data-cruce]::view-transition-new(root){animation-duration:var(--d-entrar);animation-timing-function:var(--en-sitio)}
+/* Sonido: el botón de la barra y las muestras de Acerca (21-sonido.js) */
+.mc-sonido:not([data-mudo]) .so-tacha,.mc-sonido[data-mudo] .so-onda{display:none}
+/* con el libro abierto en celular va junto a la flecha de volver, donde hay lugar; el dado y el tema no se mueven. Bajo 360 px no cabe: se apaga en Acerca */
+.es-barra>.mc-sonido{display:none}
+@media (max-width:760px){.es-barra .mc-nav .mc-sonido{display:none}}
+@media (min-width:360px) and (max-width:760px){.es-barra>.mc-volver,.es-barra>.mc-sonido{grid-area:1/1}.es-barra>.mc-numero{grid-area:1/2}.es-barra>.mc-nav{grid-area:1/3}.es-barra>.mc-sonido{display:inline-flex;justify-self:start;width:var(--toque);min-width:0;padding:0;margin:0 0 0 calc(var(--toque) - var(--e3) + 6px)}}
+@media (max-width:389px){#marco .mc-sonido{display:none}}
+@media (min-width:390px) and (max-width:399px){:root .mc-nav .boton{width:46px;min-width:0}}
+@media (max-width:359px){#marco .mc-marca{letter-spacing:-.048em}}
+.ac-sonido .ac-lee{display:flex;flex-wrap:wrap;gap:var(--e4) var(--e2)}
+.ac-sonido p{flex:1 1 100%}
+.so-muestras summary.boton{display:inline-flex;min-height:var(--toque);text-decoration:none;list-style:none}
+.so-muestras summary::-webkit-details-marker{display:none}
+.so-muestras summary .ico{transition:transform var(--d-entrar) var(--curva)}
+.so-muestras[open]{flex:1 1 100%}
+.so-muestras[open] summary .ico{transform:rotate(180deg)}
+.so-muestras:not([open])>div{display:none}
+.so-muestras>div{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e3)}
+@media (min-width:360px) and (max-width:389px){:root .es-barra{gap:0}}
+@media (min-width:360px) and (max-width:374px){:root .mc-numero{grid-template-columns:auto 50px auto}}
 /* ===== La introducción: la cubierta (campos de color a sangre y el título), la faja y las tres imágenes ===== */
 #estante{overflow-x:clip}
 /* Mientras llega Shippori Mincho, una Times ajustada a su mismo ancho y a su renglón: el título está completo desde el primer cuadro y el cambio casi no se nota */
@@ -243,11 +263,9 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 /* El relleno no acomoda nada: 29-portada.js lee de aquí el margen de la letra y lo que tapa la barra */
 .po-arte{position:relative;flex:1;min-height:0;padding:var(--alto-marco) var(--orilla) 0;overflow:hidden;cursor:pointer;contain:strict;-webkit-tap-highlight-color:transparent}
 .po-campo{position:absolute;inset:0;transition:clip-path var(--d-enfasis) var(--curva),background-color var(--d-enfasis) var(--en-sitio),color var(--d-enfasis) var(--en-sitio)}
-.po-arte[data-nace] .po-campo{transition-duration:var(--d-relato);transition-delay:calc(var(--i)*var(--desfase)*2)}
 .po-arte[data-ya] .po-campo{transition:none}
 /* El título es un cartel: su tamaño sale del ancho de la cubierta, no de la escala */
 .po-campo span{position:absolute;font-family:"Shippori Mincho","Po Respaldo",var(--mincho);line-height:1;letter-spacing:-.03em;white-space:nowrap;translate:0 -.946em}
-.po-campo b{position:absolute;left:var(--orilla);top:var(--seguro-a);height:var(--barra);display:flex;align-items:center;font:500 var(--t0)/var(--l0) var(--mincho)}
 [data-vuela] .po-campo:not(:first-child){visibility:hidden}
 
 /* La faja: papel neutro sobre la cubierta. Dice qué es esto y lleva la única acción principal */
@@ -288,8 +306,19 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
   .po-uso[data-uso=papel] .po-pie{padding-right:0}.po-pie .tx-sub{white-space:nowrap}
 }
 @media (max-width:380px){.po-usos{grid-template-columns:1fr 1fr}.po-uso:not([data-uso=cuarto]) .po-cuadro{height:50vw}}
-@media (max-width:359px){.po-buscar{padding:0 var(--e3)}.po-campo b{display:none}}
+@media (max-width:359px){.po-buscar{padding:0 var(--e3)}}
 @media (max-height:480px) and (min-width:761px){.po-faja{padding-block:var(--e3)}}
+/* ===== La intro (29b-intro.js): va sobre la cubierta, a toda la pantalla, y la faja con las imágenes sube encima ===== */
+.po-cubierta{position:relative}
+.in-esc{position:absolute;inset:0 0 auto;height:100vh;height:100lvh;z-index:1;overflow:hidden;contain:strict}
+.in-capa,.in-v,.in-c{position:absolute;inset:0}
+.in-v,.in-r{overflow:hidden}.in-v,.in-c{will-change:transform}
+.in-r{position:absolute}
+.in-c span{position:absolute;font-family:"Shippori Mincho","Po Respaldo",var(--mincho);line-height:1;letter-spacing:-.03em;white-space:nowrap;translate:0 -.946em}
+.in-c i{display:inline-block;font-style:normal}
+.en-intro :is(.po-faja,.po-usos){position:relative;z-index:2;background:var(--fondo)}
+/* lo que todavía no se ve no se deja tocar: el toque solo termina la intro */
+.in-tapa #estante :is(a,button,input,.po-arte){pointer-events:none!important}
 /* ===== El mapa: las 581 en una tira bajo la barra, solo mientras se recorren las repisas ===== */
 .li-tira{position:sticky;z-index:10;height:40px;margin-bottom:-40px;background:var(--fondo);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity var(--d-salir) var(--en-sitio),translate var(--d-salir) var(--curva),visibility 0s var(--d-salir)}
 .li-tira[data-mapa]{opacity:1;visibility:visible;translate:none;transition-duration:var(--d-entrar),var(--d-entrar),0s;transition-delay:0s}
@@ -430,11 +459,11 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 .bu-muestra{border-radius:var(--r1);display:block;flex:none;width:20px;height:20px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinta) 22%,transparent)}
 
 /* ----- la franja: de orilla a orilla. El color señalado sale de la tira hacia su nombre ----- */
-.bu-letrero{position:relative;height:52px;margin-top:var(--e4);overflow:hidden}
-.bu-pista,.bu-nombre{position:absolute;left:var(--bu-m);top:0;white-space:nowrap;line-height:32px;transition:opacity var(--d-salir) var(--en-sitio)}
+.bu-letrero{position:relative;height:58px;margin-top:calc(var(--e4) - 6px);overflow:hidden}
+.bu-pista,.bu-nombre{position:absolute;left:var(--bu-m);top:6px;white-space:nowrap;line-height:32px;transition:opacity var(--d-salir) var(--en-sitio)}
 .bu-pista{display:flex;align-items:center;max-width:calc(100% - 2*var(--bu-m));white-space:pre}
 .bu-pista button{position:relative;display:inline-flex;align-items:center;gap:var(--e2);color:var(--tinta);text-decoration:underline;text-decoration-color:var(--borde);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color var(--d-salir) var(--en-sitio)}
-.bu-pista button::before{content:"";position:absolute;inset:-6px -4px;min-width:44px}   /* el toque: 44 px de alto */
+.bu-pista button::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}   /* el toque: 44×44, al centro de la palabra */
 .bu-pista button:focus-visible{outline-offset:2px;border-radius:var(--r1)}
 @media (hover:hover){.bu-pista button:hover{text-decoration-color:var(--tinta)}}
 .bu-menos{display:none}
@@ -492,7 +521,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 /* Los teléfonos más angostos: la cuenta y el orden, cada uno en su renglón */
 @media (max-width:379px){.bu-lupa{display:none}}
 @media (max-width:359px){.bu-ancho{display:none}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t0)}#buscar>.bu-dice{grid-column:1/-1}#buscar>.bu-fila{grid-column:1/-1;grid-row:5;margin:0 var(--bu-m)}}
-@media (max-height:480px){#buscar{--bu-alto:44px;padding-top:var(--e4)}.bu-letrero{height:44px;margin-top:var(--e2)}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t1)}#buscar>:is(.bu-dice,.bu-fila){margin-top:var(--e2)}}
+@media (max-height:480px){#buscar{--bu-alto:44px;padding-top:var(--e4)}.bu-letrero{height:50px;margin-top:2px}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t1)}#buscar>:is(.bu-dice,.bu-fila){margin-top:var(--e2)}}
 /* ===== Escena: el libro abierto y sus hojas ===== */
 /* dvh: en el iPhone el alto cambia con la barra del navegador. Lo que se sale (la hoja vecina al deslizar) no se ve. */
 /* Sin scrollbar-gutter:stable en html: con él, vw no cuenta la barra y cambia de valor al abrir (todo lo que use vw se movería).
@@ -924,6 +953,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 @media (max-height:640px){.ro-conj span{--tw:min(32px,calc((100cqi - 5*var(--e2))/6*.6));height:56px}.ro-todo[data-espera]{min-height:180px}}
 /* Las prendas son pestañas con raya: se distinguen de las opciones, que llevan caja */
 .ro-sitio.opciones{--op:0px;width:100%;margin-top:var(--e3);justify-content:space-between}
+@media (max-width:359px){.ro-sitio.opciones{width:calc(100% + 16px);max-width:none;margin-inline:-8px}}   /* siete lugares de 44 px caben en 320 */
 .ro-sitio.opciones::before{inset:auto 0 0;border:0;border-bottom:var(--hilo) solid var(--linea);border-radius:0}
 .ro-sitio.opciones>button,.ro-sitio .tira>span{flex:1 1 0;min-width:0}
 /* Lo de la prenda abierta: qué es y de quién, sus modelos y su color */
@@ -1951,6 +1981,7 @@ const W = (() => {
 
   function aviso(texto) { const a = document.getElementById('avisos'); a.textContent = ''; const s = document.createElement('span'); s.textContent = texto; a.append(s); emitir('aviso', { texto, el: s }); }
   async function copiar(texto, dicho) {
+    emitir('copia');
     let ok = false;
     try { await navigator.clipboard.writeText(texto); ok = true; }
     catch (e) { const t = document.createElement('textarea'); t.value = texto; t.style.cssText = 'position:fixed;opacity:0'; (document.querySelector('#libro[data-abierto]') || document.body).append(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); }
@@ -2011,6 +2042,117 @@ W.mov = (() => {
     }
   }
   return { D, C, reducido, dur, animar, desde, quieto, flip };
+})();
+/* ---------- Motor de sonido ----------
+   Todo se sintetiza aquí: no hay archivos. Original en proyectos/sonido/motor.js; lo copia armar.py al Cahier y a la Biblioteca.
+   golpe = algo que se toca (madera, barra, fieltro): senos que se apagan. roce = algo que se mueve (papel, tela, plumilla): ruido filtrado
+   cuyo tono y fuerza siguen la velocidad de la misma curva con que se mueve en la pantalla. granos = papel que cruje.
+   Nunca suena sin un toque previo, con la pestaña oculta ni si se apagó. */
+const MotorSonido = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const suerte = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  /* velocidad de una curva de movimiento (cubic-bezier), de 0 a 1, en 48 pasos iguales de tiempo */
+  const VEL = {};
+  const velocidad = b => VEL[b] ||= (() => { const [x1, y1, x2, y2] = b, N = 48, p = (a, c, u) => 3 * a * u * (1 - u) ** 2 + 3 * c * u * u * (1 - u) + u ** 3;
+    const en = x => { let a = 0, z = 1; for (let i = 0; i < 24; i++) { const m = (a + z) / 2; p(x1, x2, m) < x ? a = m : z = m; } return p(y1, y2, (a + z) / 2); };
+    const y = Array.from({ length: N + 1 }, (_, i) => en(i / N)), v = Array.from({ length: N }, (_, i) => Math.abs(y[i + 1] - y[i])), m = Math.max(...v); return v.map(x => x / m); })();
+  const MESAS = new WeakMap();
+  function mesa(c) { let m = MESAS.get(c); if (m) return m; const R = c.sampleRate, r = suerte(7), blanco = c.createBuffer(1, R * 2, R), rosa = c.createBuffer(1, R * 2, R), B = blanco.getChannelData(0), S = rosa.getChannelData(0); let a = 0, b = 0, d = 0;
+    for (let i = 0; i < B.length; i++) { const w = B[i] = r() * 2 - 1; a = .99765 * a + w * .099046; b = .963 * b + w * .2965164; d = .57 * d + w * 1.0526913; S[i] = (a + b + d + w * .1848) * .22; }
+    /* una sala chica: 0.45 s, sin brillo */
+    const n = Math.round(R * .45), ir = c.createBuffer(2, n, R); for (let k = 0; k < 2; k++) { const x = ir.getChannelData(k); let l = 0, e = 0; for (let i = 0; i < n; i++) { l += (r() * 2 - 1 - l) * .42; x[i] = l * Math.exp(-6.9 * i / n) * Math.min(1, i / (R * .004)); e += x[i] * x[i]; } e = Math.sqrt(e); for (let i = 0; i < n; i++) x[i] /= e; }
+    const salida = c.createGain(), eco = c.createConvolver(), pre = c.createDelay(.05); eco.normalize = false; eco.buffer = ir; pre.delayTime.value = .009; pre.connect(eco).connect(salida); salida.connect(c.destination); m = { blanco, rosa, salida, pre }; MESAS.set(c, m); return m; }
+  const db = x => 10 ** (x / 20);
+  /* lo que recibe cada receta: tres instrumentos ya conectados. x = tono al azar, para que el mismo sonido no canse */
+  function taller(c, fuerza, x = 1, semilla = 1) { const m = mesa(c), total = c.createGain(), humedo = c.createGain(), r = suerte(semilla); total.gain.value = humedo.gain.value = fuerza; total.connect(m.salida); humedo.connect(m.pre);
+    const sale = (nodo, pan = 0, sala = -22, t = 0, d = 0) => { let q = nodo; if (c.createStereoPanner) { const p = c.createStereoPanner(); if (Array.isArray(pan)) { p.pan.setValueAtTime(pan[0], t); p.pan.linearRampToValueAtTime(pan[1], t + d); } else p.pan.value = pan; q.connect(p); q = p; } q.connect(total); if (sala > -60) { const s = c.createGain(); s.gain.value = db(sala); q.connect(s).connect(humedo); } };
+    return { c, azar: r, sale: [total, humedo],   /* seco y con sala: para callarlo hay que bajar los dos */
+      golpe(t, { f, hacia, en = .06, p = [[1, 1, .1]], v = 1, a = .002, clic = 0, tono = 3200, pan, sala }) { const g = c.createGain(); f *= x;
+        for (const [q, w, tau] of p) { if (f * q > 16000) continue; const o = c.createOscillator(), e = c.createGain(); o.frequency.setValueAtTime(f * q, t); if (hacia) o.frequency.exponentialRampToValueAtTime(hacia * x * q, t + en);
+          e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v * w, t + a); e.gain.setTargetAtTime(0, t + a, tau); o.connect(e).connect(g); o.start(t); o.stop(t + a + tau * 9); }
+        if (clic) { const s = c.createBufferSource(), b = c.createBiquadFilter(), e = c.createGain(); s.buffer = m.blanco; b.type = 'bandpass'; b.frequency.value = tono * x; b.Q.value = 1.1; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v * clic, t + .0012); e.gain.setTargetAtTime(0, t + .0012, .0022); s.connect(b).connect(e).connect(g); s.start(t, r() * 1.8); s.stop(t + .03); }
+        sale(g, pan, sala); },
+      roce(t, { d, f: [bajo, alto], b = [.22, 1, .36, 1], q = .8, v = 1, tela, alto: corte, pan, sala = -26 }) { const s = c.createBufferSource(), fl = c.createBiquadFilter(), e = c.createGain(), w = velocidad(b), n = w.length;
+        s.buffer = tela ? m.rosa : m.blanco; s.loop = true; fl.type = 'bandpass'; fl.Q.value = q;
+        /* la fuerza va con la raíz de la velocidad; entra y sale en curva, sin chasquido */
+        const orilla = i => Math.sin(Math.PI / 2 * Math.min(1, i / 4, (n - 1 - i) / 9)) ** 2;
+        fl.frequency.setValueCurveAtTime(Float32Array.from(w, z => (bajo + (alto - bajo) * z ** .7) * x), t, d); e.gain.setValueCurveAtTime(Float32Array.from(w, (z, i) => v * Math.sqrt(z) * orilla(i)), t, d);
+        let u = s.connect(fl); if (corte) { const h = c.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = corte; u = u.connect(h); } u.connect(e); s.start(t, r() * 1.5); s.stop(t + d + .02); sale(e, pan, sala, t, d); },
+      granos(t, { d, n = 18, v = 1, f = 2600, pan, sala = -28 }) { const R = c.sampleRate, N = Math.round(R * (d + .02)), buf = c.createBuffer(1, N, R), x0 = buf.getChannelData(0);
+        for (let k = 0; k < n; k++) { const i0 = Math.floor(R * d * (k + r()) / n), A = Math.min(1, .16 * (1 - r()) ** (-1 / 1.3)) * Math.sin(Math.PI * (k + .5) / n) ** .5, l = R * (.0012 + r() * .0035); for (let i = 0; i < l * 5 && i0 + i < N; i++) x0[i0 + i] += (r() * 2 - 1) * A * Math.min(1, i / 12) * Math.exp(-i / l); }
+        const s = c.createBufferSource(), h = c.createBiquadFilter(), e = c.createGain(); s.buffer = buf; h.type = 'highpass'; h.frequency.value = f; e.gain.value = v; s.connect(h).connect(e); s.start(t); sale(e, pan, sala, t, d); } }; }
+
+  /* recetas: { nombre: (T, t, op) => … }; ganancia: la que deja a cada una en su nivel (la calcula armar.py) */
+  function motor({ recetas, ganancia, encendido, cual }) { let c = null, reloj = 0, vez = 0; const ultimo = {}, M = { on: encendido, bajo: 1 };
+    const puede = () => M.on && AC && !document.hidden && navigator.userActivation?.hasBeenActive !== false;
+    const duerme = ms => { clearTimeout(reloj); reloj = setTimeout(() => { if (c?.state === 'running') c.suspend().catch(() => {}); }, ms); };
+    const despierta = () => { if (!puede()) return null; try { if (c?.state === 'closed') c = null; if (!c) { c = new AC({ latencyHint: 'interactive' }); const n = c; setTimeout(() => mesa(n), 0); } if (c.state !== 'running') c.resume().catch(() => {}); duerme(12000); return c; } catch (e) { return null; } };
+    /* el instante del audio que se oirá cuando la pantalla vaya en ese milisegundo: getOutputTimestamp ya cuenta lo que tarda la bocina */
+    const cuando = ms => { const s = c.getOutputTimestamp?.(); return s?.performanceTime > 0 && s.contextTime > 0 ? s.contextTime + (ms - s.performanceTime) / 1000 : c.currentTime + (ms - performance.now()) / 1000 - (c.outputLatency || c.baseLatency || 0); };
+    const pon = (n, op, t, fuerza = 1, x = 1) => { const T = taller(c, (ganancia[n] || 1) * fuerza * (op?.v ?? 1), x, ++vez); recetas[n](T, t, op || {}); return T.sale; };
+    M.toca = (n, op = {}) => { if (!recetas[n]) return false; const ya = performance.now(), g = op.grupo || n, hueco = op.hueco ?? 45; if (ya - (ultimo[g] ?? -1e9) < hueco || !despierta()) return false; ultimo[g] = ya; M.ultimo = n; (M.lista ||= []).push(n); if (M.lista.length > 40) M.lista.shift(); M.cuenta = (M.cuenta || 0) + 1;
+      const k = op.fijo ? .5 : Math.random(), s = pon(n, op, c.currentTime + .004, M.bajo * (op.fijo ? 1 : .9 + Math.random() * .2), 1 + (k - .5) * .024);
+      if (c.state !== 'running') setTimeout(() => { if (c?.state !== 'running') s.forEach(g => g.disconnect()); }, 260);   /* un sonido que llega tarde estorba */
+      return true; };
+    /* una secuencia atada a una animación: [{ t, n, op }] en ms desde perf0. Devuelve cómo callarla */
+    M.guion = (l, perf0) => { if (!despierta()) return () => {}; const vivos = []; let fuera = false; M.marcas = []; const arranca = () => { if (fuera || c?.state !== 'running') return; const ya = c.currentTime; for (const { t, n, op } of l) { const w = cuando(perf0 + t); if (w > ya - .03) { vivos.push(...pon(n, op, Math.max(ya + .003, w))); M.marcas.push({ n, ms: perf0 + t, w: Math.max(ya + .003, w) }); } } M.guiones = (M.guiones || 0) + 1; duerme(16000); };
+      if (c.state === 'running') arranca(); else c.resume().then(() => setTimeout(arranca, 40)).catch(() => {});
+      return () => { fuera = true; if (c) vivos.splice(0).forEach(g => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0, c.currentTime, .035); }); }; };
+    /* abrir el audio y armar el ruido y la sala toma de 20 a 200 ms: se hace en un rato libre y queda en pausa hasta el primer toque */
+    M.prepara = () => { if (c || !M.on || !AC || document.hidden) return; try { c = new AC({ latencyHint: 'interactive' }); if (!navigator.userActivation?.isActive) c.suspend().catch(() => {}); const n = c; setTimeout(() => mesa(n), 250); } catch (e) { c = null; } };
+    M.rinde = async (n, op = {}, seg = 2.4, ajuste = true) => { const o = new OC(2, 48000 * seg, 48000), T = taller(o, (ajuste ? ganancia[n] || 1 : 1) * (op.v ?? 1), 1, 5); recetas[n](T, .05, op); return o.startRendering(); };
+    /* pico de lo que suena en este momento, para las pruebas */
+    M.salida = async () => { if (!c) return 0; const a = c.createAnalyser(), d = new Float32Array(a.fftSize = 8192), m = mesa(c).salida; m.connect(a); await new Promise(r => setTimeout(r, 250)); a.getFloatTimeDomainData(d); m.disconnect(a); return Math.max(...d.map(Math.abs)); };
+    M.estado = () => c?.state || 'nada'; M.reloj = () => { const s = c?.getOutputTimestamp?.(); return s && { a: s.contextTime, p: s.performanceTime }; }; M.nombres = Object.keys(recetas);
+    /* al bajar el dedo se despierta el audio: cuando llega el clic ya está listo */
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { if (c || navigator.userActivation?.hasBeenActive) despierta(); }, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && c?.state === 'running') c.suspend().catch(() => {}); });
+    /* Un sonido por acción. Si lo que se tocó no trajo el suyo (abrir, cambiar de página, acertar), suena el del control. cual(el) dice otro nombre,
+       o false para callarlo. Se espera un instante porque cerrar un diálogo o cambiar de dirección avisan justo después del clic */
+    let clic = -1; M.tocado = -1e9; const deverdad = e => { if (e.isTrusted) M.tocado = performance.now(); }; for (const e of ['pointerdown', 'keydown', 'click']) addEventListener(e, deverdad, { capture: true, passive: true });
+    M.reciente = (ms = 700) => performance.now() - M.tocado < ms;
+    addEventListener('click', e => { if (e.isTrusted) clic = M.cuenta || 0; }, true);   /* el clic que el código da por dentro (descargar) no cuenta */
+    addEventListener('click', e => { if (!e.isTrusted || clic < 0) return; const el = e.target.closest?.('button,a[href],summary,[role=button],[role=tab],[role=radio],[role=option],[role=switch],input[type=checkbox],input[type=radio]'); if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+      const otro = cual?.(el); if (otro === false) return; const n0 = clic, r = el.getAttribute('role'), on = el.checked ?? (el.getAttribute('aria-pressed') ?? el.getAttribute('aria-checked') ?? el.getAttribute('aria-selected')), si = on === true || on === 'true';
+      const n = otro || (el.type === 'checkbox' || r === 'switch' ? 'interruptor' : on != null ? 'elegir' : 'toque'); setTimeout(() => { if ((M.cuenta || 0) === n0 && cual?.(el) !== false) M.toca(n, { si, grupo: 'toque' }); }, 0); });
+    return M; }
+  return { motor, db, velocidad };
+})();
+/* ---------- Los sonidos de la Biblioteca ----------
+   Tela, papel de cubierta y madera de estante. Cada color tiene su nota por lo claro que es (los oscuros abajo, los claros arriba), así que cada
+   combinación suena distinta al abrirse. Escala yo, sin semitonos: re, mi, sol, la, si. */
+const SonidosWada = (() => {
+  const ESCALA = [220, 246.94, 293.66, 329.63, 392, 440, 493.88, 587.33, 659.26, 783.99], A3 = 220, D4 = 293.66, A4 = 440, B4 = 493.88, D5 = 587.33, A5 = 880;
+  const MADERA = [[1, 1, .024], [1.15, .55, .019], [2.777, .2, .009], [7.378, .06, .004]], KALIMBA = [[1, 1, .22], [6.267, .12, .035]], BREVE = [[1, 1, .07], [6.267, .1, .018]], CARTON = [[1, 1, .03], [1.6, .4, .018], [2.9, .15, .01]];
+  const VUELO = [.3, .3, .1, 1], CURVA = [.22, 1, .36, 1], ABRE = [.7, 0, .16, 1], LLEGA = [.16, 1, .3, 1];
+  /* de claridad (0 a 1) a nota, sin repetir dentro de una combinación */
+  const notas = L => { const ya = new Set(); return L.map(l => { let i = Math.max(0, Math.min(9, Math.round((l - .22) / .72 * 9))); while (ya.has(i) && i < 9) i++; while (ya.has(i) && i > 0) i--; ya.add(i); return ESCALA[i]; }); };
+  const acorde = (T, t, L, paso, v, p = KALIMBA) => notas(L.slice(0, 6)).forEach((f, i, l) => T.golpe(t + i * paso, { f, p, a: .004, v: v * (1 - i * .08), pan: l.length > 1 ? -.28 + .56 * i / (l.length - 1) : 0, sala: -14 }));
+  const recetas = {
+    toque: (T, t) => T.golpe(t, { f: 480, p: MADERA, clic: .35, tono: 2600, sala: -30 }),
+    elegir: (T, t) => T.golpe(t, { f: 620, p: MADERA, clic: .3, tono: 3400, sala: -26 }),
+    interruptor: (T, t, { si }) => { const [a, b] = si ? [470, 640] : [640, 470]; T.golpe(t, { f: a, p: MADERA, v: .7, clic: .25 }); T.golpe(t + .06, { f: b, p: MADERA, clic: .2 }); },
+    luz: (T, t, { si }) => (si ? [A4, D4] : [D4, A4]).forEach((f, i) => T.golpe(t + i * .11, { f, p: KALIMBA, a: .005, v: .8 - i * .15, sala: -12 })),
+    /* el libro: las hojas salen una tras otra y cada color dice su nota */
+    abrir: (T, t, { L = [.8, .5, .3] }) => { T.golpe(t, { f: 168, p: CARTON, v: .7, clic: .12, tono: 900 }); L.slice(0, 5).forEach((_, i) => T.roce(t + i * .04, { d: .34, f: [380, 2100], b: VUELO, v: .5 / Math.sqrt(L.length), alto: 260, pan: [-.3 + i * .15, .3] })); T.granos(t + .02, { d: .16, n: 10, v: .3, f: 2200 }); acorde(T, t + .11, L, .06, .55); },
+    cerrar: (T, t) => { T.roce(t, { d: .24, f: [300, 1500], b: VUELO, v: .6, alto: 220, pan: [.2, -.1] }); T.golpe(t + .19, { f: 142, p: CARTON, v: 1, clic: .16, tono: 700, sala: -18 }); },
+    pasar: (T, t, { s = 1, L = [.6] }) => { T.roce(t, { d: .22, f: [700, 3000], b: CURVA, v: .7, alto: 500, pan: [.35 * s, -.25 * s] }); T.granos(t, { d: .1, n: 8, v: .4 }); T.golpe(t + .06, { f: notas(L)[0], p: BREVE, a: .004, v: .5, sala: -16 }); },
+    hoja: (T, t, { s = 1 }) => { T.granos(t + .005, { d: .17, n: 15, v: .8, f: 2300, pan: .15 * s }); T.roce(t, { d: .26, f: [600, 3200], b: CURVA, v: .8, alto: 450, pan: [.3 * s, -.2 * s] }); },
+    azar: (T, t, { L = [.7, .4] }) => { let u = 0; for (let i = 0; i < 6; i++) { T.golpe(t + u, { f: 430 + (i * 137 % 5) * 48, p: MADERA, v: .35 + i * .07, clic: .25, pan: -.3 + i * .12 }); u += .028 + i * .011; } acorde(T, t + u + .05, L, .05, .6); },
+    tela: (T, t) => T.roce(t, { d: .28, f: [320, 1500], b: CURVA, v: 1, tela: 1, alto: 160 }),
+    soltar: (T, t) => { T.golpe(t, { f: 118, p: [[1, 1, .045], [1.7, .4, .025], [2.9, .15, .012]], clic: .18, tono: 600, sala: -18 }); T.roce(t, { d: .09, f: [300, 900], v: .25, tela: 1 }); },
+    alzar: (T, t) => T.roce(t, { d: .14, f: [350, 1300], b: [.4, 0, .6, 1], v: 1, tela: 1, alto: 200 }),
+    listo: (T, t) => { T.golpe(t, { f: A4, p: BREVE, v: .8 }); T.golpe(t + .09, { f: D5, p: KALIMBA, sala: -15 }); },
+    nohay: (T, t) => { T.golpe(t, { f: 196, p: CARTON, clic: .1, tono: 800 }); T.golpe(t + .13, { f: 165, p: CARTON, v: .85 }); },
+    ventana: (T, t, { sale }) => sale ? (T.roce(t, { d: .16, f: [300, 1300], b: [.4, 0, 1, 1], v: .8, tela: 1 }), T.golpe(t + .07, { f: A3, p: BREVE, v: .3 })) : (T.roce(t, { d: .28, f: [350, 1900], b: CURVA, v: .8, tela: 1 }), T.golpe(t + .08, { f: D4, p: BREVE, v: .4, sala: -16 })),
+    /* la intro: cada color llega como una tela con su nota, uno se abre y llena la pantalla, y al final asientan los de hoy */
+    cae: (T, t, { L = .6, x = 0, d = .78 }) => { T.roce(t, { d, f: [260, 1700], b: LLEGA, v: .8, tela: 1, alto: 160, pan: [x, x * .3] }); T.golpe(t + .07, { f: notas([L])[0], p: KALIMBA, a: .006, v: .34, pan: x * .5, sala: -11 }); },
+    abre: (T, t, { d = .9 }) => T.roce(t, { d, f: [170, 1250], b: ABRE, v: 1, tela: 1, alto: 90, sala: -18 }),
+    queda: (T, t, { L = [.8, .5, .3] }) => { T.golpe(t, { f: 146.83, p: [[1, 1, .3], [2, .25, .16]], a: .012, v: .5, sala: -12 }); acorde(T, t + .02, L, .075, .55); }
+  };
+  const nivel = { toque: -35, elegir: -32, interruptor: -31, luz: -29, abrir: -26, cerrar: -29, pasar: -30, hoja: -31, azar: -27, tela: -34, soltar: -28, alzar: -36, listo: -27, nohay: -28, ventana: -31, cae: -30, abre: -31, queda: -25 };
+  const ganancia = /*GANANCIA*/{toque:0.06858,elegir:0.09395,interruptor:0.09005,luz:0.08481,abrir:0.1041,cerrar:0.1443,pasar:0.1514,hoja:0.1569,azar:0.113,tela:0.1879,soltar:0.1278,alzar:0.1083,listo:0.06251,nohay:0.154,ventana:0.1896,cae:0.1655,abre:0.1817,queda:0.1184}/*FIN*/;
+  return { recetas, nivel, ganancia };
 })();
 /* ---------- Piezas comunes ---------- */
 W.ui = (() => {
@@ -2122,16 +2264,16 @@ W.marco = (() => {
       <nav class="mc-nav" aria-label="Principal">
         <button type="button" class="boton boton-solo mc-sale" data-mc="buscar" aria-label="Buscar" title="Buscar">${ICO.search}</button>
         <a class="boton boton-solo mc-sale" href="#acerca" aria-label="Acerca" title="Acerca">${ICO.info}</a>
-        ${btnAzar}${btnTema}
+        ${W.sonido.boton}${btnAzar}${btnTema}
       </nav>`;
-    $('.es-barra').innerHTML = `<button type="button" class="boton boton-solo mc-volver mc-entra" data-mc="cerrar" aria-label="Volver al estante" title="Volver al estante (Esc)">${ICO.left}<span>Estante</span></button>
+    $('.es-barra').innerHTML = `<button type="button" class="boton boton-solo mc-volver mc-entra" data-mc="cerrar" aria-label="Volver al estante" title="Volver al estante (Esc)">${ICO.left}<span>Estante</span></button>${W.sonido.boton}
       <div class="mc-numero mc-entra">
         <button type="button" class="boton boton-solo mc-paso mc-ant" data-mc="ant" aria-label="Combinación anterior" title="Anterior (←)">${ICO_ANT}</button>
         <h2 id="mc-titulo"><span class="mc-cifra cifra" aria-hidden="true"></span><span class="sr mc-dicho"></span></h2>
         <button type="button" class="boton boton-solo mc-paso mc-sig" data-mc="sig" aria-label="Combinación siguiente" title="Siguiente (→)">${ICO_SIG}</button>
         <p class="mc-pie eti"><span class="mc-tomo" aria-hidden="true"></span><span class="mc-lugar"></span></p></div>
       <div class="mc-hueco mc-entra"></div>
-      <div class="mc-nav">${btnAzar}${btnTema}</div>
+      <div class="mc-nav">${W.sonido.boton}${btnAzar}${btnTema}</div>
       <p class="sr" id="mc-anuncio" role="status"></p>`;
     const pie = $('.es-pie'); pie.setAttribute('aria-label', 'Páginas de la combinación');
     const libro = $('#libro'); libro.removeAttribute('aria-label'); libro.setAttribute('aria-labelledby', 'mc-titulo');
@@ -2207,6 +2349,48 @@ W.marco = (() => {
   });
   return { oscuro, alternarTema, porTecla };
 })();
+/* ---------- Sonido ----------
+   El motor está en 11b y las recetas en 11c (se calibran en proyectos/sonido). Aquí se decide qué suena con qué. Cada color tiene su nota por lo claro
+   que es: al abrir una combinación se oyen los suyos. Nada suena al pasar el ratón, al escribir ni sin un toque previo. Se apaga desde la barra o en Acerca.
+   Público: W.sonido = { motor, encendido(), poner(si), boton, seccion(tema) } */
+ICO.sonido = ICO.luna.replace(/<path.*(?=<\/svg>)/, '<path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.500 -4.500a.8 .8 0 0 1 1.500 .5v14a.8 .8 0 0 1 -1.500 .5l-3.500 -4.500"/><path class="so-onda" d="M15 8a5 5 0 0 1 0 8M17.700 5a9 9 0 0 1 0 14"/><path class="so-tacha" d="M16 10l4 4m0 -4l-4 4"/>');
+W.sonido = (() => {
+  const CLAVE = 'wada-sonido', E = W.estado, luces = k => W.combo(k).ids.map(i => COLORS[i].L);
+  let copiaEn = -1e9; W.on('copia', () => { copiaEn = performance.now(); });
+  const S = MotorSonido.motor({ ...SonidosWada, encendido: W.leer(CLAVE) !== 'no',
+    // Volver, el tema, copiar y el sonido avisan solos, un instante después. En Tela, lo que se elige suena a tela
+    cual: el => performance.now() - copiaEn < 80 || el.closest('[data-mc=cerrar],[data-mc=tema],[data-so],[data-oir],.ac-intro') ? false : el.closest('.pagina[data-pagina=papel]') && el.matches('[role=radio],[aria-pressed],[role=option]') ? 'tela' : '' });
+  let deAzar = false;
+  const envuelve = (o, f) => { const antes = o.azar; o.azar = (...a) => { deAzar = true; try { return antes(...a); } finally { deAzar = false; f?.(); } }; };
+  envuelve(W); addEventListener('DOMContentLoaded', () => envuelve(W.portada, () => S.toca('azar', { L: luces(W.portada.actual()) })), { once: true });
+  W.on('cambio', ({ antes, cambia, op }) => {
+    if (!S.reciente(1200)) return;
+    if (cambia.k) { if (E.k === null) S.toca('cerrar'); else if (antes.k === null) S.toca('abrir', { L: luces(E.k) }); else if (deAzar) S.toca('azar', { L: luces(E.k) }); else S.toca('pasar', { s: op.sentido || (E.k < antes.k ? -1 : 1), L: luces(E.k), hueco: 90 }); }
+    else if (cambia.pagina) S.toca('hoja', { s: W.PAGINAS.indexOf(E.pagina) < W.PAGINAS.indexOf(antes.pagina) ? -1 : 1 });
+  });
+  W.on('tema', ({ oscuro }) => S.reciente() && S.toca('luz', { si: oscuro }));
+  W.on('aviso', ({ texto }) => S.reciente(4000) && S.toca(/^No se /.test(texto) ? 'nohay' : 'listo'));
+  W.on('ventana', ({ abre }) => S.toca('ventana', { sale: !abre }));
+  W.on('mueble', ({ alza }) => alza ? S.toca('alzar') : setTimeout(() => S.toca('soltar'), W.mov.dur('entrar') * .45));   // cae cuando el mueble llega al piso
+  let calla = null, muestra = null; W.on('intro', d => { calla?.(); calla = d.ya == null ? null : S.guion(d.son, d.ya); });
+
+  // ----- encender y apagar: en la barra y en Acerca -----
+  const pinta = () => document.querySelectorAll('[data-so]').forEach(b => { const t = S.on ? 'Apagar el sonido' : 'Encender el sonido'; b.toggleAttribute('data-mudo', !S.on); b.setAttribute('aria-label', t); if (b.dataset.so === 'texto') b.textContent = t; else b.title = t; document.querySelector('.so-muestras').hidden = !S.on; });
+  const poner = si => { S.on = si; W.guardar(CLAVE, si ? 'si' : 'no'); if (!si) { calla?.(); muestra?.(); } pinta(); if (si) S.toca('listo'); };
+  const MUESTRAS = [['toque', 'Botón'], ['elegir', 'Elegir'], ['abrir', 'Abrir una combinación'], ['pasar', 'Pasar a otra'], ['cerrar', 'Volver al estante'], ['hoja', 'Cambiar de página'], ['azar', 'Al azar'], ['tela', 'Tela'], ['soltar', 'Soltar un mueble'], ['luz', 'Claro y oscuro'], ['listo', 'Copiado'], ['nohay', 'No se pudo']];
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('[data-so]')) return poner(!S.on); const n = e.target.closest?.('[data-oir]')?.dataset.oir; if (!n) return;
+    muestra?.(); muestra = null; S.toca(n, { fijo: true, hueco: 0, si: true, L: luces(W.portada.actual()) });
+  });
+  addEventListener('DOMContentLoaded', pinta, { once: true });
+  setTimeout(() => W.intro.espera().then(() => window.requestIdleCallback ? requestIdleCallback(S.prepara, { timeout: 4000 }) : S.prepara()), 1500);
+  return { motor: S, encendido: () => S.on, poner,
+    boton: `<button type="button" class="boton boton-solo mc-sonido mc-fijo" data-so="barra" aria-label="Sonido">${ICO.sonido}</button>`,
+    seccion: tema => tema('sonido', 'Sonido', `
+          <p>Cada color tiene una nota: los oscuros suenan graves y los claros, agudos. Al abrir una combinación se oyen los suyos.</p>
+          <button type="button" class="boton so-llave" data-so="texto"></button>
+          <details class="so-muestras"><summary class="boton">Oír cada sonido${ICO.left.replace(/<path.*(?=<\/svg>)/, '<path d="M6 9l6 6l6 -6"/>')}</summary><div role="group" aria-label="Oír cada sonido">${MUESTRAS.map(([n, t]) => `<button type="button" class="boton" data-oir="${n}">${t}</button>`).join('')}</div></details>`, ' ac-sonido') };
+})();
 /* ---------- La introducción: la cubierta y un pliego ----------
    1. La cubierta: una combinación en campos de color planos y el título, que cambia de color justo en la orilla de cada campo. Abajo, la
       faja (como el obi de un libro japonés): qué es esto, «Buscar un color» y la combinación que se está viendo.
@@ -2214,7 +2398,7 @@ W.marco = (() => {
    Cambia cada día (W.delDia). «Al azar» (el dado de la barra) la pinta con otra combinación y no abre el libro.
    La cubierta no pide nada a la red: sale completa, con su letra, en el primer cuadro. Las imágenes llegan después y sin estorbar a nada que
    se mueva; mientras, está su dibujo plano.
-   #estante[data-portada] está puesto mientras los campos quedan detrás de la barra. Expone W.portada = { rectDe(k), azar(), actual() }. */
+   #estante[data-portada] está puesto mientras los campos quedan detrás de la barra. Expone W.portada = { rectDe(k), azar(), actual(), intro() }. La intro que la abre está en 29b-intro.js. */
 W.portada = (() => {
   const $ = s => caja.querySelector(s), E = W.estado, estante = document.getElementById('estante'), caja = document.getElementById('portada');
   const TITULO = { ancha: ['Colores que', 'van juntos'], alta: ['Colores', 'que van', 'juntos'] };
@@ -2250,18 +2434,18 @@ W.portada = (() => {
   /* ----- Pintar -----
      Cada campo mide lo que la cubierta, con el título entero en su lugar, y se ve por una ventana (clip-path). Al cambiar de combinación el
      campo es el mismo: pasa de un color a otro y su ventana se corre, sin que la letra se mueva. Son transiciones de CSS: otro toque a la
-     mitad sigue desde donde va. modo: 'ya' (sin recorrido), 'nace' (la primera vez) o 'azar' */
+     mitad sigue desde donde va. modo: 'ya' (sin recorrido) o 'azar' */
   let puestos = [], orden = [], cs = [], vez = 0;
   function pintar(modo) {
     const M = medidas(), n = W.combo(k).n, t = ++vez, quieto = modo === 'ya' || W.mov.reducido(); orden = reparto(W.combo(k).ids); cs = campos(n, M);
     const ventana = (c, cerrada) => { const x2 = c.x + c.w, y2 = c.y + c.h, [a, b, d, i] = !cerrada ? [c.y, M.A - x2, M.H - y2, c.x] : { arriba: [c.y, M.A - x2, M.H - c.y, c.x], abajo: [y2, M.A - x2, M.H - y2, c.x], derecha: [c.y, M.A - x2, M.H - y2, x2], izquierda: [c.y, M.A - c.x, M.H - y2, c.x] }[c.sale]; return `inset(${a}px ${b}px ${d}px ${i}px)`; };
     const pone = (el, c, i, cerrada) => { el.style.cssText = `clip-path:${ventana(c, cerrada)};background-color:${COLORS[orden[i]].hex};color:${letra(orden[i], orden[i ? 0 : 1], orden)};font-size:${M.f}px;--i:${i}`; el._c = c; };
-    arte.toggleAttribute('data-nace', modo === 'nace'); arte.toggleAttribute('data-ya', quieto);
+    arte.toggleAttribute('data-ya', quieto);
     cs.forEach((c, i) => { if (puestos[i]) return; const el = puestos[i] = document.createElement('div'); el.className = 'po-campo'; pone(el, c, i, !quieto && i > 0); arte.append(el); });
     if (!quieto) arte.getBoundingClientRect();
     puestos.forEach((el, i) => {
       if (i >= n) { el.style.clipPath = ventana(el._c, true); el.setAttribute('data-sale', ''); return; } el.removeAttribute('data-sale'); pone(el, cs[i], i);
-      const html = (i ? '' : `<b style="color:${W.sobre(COLORS[orden[0]].hex)}">${NOMBRE}</b>`) + (cs[i].tapa ? '' : M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j]}px">${x}</span>`).join('')); if (el._h !== html) el.innerHTML = el._h = html;
+      const html = (cs[i].tapa ? '' : M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j]}px">${x}</span>`).join('')); if (el._h !== html) el.innerHTML = el._h = html;
     });
     movido = performance.now() + (quieto ? 0 : 1000);
     const barrer = () => { if (t === vez) puestos.splice(n).forEach(e => e.remove()); }; if (quieto) { barrer(); arte.getBoundingClientRect(); arte.removeAttribute('data-ya'); } else W.mov.quieto(puestos).then(barrer);
@@ -2270,7 +2454,7 @@ W.portada = (() => {
   /* ----- Los usos: la imagen de verdad llega encima del dibujo plano de la misma escena ----- */
   const USOS = [['papel', 'En una tela', 'Catorce motivos tejidos'], ['cuarto', 'En un cuarto', 'Una sala que armas y una cocina, de día y de noche'], ['ropa', 'En ropa', '98 prendas que cambian de color una por una']];
   const hechas = {}; let turno = 0, cerca = false, movido = 0;   // movido: hasta cuándo se mueve algo; pintar una imagen espera a que no
-  const calma = async () => { for (let f; (f = movido - performance.now()) > 0;) await new Promise(si => setTimeout(si, f + 20)); };
+  const calma = async () => { await W.intro.espera(); for (let f; (f = movido - performance.now()) > 0;) await new Promise(si => setTimeout(si, f + 20)); };
   const marco = u => $(`[data-uso=${u}] .po-cuadro`), hora = () => W.marco.oscuro() ? 'noche' : 'dia', delCuarto = () => ({ juego: P[1], material: P[4], hora: hora(), vertical: false });
   function dibujos() {   // lo que se ve mientras tanto, y sin red. La tela y el cuarto de antes se quedan hasta que llegan los nuevos
     const l = W.combo(k).ids.map(i => COLORS[i].hex); turno++;
@@ -2302,6 +2486,7 @@ W.portada = (() => {
     for (const b of caja.querySelectorAll('.po-uso')) b.querySelector('.sr').textContent = `: abrir la combinación ${c.num}`;
   }
   function azar() {
+    W.intro.corta();
     if (scrollY > innerHeight / 2) scrollTo({ top: 0, behavior: W.mov.reducido() ? 'instant' : 'smooth' });
     k = W.alAzar(k); decir(); dicho.textContent = `Combinación ${W.nombreK(k)}`; pintar('azar'); dibujos(); if (scrollY < 9) { cerca = false; mirar(); } alVer();
   }
@@ -2333,6 +2518,9 @@ W.portada = (() => {
   // La tela y la foto, que asoman al pie, se piden cuando la página ya descansó; la ropa, que pesa más, al bajar
   const ojo = new IntersectionObserver(es => { if (!cerca && es.some(e => e.isIntersecting && (scrollY > 8 || e.intersectionRatio > .3))) { cerca = true; alVer(); } }, { threshold: [0, .1, .2, .3, .5] });
 
+  // La combinación que se ve es la que cierra la intro
+  const intro = () => W.intro.abre({ medidas, campos, letra, orden, k });
+
   estante.setAttribute('data-portada', '');
   W.on('volando', ({ si, de }) => { if (de !== 'portada') return; caja.toggleAttribute('data-vuela', si); if (!si && E.k === null && scrollY < limite) arte.querySelectorAll('span').forEach(l => W.mov.animar(l, [{ opacity: 0 }, { opacity: 1 }], { curva: 'sitio' })); });   // las hojas aterrizan lisas y la letra vuelve a salir
   W.on('tema', () => { if (listo) { pintar('ya'); dibujos(); alVer(); } });
@@ -2348,7 +2536,7 @@ W.portada = (() => {
       <div class="po-usos">${USOS.map(([u, t, n]) => `<button type="button" class="po-uso" data-uso="${u}"><span class="po-cuadro" aria-hidden="true"><svg viewBox="0 0 64 48" preserveAspectRatio="xMidYMid slice"></svg></span><span class="po-pie"><span class="tx-sub">${t}<span class="sr"></span></span> <span class="tx-nota">${n}</span></span></button>`).join('')}</div>
       <p class="sr" role="status"></p>`;
     arte = $('.po-arte'); ficha = $('.po-ficha'); dicho = caja.querySelector(':scope>[role=status]'); decir(); listo = true;
-    vistoW = arte.clientWidth; vistoH = arte.clientHeight; pintar(/^#c\d/.test(location.hash) || document.hidden ? 'ya' : 'nace'); medir();
+    vistoW = arte.clientWidth; vistoH = arte.clientHeight; pintar('ya'); medir(); if (W.intro.toca()) intro();
     arte.addEventListener('click', () => { if (E.k === null) abrir(deCubierta); }); ficha.addEventListener('click', () => abrir(deCubierta, {}, ficha));
     $('.po-buscar').addEventListener('click', () => W.buscar.enfocar()); $('.po-usos').addEventListener('click', e => { const b = e.target.closest('.po-uso'); if (b) abrirUso(b.dataset.uso); });
     for (const e of ['pointerover', 'focusin', 'touchstart']) $('[data-uso=cuarto]').addEventListener(e, () => { W.cuarto3d.retrato(null, delCuarto()).catch(() => {}); }, { passive: true });   // al acercarse se adelanta el cuarto: medio MB
@@ -2356,7 +2544,130 @@ W.portada = (() => {
     setTimeout(dibujos); if (document.readyState === 'complete') sigue(); else addEventListener('load', sigue);
     addEventListener('scroll', () => { movido = Math.max(movido, performance.now() + 250); alBajar(); }, { passive: true }); new ResizeObserver(medir).observe(arte);
   });
-  return { rectDe, azar, actual: () => k };
+  return { rectDe, azar, intro, actual: () => k };
+})();
+/* ---------- La intro ----------
+   El título se queda quieto y los colores pasan por debajo. En cada combinación hay un color que se abre hasta llenar la pantalla y trae a otros
+   con los que también va; el último es la base de la combinación de hoy, y con él sube la faja y queda la página.
+   Todo son animaciones de transform y opacity, que corren en la gráfica: nada se pinta en cada cuadro. Cada color es una ventana del tamaño de la
+   pantalla que se recorre, y su contenido se recorre al revés lo mismo: así la letra no se mueve y cambia de color justo en la orilla.
+   Sale sola en cada apertura; ninguna con movimiento reducido. Un toque, una tecla o la rueda la terminan.
+   Expone W.intro = { toca(), abre(op), corta(), acaba(), espera(), viva, ms, fija(ms) }. */
+W.intro = (() => {
+  const ABRE = 'cubic-bezier(.7,0,.16,1)', LLEGA = 'cubic-bezier(.16,1,.3,1)', caja = () => document.getElementById('portada'), raiz = document.documentElement;
+  const T = { paso: 960, primero: 1080, abre: 900, llega: 780, desfase: 90, letra: 760 };   // ms
+  let viva = null;
+
+  // Sale sola cada vez que se abre la página por el principio. No sale con un enlace a una combinación, a media página ni con movimiento reducido
+  const toca = () => !W.mov.reducido() && scrollY <= 8 && !/^#./.test(location.hash);
+
+  /* La cadena, de atrás para adelante: cada combinación lleva el color que abre la siguiente. Se prefieren las de tonos medios, como los de Wada,
+     con una base distinta de las que ya salieron y una letra que se lea. Siempre la misma para la misma combinación, y otra para cada día.
+     Si el color de la base no está en ninguna otra (hay varios), sirve una que comparta otro color con la que sigue: suelta */
+  function cadena(final, largo) {
+    const l = [final], bases = [final.ids[0]], usadas = new Set([final.k]), lejos = (a, b) => dLab(COLORS[a].lab, COLORS[b].lab), lee = (a, b) => wcag(COLORS[a].hex, COLORS[b].hex);
+    const busca = (c, n) => {
+      let m = null;
+      for (const q of COLORS[c].combos) {
+        const o = W.combo(q).ids; if (usadas.has(q) || !n.includes(o.length)) continue;
+        const pares = o.flatMap((x, j) => o.slice(j + 1).map(y => lejos(x, y))), viva = o.reduce((t, x) => t + COLORS[x].C, 0) / o.length, suerte = (q * 37 + final.k * 101) % 97 / 97 * .2;
+        for (const b of o) { if (b === c) continue;
+          const v = suerte + Math.min(.3, ...bases.map(x => lejos(x, b))) * 1.4 + Math.min(.14, ...pares) * 1.6 - Math.max(0, viva - .11) * 5 + Math.min(4.5, Math.max(...o.map(x => lee(b, x)))) * .06 + (COLORS[b].combos.length > 3 ? .1 : 0) - (COLORS[b].C < .02 ? .12 : 0);
+          if (!m || v > m.v) m = { v, k: q, ids: [b, ...o.filter(x => x !== b && x !== c), c] }; }
+      }
+      return m;
+    };
+    for (let i = 0; i < largo; i++) {
+      const [c, ...resto] = l[0].ids, n = i === largo - 1 && largo > 1 ? [2, 3] : [3, 4]; let m = busca(c, n) || busca(c, [2, 3, 4]);
+      if (!m) for (const x of resto) if ((m = busca(x, [2, 3, 4]))) { m.suelta = true; break; }
+      if (!m) break; l.unshift(m); usadas.add(m.k); bases.push(m.ids[0]);
+    }
+    return l;
+  }
+
+  const div = (clase, padre) => { const e = document.createElement('div'); e.className = clase; padre.append(e); return e; };
+  function arma(v) {
+    const { medidas, campos, letra, orden, k } = v.op, M = medidas(), A = M.A, H = v.e.offsetHeight, an = [];
+    const son = [], luz = id => COLORS[id].L;   // lo que suena: [{ t, n, op }], leído por 48-sonido.js
+    const l = cadena({ k, ids: orden }, 3), t0s = l.map((_, i) => !i ? 0 : T.primero + (i - 1) * T.paso), fin = l.length - 1, t0 = t0s[fin], capa = v.capa;
+    const a = (el, c, delay, duration, easing, fill = 'both') => { if (el) an.push(el.animate(c, { delay, duration, easing, fill })); };
+    const tr = (x, y) => ({ transform: `translate3d(${x}px,${y}px,0)` });
+    // Una ventana que pasa por varios lugares: [desde cuándo, cuánto tarda, x, y, curva]. El contenido se recorre lo mismo al revés
+    function ventana(id, tinta, x0, y0, pasos, abre) {
+      const s = div('in-v', capa), c = div('in-c', s); c.style.cssText = `background-color:${COLORS[id].hex};color:${tinta};font-size:${M.f}px`;
+      c.innerHTML = M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j]}px">${abre ? x.split(' ').map(p => `<i>${p}</i>`).join(' ') : x}</span>`).join('');
+      let x = x0, y = y0; s.style.transform = tr(x, y).transform; c.style.transform = tr(-x, -y).transform;
+      pasos.forEach(([t, d, x2, y2, cv], i) => { a(s, [tr(x, y), tr(x2, y2)], t, d, cv, i ? 'forwards' : 'both'); a(c, [tr(-x, -y), tr(-x2, -y2)], t, d, cv, i ? 'forwards' : 'both'); x = x2; y = y2; });
+      return c;
+    }
+    const tinta = (ids, i) => letra(ids[i], ids[i ? 0 : 1], ids);
+    v.e.style.backgroundColor = COLORS[l[0].ids[0]].hex;
+    const base = ventana(l[0].ids[0], tinta(l[0].ids, 0), 0, 0, [], true), suben = [base]; let ultima = base;
+    l.forEach((s, i) => {
+      const t = t0s[i] + (i ? 200 : 300), q = i === fin, n = s.ids.length, cs = campos(q ? n : Math.max(n, 4), M);
+      if (q && !i) return;
+      // El color que abre la siguiente va siempre en una esquina distinta: arriba, abajo a la derecha, abajo a la izquierda
+      const cual = q ? null : i % 3, sitios = q ? null : s.suelta ? [0, 1, 2].slice(0, n - 1) : [0, 1, 2].filter(x => x !== cual).slice(0, n - 2).concat(cual);
+      s.ids.slice(1).forEach((id, j) => {
+        const c = q ? cs[j + 1] : cs[sitios[j] + 1], d = t + j * Math.min(T.desfase, 240 / n), sigue = !q && !s.suelta && j === n - 2, x2 = c.x + c.w, bajo = c.y + c.h >= M.H, sig = l[i + 1];
+        let ti = sigue ? tinta(sig.ids, 0) : tinta(s.ids, j + 1);
+        if (!q && !sigue && c.sale === 'izquierda') ti = COLORS[s.ids[0]].hex;   // ahí solo cae la cola de la «j»: del color de la base, no blanca
+        if (c.tapa) {   // las franjas de las combinaciones de cinco o más
+          const r = div('in-r', capa), f = div('in-c', r), h = (bajo ? H : c.y + c.h) - c.y; r.style.cssText = `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${h}px`; f.style.backgroundColor = COLORS[id].hex; a(f, [tr(0, h), tr(0, 0)], d, T.llega, LLEGA); return;
+        }
+        /* El de arriba baja por detrás del de abajo, sin orilla que asome entre los dos. Si es el que se va a abrir, va encima: entra de lado, ya a su altura */
+        const detras = c.sale === 'arriba' && !sigue, x = x2 >= A ? c.x : -(A - x2), y = bajo ? c.y : detras ? 0 : -(H - c.y - c.h), de = detras ? [x, -H] : c.sale === 'izquierda' ? [-A, y] : [A, y];
+        son.push({ t: d, n: 'cae', op: { L: luz(id), x: c.sale === 'izquierda' ? -.4 : c.sale === 'arriba' ? 0 : .4, d: T.llega / 1000 } });
+        const pasos = [[d, T.llega, x, y, LLEGA]]; if (sigue) pasos.push([t0s[i + 1], T.abre, 0, 0, ABRE]);
+        const el = ventana(id, ti, ...de, pasos, !i); if (!i) suben.push(el); if (sigue) ultima = el;
+      });
+      if (s.suelta) ultima = ventana(l[i + 1].ids[0], tinta(l[i + 1].ids, 0), -A, cs[3].y, [[t0s[i + 1], T.abre, 0, 0, ABRE]]);   // entra desde fuera
+    });
+    // El título entra palabra por palabra, igual en todos los colores que ya están
+    for (const c of suben) c.querySelectorAll('i').forEach((p, i) => { a(p, [{ transform: 'translate3d(0,.32em,0)' }, { transform: 'translate3d(0,0,0)' }], 60 + i * 90, T.letra, LLEGA); a(p, [{ opacity: 0 }, { opacity: 1 }], 60 + i * 90, 340, 'ease-out'); });
+    // La barra y la faja llegan con el último color, y todo asienta junto
+    const f = caja().querySelector('.po-faja'), sube = Math.max(0, H - f.offsetTop) + 8; for (const x of [f, caja().querySelector('.po-usos')]) a(x, [tr(0, sube), tr(0, 0)], t0 + 120, T.abre - 40, ABRE, 'backwards');
+    a(document.querySelector('#marco .mc-nav'), [{ opacity: 0 }, { opacity: 1 }], t0 + 600, 340, 'ease-out', 'backwards');
+    t0s.slice(1).forEach(t => son.push({ t, n: 'abre', op: { d: T.abre / 1000 } })); son.push({ t: t0 + T.abre * .62, n: 'queda', op: { L: orden.map(luz) } });
+    return { an, t0, son, dur: Math.max(...an.map(x => x.effect.getComputedTiming().endTime)), cadena: l };
+  }
+
+  const letras = () => Promise.race([new Promise(r => setTimeout(r, 900)), (async () => { try {
+    if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+    await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.sheet || new Promise(r => { l.addEventListener('load', r); l.addEventListener('error', r); })));
+    await document.fonts.load('400 90px "Shippori Mincho"', 'Colores que van juntos');
+  } catch (e) { /* sin red: con la letra de respaldo */ } })()]);
+
+  const va = v => Math.max(0, ...v.x.an.map(x => x.currentTime || 0));   // el reloj de una animación terminada se detiene: manda la que más lleva
+  function quitar(v) { if (viva === v) viva = null; if (v.anda && va(v) < v.x.dur - 60) W.emitir('intro', {}); clearTimeout(v.reloj); raiz.classList.remove('en-intro', 'in-tapa'); v.no.forEach(f => f()); v.e.remove(); v.x?.an.forEach(x => x.cancel()); v.listo(); }
+  function acaba(v) {   // en unos 240 ms, y sin mover nada entre que se baja y se suelta el dedo
+    if (viva !== v || v.prisa) return; if (!v.x) return quitar(v); v.prisa = true; raiz.classList.remove('in-tapa');
+    const t = v.anda ? va(v) : 0; if (t >= v.x.t0) { W.emitir('intro', {}); const f = Math.max(1, (v.x.dur - t) / 240); v.x.an.forEach(x => x.updatePlaybackRate(f)); return; }
+    const e = v.e; v.e = document.createElement('i'); quitar(v); e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'both' }).finished.finally(() => e.remove());
+  }
+  function abre(op) {
+    if (viva) quitar(viva); const v = viva = { op, no: [], e: div('in-esc', caja().querySelector('.po-cubierta')) }; v.capa = div('in-capa', v.e); v.fin = new Promise(r => { v.listo = r; });
+    v.e.setAttribute('aria-hidden', 'true'); v.e.dataset.letraLibre = ''; const l = cadena({ k: op.k, ids: op.orden }, 3); v.e.style.backgroundColor = COLORS[l[0].ids[0]].hex; raiz.classList.add('en-intro', 'in-tapa');
+    for (const ev of ['pointerup', 'keydown', 'wheel', 'touchmove']) { const f = () => ev === 'pointerup' ? setTimeout(acaba, 50, v) : acaba(v); addEventListener(ev, f, { passive: true, capture: true }); v.no.push(() => removeEventListener(ev, f, true)); }
+    const w = innerWidth, alto = innerHeight, gira = () => { if (innerWidth !== w || Math.abs(innerHeight - alto) > 120) quitar(v); }; addEventListener('resize', gira); v.no.push(() => removeEventListener('resize', gira));
+    const baja = () => { if (scrollY > alto / 2) quitar(v); }; addEventListener('scroll', baja, { passive: true }); v.no.push(() => removeEventListener('scroll', baja));   // al recargar a media página, el navegador vuelve a su lugar: ahí no hay intro
+    letras().then(() => {
+      if (viva !== v) return; v.x = arma(v);
+      /* En frío los primeros cuadros de la gráfica son lentos: se ensayan unos instantes casi transparentes, sobre el primer color, y todo arranca
+         junto cuando los cuadros van parejos, o a los 450 ms */
+      const en = t => v.x.an.forEach(x => { x.currentTime = t; }), ENSAYO = [900, 1500, 2450, 3400, 3700]; let q = 0, u = 0, n = 0; const t1 = performance.now();
+      v.x.an.forEach(x => x.pause()); v.capa.style.opacity = '.01'; en(ENSAYO[0]);
+      const corre = t => {
+        if (viva !== v || v.fija) return; if (++q <= ENSAYO.length) { en(q < ENSAYO.length ? ENSAYO[q] : 0); u = t; return requestAnimationFrame(corre); }
+        n = u && t - u < 21 ? n + 1 : 0; u = t; if (n < 3 && performance.now() - t1 < 450) return requestAnimationFrame(corre);
+        v.capa.style.opacity = ''; const ya = document.timeline.currentTime; v.anda = true; v.x.an.forEach(x => { x.startTime = ya; }); W.emitir('intro', { ya, son: v.x.son }); v.reloj = setTimeout(() => raiz.classList.remove('in-tapa'), v.x.t0 + 640);
+      };
+      requestAnimationFrame(corre); Promise.all(v.x.an.map(x => x.finished)).then(() => quitar(v), () => {});
+    });
+  }
+  for (const ev of ['cambio', 'tema']) W.on(ev, () => viva && quitar(viva));
+  return { toca, abre, cadena, corta: () => viva && quitar(viva), acaba: () => viva && acaba(viva), espera: () => viva ? viva.fin : Promise.resolve(), get viva() { return viva; }, get ms() { return viva?.anda ? va(viva) : -1; },
+    fija(ms) { if (viva?.x) { viva.fija = true; viva.capa.style.opacity = ''; viva.x.an.forEach(x => { x.pause(); x.currentTime = ms; }); } } };   // un instante exacto, para las pruebas
 })();
 /* ---------- El mapa ----------
    Las 581 en una tira fina bajo la barra, solo mientras se recorren las repisas: dice en qué parte del estante estás y lleva a otra.
@@ -3072,7 +3383,7 @@ W.buscar = (() => {
     else if (partes.length) { sobresale = cumplen; t = `${cuales(partes[0].ids.length)} como ${comillas(partes[0].t)}${partes.slice(1).map((x, i) => `${i === partes.length - 2 ? ' y' : ','} ${x.ids.length} como ${comillas(x.t)}`).join('')}${n ? '<span class="bu-mas">. El punto los señala en cada lomo</span>' : ''}`; }
     else if (m && n) t = n > 1 ? 'Hay una en cada tomo. La del II es el lomo bajo' : matchMedia('(pointer:coarse)').matches ? 'Es esta. Tócala para abrirla' : 'Es esta. Enter la abre';
     else if (E.q && n) t = 'Los lomos altos son del tomo I y los bajos, del II';
-    else t = '<span class="bu-mas">Toca un color o prueba</span><span class="bu-menos">Prueba</span> con ' + ['rosa y verde', '82', 'tomo II', '#c8553d'].map((x, i) => `<span${i === 2 ? ' class="bu-ancho"' : ''}>${i === 3 ? ' o ' : i ? ', ' : ''}<button type="button" data-q="${x}">${x}</button></span>`).join('');
+    else t = '<span class="bu-mas">Toca un color o prueba</span><span class="bu-menos">Prueba</span> con ' + ['rosa y verde', '82', 'tomo II', '#c8553d'].map((x, i) => `<span${i === 2 ? ' class="bu-ancho"' : ''}>${i === 3 ? ' o ' : i ? ', ' : ''}<button type="button" data-q="${x}">${x === '82' ? 'n.º 82' : x}</button></span>`).join('');
     franja.toggleAttribute('data-sobresale', !!sobresale); mover(); if (t === explicado) return; const primera = explicado === null; explicado = t; pista.innerHTML = t;
     if (!primera) M.animar(pista, [{ opacity: 0 }, { opacity: 1 }], { uso: 'salir', curva: 'sitio' });
   }
@@ -5024,14 +5335,14 @@ void main(){ vec2 t = (gl_FragCoord.xy - en.xy) / en.zw; float al = texture(s, t
       vol = document.createElement('canvas'); vol.className = 'sa-vuelo sa-lleva uso-queda'; vol.width = Math.round(w * k); vol.height = Math.round(al * k); const g = vol.getContext('2d'); g.drawImage(f, x * k, y * k, w * k, al * k, 0, 0, vol.width, vol.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(c.luz, 0, 0, vol.width, vol.height);
       vol.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${al}px`; marcas = document.createElement('div'); marcas.className = 'sa-marcas sa-lleva uso-queda'; marcas.dataset.que = q;
       const an = Math.max(28, ANCHO[q] * r.m.s), fa = q === 'cuadro' ? 1.2 : .26, yy = r.m.y - r.arriba + PISO[q] * r.m.s; marcas.innerHTML = LADOS.map(l => `<i data-l="${l}" style="left:${r.m.x + CENTRO[q][l] * r.m.s - an / 2}px;top:${yy - an * fa / 2}px;width:${an}px;height:${an * fa}px"></i>`).join('');
-      quiere = { ...quiere, alza: q }; W.uso.repintar(); r.caja.append(marcas, vol); W.mov.animar(marcas, [{ opacity: 0 }, { opacity: 1 }], { uso: 'entrar', curva: 'sitio' }); r.caja.parentNode.setAttribute('data-mueve', ''); marca();
+      quiere = { ...quiere, alza: q }; W.uso.repintar(); r.caja.append(marcas, vol); W.mov.animar(marcas, [{ opacity: 0 }, { opacity: 1 }], { uso: 'entrar', curva: 'sitio' }); r.caja.parentNode.setAttribute('data-mueve', ''); marca(); W.emitir('mueble', { alza: true });
       for (const l of LADOS) pedir(`${q}-${mod}-${l}-${h}`).catch(() => {}); return true;
     }
     const quita = () => { for (const x of ['pointermove', 'pointerup', 'pointercancel']) removeEventListener(x, x === 'pointermove' ? mover : fin); removeEventListener('keydown', escapa, true); };
     const escapa = v => { if (v.key === 'Escape' && vol) { v.stopPropagation(); v.preventDefault(); cae = lado; fin(v); } };
     function fin(v) {
       quita(); if (!vol) return; W.uso.soltado(); r.caja.parentNode.removeAttribute('data-mueve'); if (v.type === 'pointercancel') cae = lado;
-      const mv = vol, ms = marcas, a = W.mov.animar(mv, [{ transform: mv.style.transform }, { transform: `translate(${px(cae)}px,0)` }], { uso: 'entrar' }); mv.style.transform = `translate(${px(cae)}px,0)`; W.mov.animar(ms, [{ opacity: 1 }, { opacity: 0 }], { uso: 'entrar', curva: 'sitio' }).finished.catch(() => {}).then(() => ms.remove()); ms.style.opacity = 0;
+      W.emitir('mueble', { alza: false }); const mv = vol, ms = marcas, a = W.mov.animar(mv, [{ transform: mv.style.transform }, { transform: `translate(${px(cae)}px,0)` }], { uso: 'entrar' }); mv.style.transform = `translate(${px(cae)}px,0)`; W.mov.animar(ms, [{ opacity: 1 }, { opacity: 0 }], { uso: 'entrar', curva: 'sitio' }).finished.catch(() => {}).then(() => ms.remove()); ms.style.opacity = 0;
       // el mueble de verdad, con su sombra, aparece debajo del que se llevaba; este se retira cuando ya no hace falta
       a.finished.catch(() => {}).then(() => pone({ [q]: [mod, cae] })).catch(() => {}).then(() => { if (!mv.isConnected) return; W.mov.animar(mv, [{ opacity: 1 }, { opacity: 0 }], { uso: 'panel', curva: 'sitio' }).finished.catch(() => {}).then(() => mv.remove()); mv.style.opacity = 0; }); if (abierto !== q) abre(q);
     }
@@ -5705,7 +6016,7 @@ W.acerca = (() => {
   const n1 = COMBOS.filter(c => c.vol === 1).length, n2 = COMBOS.length - n1;
 
   // Con el teclado se abre en el acto; con el ratón se despliega (46-acerca.css)
-  const abrir = ya => { const d = document.getElementById('atajos'); d.toggleAttribute('data-ya', ya); d.showModal(); };
+  const abrir = ya => { const d = document.getElementById('atajos'); d.toggleAttribute('data-ya', ya); d.showModal(); W.emitir('ventana', { abre: true }); };
 
   function armar() {
     const dato = (t, s) => `<div><dt>${t}</dt><dd>${s}</dd></div>`, tema = (id, t, s, clase = '') => `<section class="ac-tema${clase}" aria-labelledby="ac-${id}"><h3 class="tx-guia" id="ac-${id}">${t}</h3><div class="ac-lee tx-cuerpo">${s}</div></section>`;
@@ -5730,6 +6041,7 @@ W.acerca = (() => {
         ${tema('teclado', 'Con el teclado', `
           <p>La página entera se recorre sin ratón.</p>
           <button type="button" class="boton ac-ver">Ver los atajos</button>`, ' ac-teclado')}
+        ${W.sonido.seccion(tema)}
         ${tema('creditos', 'Créditos', `<dl class="ac-ficha">
           ${dato('Página', `Diseño y dirección de ${AUTORIA}`)}
           ${dato('Prendas en 3D', 'Modelos de Sketchfab, tomados de Objaverse, con licencia CC BY 4.0 o CC0. Se les quitó el color para poder teñirlas, y a algunas se les bajaron las mangas.')}
@@ -5738,14 +6050,16 @@ W.acerca = (() => {
           ${dato('Motivos', 'Los motivos, sus tejidos y los textos son propios')}
         </dl>
         <details class="ac-ropa"><summary class="boton"><span class="ac-abre">Ver a los autores de las prendas</span><span class="ac-cierra">Ocultar a los autores</span>${BAJA}</summary><div class="ac-autores"></div></details>`)}
-        <p class="ac-version tx-nota">Versión 53.0, del 30 de diciembre de 2026</p>
+        <p class="ac-version tx-nota">Versión 55.1, del 30 de diciembre de 2026</p>
+        ${W.mov.reducido() ? '' : '<button type="button" class="boton ac-intro">Ver la intro</button>'}
       </div>`;
     const d = document.createElement('dialog'); d.id = 'atajos'; d.className = 'ac-hoja'; d.setAttribute('aria-labelledby', 'ac-hoja-t');
     d.innerHTML = `<div class="ac-hoja-c"><h2 class="tx-sub" id="ac-hoja-t">Atajos de teclado</h2><button type="button" class="boton boton-solo" aria-label="Cerrar" title="Cerrar (Esc)">${ICO.x}</button></div>${tabla()}`;
-    document.body.append(d);
+    document.body.append(d); d.addEventListener('close', () => W.emitir('ventana', { abre: false }));
     const ro = document.querySelector('.ac-ropa'); ro.addEventListener('toggle', async () => { if (!ro.open) return; const caja = ro.lastElementChild; if (!ro.dataset.lista && await W.ropa3d.creditos(caja)) { ro.dataset.lista = 1; caja.querySelectorAll('li').forEach(li => { li.lastChild.data = li.lastChild.data.replace('CC BY 4.0', 'CC\u00a0BY\u00a04.0'); }); } W.mov.animar(caja, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }]); });
     document.querySelector('.ac-ver').addEventListener('click', e => abrir(e.detail === 0));
     d.querySelector('button').addEventListener('click', () => d.close());
+    document.querySelector('.ac-intro')?.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'instant' }); W.dondeFoco().focus({ preventScroll: true }); W.portada.intro(); });
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     // Lo que se teclea en la hoja se queda en la hoja: Esc la cierra a ella, no al libro que está debajo
     d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === '?') { e.preventDefault(); d.close(); } });
@@ -5763,5 +6077,5 @@ W.arrancar();
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <!-- Las letras que la página escribe, en un solo archivo por grueso (lo arma build.py con los caracteres de src/): así «ō» y «ū»
      no llegan después que las demás ni reacomodan la página. Va después: su rango manda sobre el de arriba. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-./0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A1%C2%A9%C2%AB%C2%B0%C2%B4%C2%B7%C2%BB%C2%BF%C3%81%C3%89%C3%8D%C3%91%C3%93%C3%97%C3%9A%C3%9C%C3%A1%C3%A9%C3%AD%C3%B1%C3%B3%C3%BA%C3%BC%C5%82%C5%8D%CC%80%CD%AF%CE%9B%E2%80%93%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-./0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A1%C2%A9%C2%AB%C2%B0%C2%B4%C2%B7%C2%BA%C2%BB%C2%BF%C3%81%C3%89%C3%8D%C3%91%C3%93%C3%97%C3%9A%C3%9C%C3%A1%C3%A9%C3%AD%C3%B1%C3%B3%C3%BA%C3%BC%C5%82%C5%8D%CC%80%CD%AF%CE%9B%E2%80%93%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6&amp;display=swap">
 </body></html>

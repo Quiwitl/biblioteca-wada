@@ -19,6 +19,8 @@ Es una sola página (`index.html`), sin instalación ni librerías. Los cuartos,
 - **Dibujar tu propia tela:** un patrón tuyo en cinco tejidos.
 - **Escalas** de nueve tonos de cada color, con el mismo matiz.
 - **Llevártela:** copiar como HEX, CSS, SCSS, JSON o Tailwind; descargar la paleta para Adobe (`.ase`) o GIMP e Inkscape (`.gpl`); descargar la tela como fondo de pantalla (PNG o SVG); copiar un enlace directo a la combinación, con la sala, la tela o la ropa como las dejaste.
+- **Oírla:** cada color tiene una nota, grave si es oscuro y aguda si es claro, así que cada combinación suena distinta al abrirse. Los sonidos se sintetizan en el navegador y se apagan en la barra o en «Acerca».
+- Una intro breve al abrir, que se corta con un toque.
 - Modo claro u oscuro. Respeta «reducir movimiento».
 
 Atajos: `/` busca; en una combinación, `←` y `→` pasan a la anterior o la siguiente y `Esc` la cierra.
