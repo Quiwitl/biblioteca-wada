@@ -2680,7 +2680,7 @@ W.intro = (() => {
       v.x.an.forEach(x => x.pause()); v.capa.style.opacity = '.01'; en(ENSAYO[0]);
       const corre = t => {
         if (viva !== v || v.fija) return; if (++q <= ENSAYO.length) { en(q < ENSAYO.length ? ENSAYO[q] : 0); u = t; return requestAnimationFrame(corre); }
-        n = u && t - u < 21 ? n + 1 : 0; u = t; if (v.son === undefined || n < 3 && performance.now() - t1 < 450) return requestAnimationFrame(corre);
+        n = u && t - u < 21 ? n + 1 : 0; u = t; if (v.son === undefined && (q < 90 || performance.now() - t1 < 1200) || n < 3 && performance.now() - t1 < 450) return requestAnimationFrame(corre);
         v.capa.style.opacity = ''; const ya = document.timeline.currentTime + (v.son ? so.retraso() : 0); v.anda = true; if (!v.son && so?.falta()) ofrece(v); v.x.an.forEach(x => { x.startTime = ya; }); W.emitir('intro', { ya, suena: v.son, son: v.x.son }); v.reloj = setTimeout(() => raiz.classList.remove('in-tapa'), v.x.t0 + 640);
       };
       requestAnimationFrame(corre); Promise.all(v.x.an.map(x => x.finished)).then(() => quitar(v), () => {});
