@@ -317,6 +317,8 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 .in-c span{position:absolute;font-family:"Shippori Mincho","Po Respaldo",var(--mincho);line-height:1;letter-spacing:-.03em;white-space:nowrap;translate:0 -.946em}
 .in-c i{display:inline-block;font-style:normal}
 .en-intro :is(.po-faja,.po-usos){position:relative;z-index:2;background:var(--fondo)}
+/* cuando el navegador no deja sonar sin un toque */
+.in-son{position:fixed;z-index:60;left:50%;bottom:calc(var(--e6) + env(safe-area-inset-bottom));translate:-50% 0;background:var(--fondo);color:var(--tinta)}
 /* lo que todavía no se ve no se deja tocar: el toque solo termina la intro */
 .in-tapa #estante :is(a,button,input,.po-arte){pointer-events:none!important}
 /* ===== El mapa: las 581 en una tira bajo la barra, solo mientras se recorren las repisas ===== */
@@ -2083,8 +2085,8 @@ const MotorSonido = (() => {
         const s = c.createBufferSource(), h = c.createBiquadFilter(), e = c.createGain(); s.buffer = buf; h.type = 'highpass'; h.frequency.value = f; e.gain.value = v; s.connect(h).connect(e); s.start(t); sale(e, pan, sala, t, d); } }; }
 
   /* recetas: { nombre: (T, t, op) => … }; ganancia: la que deja a cada una en su nivel (la calcula armar.py) */
-  function motor({ recetas, ganancia, encendido, cual }) { let c = null, reloj = 0, vez = 0; const ultimo = {}, M = { on: encendido, bajo: 1 };
-    const puede = () => M.on && AC && !document.hidden && navigator.userActivation?.hasBeenActive !== false;
+  function motor({ recetas, ganancia, encendido, cual }) { let c = null, reloj = 0, vez = 0, libre = false; const ultimo = {}, M = { on: encendido, bajo: 1 };
+    const puede = () => M.on && AC && !document.hidden && (libre || navigator.userActivation?.hasBeenActive !== false);
     const duerme = ms => { clearTimeout(reloj); reloj = setTimeout(() => { if (c?.state === 'running') c.suspend().catch(() => {}); }, ms); };
     const despierta = () => { if (!puede()) return null; try { if (c?.state === 'closed') c = null; if (!c) { c = new AC({ latencyHint: 'interactive' }); const n = c; setTimeout(() => mesa(n), 0); } if (c.state !== 'running') c.resume().catch(() => {}); duerme(12000); return c; } catch (e) { return null; } };
     /* el instante del audio que se oirá cuando la pantalla vaya en ese milisegundo: getOutputTimestamp ya cuenta lo que tarda la bocina */
@@ -2094,12 +2096,19 @@ const MotorSonido = (() => {
       const k = op.fijo ? .5 : Math.random(), s = pon(n, op, c.currentTime + .004, M.bajo * (op.fijo ? 1 : .9 + Math.random() * .2), 1 + (k - .5) * .024);
       if (c.state !== 'running') setTimeout(() => { if (c?.state !== 'running') s.forEach(g => g.disconnect()); }, 260);   /* un sonido que llega tarde estorba */
       return true; };
+    /* Antes de una intro: abre el audio y dice si ya puede sonar. Hay sitios donde el navegador lo deja sin un toque y otros donde no; no hay cómo
+       preguntarlo, así que se intenta y se espera un momento. Con la página en otra pestaña, espera a que se vea */
+    M.antes = async (ms = 300) => { if (!M.on || !AC || navigator.getAutoplayPolicy?.('audiocontext') === 'disallowed' && !navigator.userActivation?.hasBeenActive) return false;
+      if (document.hidden) await new Promise(r => { const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); });
+      try { if (!c || c.state === 'closed') c = new AC({ latencyHint: 'interactive' }); const n = c; if (n.state !== 'running') await Promise.race([n.resume(), new Promise(r => setTimeout(r, ms))]); if (n.state !== 'running') return false; libre = true; mesa(n); duerme(16000); return true; } catch (e) { return false; } };
+    /* cuánto tarda en oírse lo que se pide ahora: la intro arranca ese tanto después y su primera nota cae en su primer cuadro */
+    M.retraso = () => { try { return c?.state === 'running' ? Math.max(0, Math.min(250, (c.currentTime - cuando(performance.now())) * 1000 + 12)) : 0; } catch (e) { return 0; } };
     /* una secuencia atada a una animación: [{ t, n, op }] en ms desde perf0. Devuelve cómo callarla */
-    M.guion = (l, perf0) => { if (!despierta()) return () => {}; const vivos = []; let fuera = false; M.marcas = []; const arranca = () => { if (fuera || c?.state !== 'running') return; const ya = c.currentTime; for (const { t, n, op } of l) { const w = cuando(perf0 + t); if (w > ya - .03) { vivos.push(...pon(n, op, Math.max(ya + .003, w))); M.marcas.push({ n, ms: perf0 + t, w: Math.max(ya + .003, w) }); } } M.guiones = (M.guiones || 0) + 1; duerme(16000); };
+    M.guion = (l, perf0) => { if (!despierta()) return () => {}; const vivos = []; let fuera = false; M.marcas = []; const arranca = () => { if (fuera || c?.state !== 'running') return; const ya = c.currentTime; for (const [i, { t, n, op }] of l.entries()) { const w = cuando(perf0 + t); if (w > ya - (i ? .03 : .4)) {   /* la primera nunca se pierde */ vivos.push(...pon(n, op, Math.max(ya + .003, w))); M.marcas.push({ n, ms: perf0 + t, w: Math.max(ya + .003, w) }); } } M.guiones = (M.guiones || 0) + 1; duerme(16000); };
       if (c.state === 'running') arranca(); else c.resume().then(() => setTimeout(arranca, 40)).catch(() => {});
       return () => { fuera = true; if (c) vivos.splice(0).forEach(g => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0, c.currentTime, .035); }); }; };
     /* abrir el audio y armar el ruido y la sala toma de 20 a 200 ms: se hace en un rato libre y queda en pausa hasta el primer toque */
-    M.prepara = () => { if (c || !M.on || !AC || document.hidden) return; try { c = new AC({ latencyHint: 'interactive' }); if (!navigator.userActivation?.isActive) c.suspend().catch(() => {}); const n = c; setTimeout(() => mesa(n), 250); } catch (e) { c = null; } };
+    M.prepara = () => { if (c) return void mesa(c); if (!M.on || !AC || document.hidden) return; try { c = new AC({ latencyHint: 'interactive' }); if (!navigator.userActivation?.isActive) c.suspend().catch(() => {}); const n = c; setTimeout(() => mesa(n), 250); } catch (e) { c = null; } };
     M.rinde = async (n, op = {}, seg = 2.4, ajuste = true) => { const o = new OC(2, 48000 * seg, 48000), T = taller(o, (ajuste ? ganancia[n] || 1 : 1) * (op.v ?? 1), 1, 5); recetas[n](T, .05, op); return o.startRendering(); };
     /* pico de lo que suena en este momento, para las pruebas */
     M.salida = async () => { if (!c) return 0; const a = c.createAnalyser(), d = new Float32Array(a.fftSize = 8192), m = mesa(c).salida; m.connect(a); await new Promise(r => setTimeout(r, 250)); a.getFloatTimeDomainData(d); m.disconnect(a); return Math.max(...d.map(Math.abs)); };
@@ -2359,7 +2368,7 @@ W.sonido = (() => {
   let copiaEn = -1e9; W.on('copia', () => { copiaEn = performance.now(); });
   const S = MotorSonido.motor({ ...SonidosWada, encendido: W.leer(CLAVE) !== 'no',
     // Volver, el tema, copiar y el sonido avisan solos, un instante después. En Tela, lo que se elige suena a tela
-    cual: el => performance.now() - copiaEn < 80 || el.closest('[data-mc=cerrar],[data-mc=tema],[data-so],[data-oir],.ac-intro') ? false : el.closest('.pagina[data-pagina=papel]') && el.matches('[role=radio],[aria-pressed],[role=option]') ? 'tela' : '' });
+    cual: el => performance.now() - copiaEn < 80 || el.closest('[data-mc=cerrar],[data-mc=tema],[data-so],[data-oir],.ac-intro,.in-son') ? false : el.closest('.pagina[data-pagina=papel]') && el.matches('[role=radio],[aria-pressed],[role=option]') ? 'tela' : '' });
   let deAzar = false;
   const envuelve = (o, f) => { const antes = o.azar; o.azar = (...a) => { deAzar = true; try { return antes(...a); } finally { deAzar = false; f?.(); } }; };
   envuelve(W); addEventListener('DOMContentLoaded', () => envuelve(W.portada, () => S.toca('azar', { L: luces(W.portada.actual()) })), { once: true });
@@ -2372,7 +2381,7 @@ W.sonido = (() => {
   W.on('aviso', ({ texto }) => S.reciente(4000) && S.toca(/^No se /.test(texto) ? 'nohay' : 'listo'));
   W.on('ventana', ({ abre }) => S.toca('ventana', { sale: !abre }));
   W.on('mueble', ({ alza }) => alza ? S.toca('alzar') : setTimeout(() => S.toca('soltar'), W.mov.dur('entrar') * .45));   // cae cuando el mueble llega al piso
-  let calla = null, muestra = null; W.on('intro', d => { calla?.(); calla = d.ya == null ? null : S.guion(d.son, d.ya); });
+  let calla = null, muestra = null; W.on('intro', d => { calla?.(); calla = d.ya == null || !d.suena ? null : S.guion(d.son, d.ya); });
 
   // ----- encender y apagar: en la barra y en Acerca -----
   const pinta = () => document.querySelectorAll('[data-so]').forEach(b => { const t = S.on ? 'Apagar el sonido' : 'Encender el sonido'; b.toggleAttribute('data-mudo', !S.on); b.setAttribute('aria-label', t); if (b.dataset.so === 'texto') b.textContent = t; else b.title = t; document.querySelector('.so-muestras').hidden = !S.on; });
@@ -2385,6 +2394,7 @@ W.sonido = (() => {
   addEventListener('DOMContentLoaded', pinta, { once: true });
   setTimeout(() => W.intro.espera().then(() => window.requestIdleCallback ? requestIdleCallback(S.prepara, { timeout: 4000 }) : S.prepara()), 1500);
   return { motor: S, encendido: () => S.on, poner,
+    intro: { antes: () => S.antes(), retraso: () => S.retraso(), falta: () => S.on && !!(window.AudioContext || window.webkitAudioContext) },   // lo pide 29b-intro.js
     boton: `<button type="button" class="boton boton-solo mc-sonido mc-fijo" data-so="barra" aria-label="Sonido">${ICO.sonido}</button>`,
     seccion: tema => tema('sonido', 'Sonido', `
           <p>Cada color tiene una nota: los oscuros suenan graves y los claros, agudos. Al abrir una combinación se oyen los suyos.</p>
@@ -2588,7 +2598,7 @@ W.intro = (() => {
   const div = (clase, padre) => { const e = document.createElement('div'); e.className = clase; padre.append(e); return e; };
   function arma(v) {
     const { medidas, campos, letra, orden, k } = v.op, M = medidas(), A = M.A, H = v.e.offsetHeight, an = [];
-    const son = [], luz = id => COLORS[id].L;   // lo que suena: [{ t, n, op }], leído por 48-sonido.js
+    const son = [], luz = id => COLORS[id].L;   // lo que suena: [{ t, n, op }], leído por 21-sonido.js
     const l = cadena({ k, ids: orden }, 3), t0s = l.map((_, i) => !i ? 0 : T.primero + (i - 1) * T.paso), fin = l.length - 1, t0 = t0s[fin], capa = v.capa;
     const a = (el, c, delay, duration, easing, fill = 'both') => { if (el) an.push(el.animate(c, { delay, duration, easing, fill })); };
     const tr = (x, y) => ({ transform: `translate3d(${x}px,${y}px,0)` });
@@ -2601,7 +2611,7 @@ W.intro = (() => {
       return c;
     }
     const tinta = (ids, i) => letra(ids[i], ids[i ? 0 : 1], ids);
-    v.e.style.backgroundColor = COLORS[l[0].ids[0]].hex;
+    v.e.style.backgroundColor = COLORS[l[0].ids[0]].hex; son.push({ t: 0, n: 'cae', op: { L: luz(l[0].ids[0]), d: T.letra / 1000 } });   // el primer color dice su nota mientras entra el título
     const base = ventana(l[0].ids[0], tinta(l[0].ids, 0), 0, 0, [], true), suben = [base]; let ultima = base;
     l.forEach((s, i) => {
       const t = t0s[i] + (i ? 200 : 300), q = i === fin, n = s.ids.length, cs = campos(q ? n : Math.max(n, 4), M);
@@ -2645,10 +2655,16 @@ W.intro = (() => {
     const t = v.anda ? va(v) : 0; if (t >= v.x.t0) { W.emitir('intro', {}); const f = Math.max(1, (v.x.dur - t) / 240); v.x.an.forEach(x => x.updatePlaybackRate(f)); return; }
     const e = v.e; v.e = document.createElement('i'); quitar(v); e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'both' }).finished.finally(() => e.remove());
   }
+  // El navegador no deja sonar antes del primer toque: este es ese toque
+  function ofrece(v) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'boton in-son'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.innerHTML = ICO.sonido + 'Con sonido'; document.body.append(b);
+    b.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .92 }, { opacity: 0 }], { duration: v.x.t0, fill: 'both' }).finished.then(() => b.remove(), () => {});
+    b.addEventListener('click', () => abre(v.op)); v.no.push(() => b.remove());
+  }
   function abre(op) {
     if (viva) quitar(viva); const v = viva = { op, no: [], e: div('in-esc', caja().querySelector('.po-cubierta')) }; v.capa = div('in-capa', v.e); v.fin = new Promise(r => { v.listo = r; });
     v.e.setAttribute('aria-hidden', 'true'); v.e.dataset.letraLibre = ''; const l = cadena({ k: op.k, ids: op.orden }, 3); v.e.style.backgroundColor = COLORS[l[0].ids[0]].hex; raiz.classList.add('en-intro', 'in-tapa');
-    for (const ev of ['pointerup', 'keydown', 'wheel', 'touchmove']) { const f = () => ev === 'pointerup' ? setTimeout(acaba, 50, v) : acaba(v); addEventListener(ev, f, { passive: true, capture: true }); v.no.push(() => removeEventListener(ev, f, true)); }
+    for (const ev of ['pointerup', 'keydown', 'wheel', 'touchmove']) { const f = e => { if (e.target.closest?.('.in-son')) return; if (ev === 'pointerup') setTimeout(acaba, 50, v); else acaba(v); }; addEventListener(ev, f, { passive: true, capture: true }); v.no.push(() => removeEventListener(ev, f, true)); }
     const w = innerWidth, alto = innerHeight, gira = () => { if (innerWidth !== w || Math.abs(innerHeight - alto) > 120) quitar(v); }; addEventListener('resize', gira); v.no.push(() => removeEventListener('resize', gira));
     const baja = () => { if (scrollY > alto / 2) quitar(v); }; addEventListener('scroll', baja, { passive: true }); v.no.push(() => removeEventListener('scroll', baja));   // al recargar a media página, el navegador vuelve a su lugar: ahí no hay intro
     letras().then(() => {
@@ -2656,11 +2672,13 @@ W.intro = (() => {
       /* En frío los primeros cuadros de la gráfica son lentos: se ensayan unos instantes casi transparentes, sobre el primer color, y todo arranca
          junto cuando los cuadros van parejos, o a los 450 ms */
       const en = t => v.x.an.forEach(x => { x.currentTime = t; }), ENSAYO = [900, 1500, 2450, 3400, 3700]; let q = 0, u = 0, n = 0; const t1 = performance.now();
+      // Mientras se ensaya se abre el audio: si el navegador lo deja, suena desde el primer cuadro; si no, se ofrece un botón que la repite con sonido
+      const so = W.sonido?.intro; Promise.resolve(so ? so.antes() : false).then(si => { v.son = si; });
       v.x.an.forEach(x => x.pause()); v.capa.style.opacity = '.01'; en(ENSAYO[0]);
       const corre = t => {
         if (viva !== v || v.fija) return; if (++q <= ENSAYO.length) { en(q < ENSAYO.length ? ENSAYO[q] : 0); u = t; return requestAnimationFrame(corre); }
-        n = u && t - u < 21 ? n + 1 : 0; u = t; if (n < 3 && performance.now() - t1 < 450) return requestAnimationFrame(corre);
-        v.capa.style.opacity = ''; const ya = document.timeline.currentTime; v.anda = true; v.x.an.forEach(x => { x.startTime = ya; }); W.emitir('intro', { ya, son: v.x.son }); v.reloj = setTimeout(() => raiz.classList.remove('in-tapa'), v.x.t0 + 640);
+        n = u && t - u < 21 ? n + 1 : 0; u = t; if (v.son === undefined || n < 3 && performance.now() - t1 < 450) return requestAnimationFrame(corre);
+        v.capa.style.opacity = ''; const ya = document.timeline.currentTime + (v.son ? so.retraso() : 0); v.anda = true; if (!v.son && so?.falta()) ofrece(v); v.x.an.forEach(x => { x.startTime = ya; }); W.emitir('intro', { ya, suena: v.son, son: v.x.son }); v.reloj = setTimeout(() => raiz.classList.remove('in-tapa'), v.x.t0 + 640);
       };
       requestAnimationFrame(corre); Promise.all(v.x.an.map(x => x.finished)).then(() => quitar(v), () => {});
     });
@@ -6050,7 +6068,7 @@ W.acerca = (() => {
           ${dato('Motivos', 'Los motivos, sus tejidos y los textos son propios')}
         </dl>
         <details class="ac-ropa"><summary class="boton"><span class="ac-abre">Ver a los autores de las prendas</span><span class="ac-cierra">Ocultar a los autores</span>${BAJA}</summary><div class="ac-autores"></div></details>`)}
-        <p class="ac-version tx-nota">Versión 55.1, del 30 de diciembre de 2026</p>
+        <p class="ac-version tx-nota">Versión 55.2, del 30 de diciembre de 2026</p>
         ${W.mov.reducido() ? '' : '<button type="button" class="boton ac-intro">Ver la intro</button>'}
       </div>`;
     const d = document.createElement('dialog'); d.id = 'atajos'; d.className = 'ac-hoja'; d.setAttribute('aria-labelledby', 'ac-hoja-t');
