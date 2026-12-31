@@ -152,7 +152,8 @@ ul,ol{list-style:none}
 #indice,#acerca{scroll-margin-top:var(--alto-marco)}
 .mc-nav{display:flex;align-items:center}
 .mc-nav a{text-decoration:none}
-.mc-marca{display:inline-flex;align-items:center;min-height:var(--toque);font-weight:500;text-decoration:none;white-space:nowrap}
+.mc-marca{display:inline-flex;align-items:center;min-height:var(--toque);font-weight:500;text-decoration:none}   /* si no cabe pasa a dos renglones, sin empujar los botones */
+#marco .mc-nav{flex:none}
 /* En la portada solo está la foto: el nombre aparece al bajar */
 #marco .mc-marca{transition:opacity var(--d-entrar) var(--en-sitio),visibility 0s}
 #estante[data-portada] .mc-marca{opacity:0;visibility:hidden;transition:opacity var(--d-salir) var(--en-sitio),visibility 0s var(--d-salir)}
@@ -206,10 +207,10 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
   .mc-volver span{display:none}
   .es-barra .mc-hueco{display:none}
   .es-barra .mc-nav{justify-self:end}
-  .mc-numero{display:grid;grid-template:auto auto/auto 56px auto;align-content:center;justify-items:center}
+  .mc-numero{display:grid;grid-template:calc(var(--toque)/2 + 6px) calc(var(--toque)/2 - 6px)/auto 56px auto;align-content:center;justify-items:center}
   .mc-numero>.mc-paso{grid-row:1/3}.mc-ant{grid-column:1}.mc-sig{grid-column:3}
-  .mc-numero h2{grid-area:1/2;align-self:end}.mc-cifra{font-size:var(--t2);line-height:28px}
-  #libro .mc-pie{grid-area:2/2;margin:0;min-width:0;line-height:16px;color:var(--tinta)}.mc-lugar{display:none!important}
+  .mc-numero h2{grid-area:1/2;align-self:end;align-items:center;height:28px}.mc-cifra{font-size:var(--t2);line-height:28px}
+  #libro .mc-pie{grid-area:2/2;align-self:center;margin:0;min-width:0;line-height:16px;color:var(--tinta)}.mc-lugar{display:none!important}
   .es-pie{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 var(--e2) var(--seguro-b);transform:translateY(100%);transition:transform var(--d-salir) var(--curva)}
   #libro[data-puesto] .es-pie{transform:none;transition-duration:var(--d-entrar)}
   .es-pie .opciones{--op:4px;flex:1}
@@ -259,13 +260,15 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 /* Mientras llega Shippori Mincho, una Times ajustada a su mismo ancho y a su renglón: el título está completo desde el primer cuadro y el cambio casi no se nota */
 @font-face{font-family:"Po Respaldo";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Tinos");size-adjust:117.4%;ascent-override:99.7%;descent-override:23.7%;line-gap-override:0%}
 /* 56 px menos que la ventana: por abajo asoman las imágenes, y se entiende que la página sigue */
-.po-cubierta{display:flex;flex-direction:column;height:calc(100svh - 56px);min-height:320px}
+.po-cubierta{display:flex;flex-direction:column;min-height:max(320px,calc(100svh - 56px))}
 /* El relleno no acomoda nada: 29-portada.js lee de aquí el margen de la letra y lo que tapa la barra */
-.po-arte{position:relative;flex:1;min-height:0;padding:var(--alto-marco) var(--orilla) 0;overflow:hidden;cursor:pointer;contain:strict;-webkit-tap-highlight-color:transparent}
+.po-arte{position:relative;flex:1;min-height:calc(var(--alto-marco) + 120px);padding:var(--alto-marco) var(--orilla) 0;overflow:hidden;cursor:pointer;contain:strict;-webkit-tap-highlight-color:transparent}
 .po-campo{position:absolute;inset:0;transition:clip-path var(--d-enfasis) var(--curva),background-color var(--d-enfasis) var(--en-sitio),color var(--d-enfasis) var(--en-sitio)}
 .po-arte[data-ya] .po-campo{transition:none}
 /* El título es un cartel: su tamaño sale del ancho de la cubierta, no de la escala */
 .po-campo span{position:absolute;font-family:"Shippori Mincho","Po Respaldo",var(--mincho);line-height:1;letter-spacing:-.03em;white-space:nowrap;translate:0 -.946em}
+/* No se ve: con ella 29-portada.js mide el espaciado que pide quien lee */
+.po-mide{position:absolute;visibility:hidden;pointer-events:none;font-size:100px;line-height:1;letter-spacing:-.03em;white-space:pre}.po-mide::before{content:"n n"}
 [data-vuela] .po-campo:not(:first-child){visibility:hidden}
 
 /* La faja: papel neutro sobre la cubierta. Dice qué es esto y lleva la única acción principal */
@@ -294,8 +297,8 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 
 @media (max-width:1100px){.po-faja{column-gap:var(--e6)}.po-que{font-size:var(--t0);line-height:var(--l0)}}
 @media (max-width:760px){
-  .po-faja{grid-template-columns:auto minmax(0,1fr);gap:var(--e4);padding:var(--e4) var(--orilla)}
-  .po-que{grid-column:1/-1}
+  .po-faja{grid-template-columns:minmax(min-content,auto) minmax(min-content,1fr);gap:var(--e4);padding:var(--e4) var(--orilla)}
+  .po-que{grid-column:1/-1}.po-buscar{white-space:normal;text-align:left}   /* con más espaciado, el botón pasa a dos renglones y no se encima con la ficha */
   #portada .po-ficha{justify-self:end;gap:var(--e2)}
   .po-num,.po-larga{display:none}.po-corta{display:inline}
   /* El cuarto va primero y a todo lo ancho; la tela y la ropa, lado a lado */
@@ -303,7 +306,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
   .po-uso[data-uso=cuarto]{grid-column:1/-1;order:-1}
   .po-cuadro{height:56vw}.po-uso[data-uso=cuarto] .po-cuadro{height:72vw}
   .po-pie,.po-uso:first-child .po-pie{padding:var(--e3) var(--e3) 0 var(--orilla)}.po-uso:last-child .po-pie{padding-left:var(--e3)}
-  .po-uso[data-uso=papel] .po-pie{padding-right:0}.po-pie .tx-sub{white-space:nowrap}
+  .po-uso[data-uso=papel] .po-pie{padding-right:0}.po-pie .tx-sub{text-wrap:balance}
 }
 @media (max-width:380px){.po-usos{grid-template-columns:1fr 1fr}.po-uso:not([data-uso=cuarto]) .po-cuadro{height:50vw}}
 @media (max-width:359px){.po-buscar{padding:0 var(--e3)}}
@@ -431,11 +434,11 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
   .re-nombre{margin:0;font-size:var(--t1);line-height:var(--l1);white-space:nowrap}
   .re-saltar{position:relative;order:1;top:0;width:auto;align-self:center;margin-left:calc(-1*var(--e2));height:var(--l1)}
   .re-saltar select{inset:-8px auto -8px -160px;width:200px;height:48px}   /* el toque: el título completo y su flecha */
-  .re-cuenta{order:2;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0 0 0 auto;color:var(--tinta-2);white-space:nowrap}
+  .re-cuenta{order:2;display:flex;flex-wrap:wrap;justify-content:flex-end;min-width:0;height:var(--l0);overflow:hidden;margin:0 0 0 auto;color:var(--tinta-2);white-space:pre}   /* si no cabe la palabra, baja entera y queda el número */
   .re-tomos,#re-hex+.re-cuenta{display:none}   /* con un HEX solo hay un grupo, y ya se contó arriba */
 }
 @media (max-width:760px) and (max-height:520px){#repisas{--re-col:108;--re-sep:16}}
-@media (max-width:359px){:is(#re-frente,#re-tambien)~.re-cuenta{display:none}}   /* no caben enteros; la lista de grupos trae la cuenta */
+@media (max-width:359px){:is(#re-frente,#re-tambien)~.re-cuenta{display:none}.re-cab .re-palabra{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}   /* no caben enteros; la lista de grupos trae la cuenta */
 /* ===== Buscar: un renglón, la franja de los colores con lo que explica el resultado, y la cuenta con el orden ===== */
 #buscar{--bu-m:var(--orilla,var(--margen));--bu-alto:72px;scroll-margin-top:var(--alto-marco);padding:var(--e4) 0 var(--e5)}
 #buscar [hidden]{display:none}
@@ -445,7 +448,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 .bu-renglon{display:flex;align-items:center;gap:var(--e2);margin:0 var(--bu-m);position:relative;border-bottom:var(--hilo) solid var(--borde)}
 .bu-renglon::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--tinta);opacity:0;transition:opacity var(--d-salir) var(--en-sitio);pointer-events:none}
 .bu-renglon:has(.bu-q:focus)::after{opacity:1}
-.bu-escribe{position:relative;flex:1;min-width:0}
+.bu-escribe{position:relative;flex:1;min-width:0;display:grid}.bu-q,.bu-ejemplo{grid-area:1/1}   /* con más espaciado el ejemplo pasa a dos renglones y el renglón crece con él */
 .bu-lupa{flex:none;display:grid;margin-right:var(--e2);color:var(--tinta-2)}
 .bu-lupa .ico{width:24px;height:24px}
 .bu-renglon:has(.bu-q:focus) .bu-lupa{color:var(--tinta)}
@@ -453,7 +456,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 .bu-q,.bu-ejemplo,.bu-seva{font:400 var(--t3)/1.3 var(--mincho);letter-spacing:-.01em}
 .bu-q{display:block;width:100%;min-height:var(--toque);padding:var(--e3) 0;background:none;border:0;border-radius:0;outline:0;-webkit-appearance:none;appearance:none;caret-color:var(--tinta);text-overflow:ellipsis}
 .bu-ejemplo,.bu-seva{position:absolute;inset:0;display:flex;align-items:center;white-space:pre;overflow:hidden;pointer-events:none}
-.bu-ejemplo{color:var(--tinta-2)}
+.bu-ejemplo{position:relative;white-space:normal;color:var(--tinta-2)}
 .bu-propios{display:flex;margin-right:calc(-1*var(--e3))}
 .bu-propio{position:relative;cursor:pointer}
 .bu-propio input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
@@ -461,15 +464,15 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 .bu-muestra{border-radius:var(--r1);display:block;flex:none;width:20px;height:20px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinta) 22%,transparent)}
 
 /* ----- la franja: de orilla a orilla. El color señalado sale de la tira hacia su nombre ----- */
-.bu-letrero{position:relative;height:58px;margin-top:calc(var(--e4) - 6px);overflow:hidden}
-.bu-pista,.bu-nombre{position:absolute;left:var(--bu-m);top:6px;white-space:nowrap;line-height:32px;transition:opacity var(--d-salir) var(--en-sitio)}
-.bu-pista{display:flex;align-items:center;max-width:calc(100% - 2*var(--bu-m));white-space:pre}
+.bu-letrero{position:relative;min-height:58px;padding:6px 0 20px;margin-top:calc(var(--e4) - 6px);overflow:hidden}
+.bu-pista,.bu-nombre{white-space:nowrap;line-height:32px;transition:opacity var(--d-salir) var(--en-sitio)}
+.bu-pista{position:relative;display:flex;flex-wrap:wrap;align-items:center;margin:0 0 0 var(--bu-m);max-width:none;white-space:break-spaces}   /* lo que no cabe baja a otro renglón */
 .bu-pista button{position:relative;display:inline-flex;align-items:center;gap:var(--e2);color:var(--tinta);text-decoration:underline;text-decoration-color:var(--borde);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color var(--d-salir) var(--en-sitio)}
 .bu-pista button::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}   /* el toque: 44×44, al centro de la palabra */
 .bu-pista button:focus-visible{outline-offset:2px;border-radius:var(--r1)}
 @media (hover:hover){.bu-pista button:hover{text-decoration-color:var(--tinta)}}
 .bu-menos{display:none}
-.bu-nombre{display:flex;align-items:baseline;gap:var(--e3);max-width:calc(100% - 2*var(--bu-m));opacity:0;transition-duration:0s}
+.bu-nombre{position:absolute;left:var(--bu-m);top:6px;display:flex;align-items:baseline;gap:var(--e3);max-width:calc(100% - 2*var(--bu-m));opacity:0;transition-duration:0s}
 .bu-nombre b{font-weight:500;font-size:var(--t1)}
 .bu-nombre .eti{font-variant-numeric:tabular-nums}
 .bu-letrero[data-hay] .bu-nombre{opacity:1}
@@ -523,7 +526,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
 /* Los teléfonos más angostos: la cuenta y el orden, cada uno en su renglón */
 @media (max-width:379px){.bu-lupa{display:none}}
 @media (max-width:359px){.bu-ancho{display:none}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t0)}#buscar>.bu-dice{grid-column:1/-1}#buscar>.bu-fila{grid-column:1/-1;grid-row:5;margin:0 var(--bu-m)}}
-@media (max-height:480px){#buscar{--bu-alto:44px;padding-top:var(--e4)}.bu-letrero{height:50px;margin-top:2px}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t1)}#buscar>:is(.bu-dice,.bu-fila){margin-top:var(--e2)}}
+@media (max-height:480px){#buscar{--bu-alto:44px;padding-top:var(--e4)}.bu-letrero{min-height:50px;padding-bottom:12px;margin-top:2px}.bu-q,.bu-ejemplo,.bu-seva{font-size:var(--t1)}#buscar>:is(.bu-dice,.bu-fila){margin-top:var(--e2)}}
 /* ===== Escena: el libro abierto y sus hojas ===== */
 /* dvh: en el iPhone el alto cambia con la barra del navegador. Lo que se sale (la hoja vecina al deslizar) no se ve. */
 /* Sin scrollbar-gutter:stable en html: con él, vw no cuenta la barra y cambia de valor al abrir (todo lo que use vw se movería).
@@ -1126,7 +1129,7 @@ html[data-libro] .mc-sale{opacity:0;transition-duration:var(--mc-luego),var(--d-
   .ac-texto{--ac-dato:104px}
   .ac-ficha>div{column-gap:var(--e3)}
   .ac-version{margin-left:0}
-  .ac-ropa summary.boton{width:100%}
+  .ac-ropa summary.boton{width:100%;white-space:normal}
   .ac-ropa .ac-autores ul{columns:1}
   .ac-ropa .ac-autores li{padding-block:var(--e2)}
 }
@@ -2283,7 +2286,7 @@ W.marco = (() => {
         <button type="button" class="boton boton-solo mc-paso mc-ant" data-mc="ant" aria-label="Combinación anterior" title="Anterior (←)">${ICO_ANT}</button>
         <h2 id="mc-titulo"><span class="mc-cifra cifra" aria-hidden="true"></span><span class="sr mc-dicho"></span></h2>
         <button type="button" class="boton boton-solo mc-paso mc-sig" data-mc="sig" aria-label="Combinación siguiente" title="Siguiente (→)">${ICO_SIG}</button>
-        <p class="mc-pie eti"><span class="mc-tomo" aria-hidden="true"></span><span class="mc-lugar"></span></p></div>
+        <div class="mc-pie eti"><span class="mc-tomo" aria-hidden="true"></span><span class="mc-lugar"></span></div></div>
       <div class="mc-hueco mc-entra"></div>
       <div class="mc-nav">${W.sonido.boton}${btnAzar}${btnTema}</div>
       <p class="sr" id="mc-anuncio" role="status"></p>`;
@@ -2420,11 +2423,13 @@ W.portada = (() => {
   /* ----- La composición -----
      Todo se mide contra la letra. Los campos terminan en el renglón base, así solo las colas («q», «j») cruzan al de abajo, y los cortes caen en el
      hueco de una letra y nunca en un asta: van en EM de Shippori Mincho (la «q», la «u», la «o» y la «e»). */
+  // Quien lee puede ampliar el espacio entre letras, palabras y renglones: .po-mide dice cuánto (en EM) y el título se achica lo justo para caber entero
+  const espaciado = () => { const s = getComputedStyle($('.po-mide')), t = parseFloat(s.fontSize), em = (v, de) => Math.round((parseFloat(v) / t - de || 0) * 1000) / 1000; return [em(s.letterSpacing, -.03), em(s.wordSpacing, 0), em(s.lineHeight, 1)]; };
   function medidas() {
     const A = arte.clientWidth, H = arte.clientHeight, ancha = A > H * 1.15, s = getComputedStyle(arte), m = parseFloat(s.paddingLeft), tope = parseFloat(s.paddingTop);
-    const f = Math.floor(ancha ? Math.min((A - 2 * m) / 5.95, (H - tope) / 2.45) : Math.min((A - 2 * m) / 3.95, (H - tope) / 3.7)), aire = Math.max(20, Math.min(56, H * .07));
+    const [le, pa, re] = espaciado(), f = Math.floor(ancha ? Math.min((A - 2 * m) / (5.95 + 11 * le + pa), (H - tope) / 2.45) : Math.min((A - 2 * m) / (3.95 + 7 * le + pa), (H - tope) / 3.7)), aire = Math.max(20, Math.min(56, H * .07));
     const r = TITULO[ancha ? 'ancha' : 'alta'], ult = Math.round(H - aire - f * .16);
-    return { A, H, ancha, m, f, r, base: r.map((_, i) => ult - (r.length - 1 - i) * f) };
+    return { A, H, ancha, m, f, r, sube: f * re / 2, base: r.map((_, i) => ult - (r.length - 1 - i) * f) };
   }
   // Un campo por color, en px enteros. El primero es la base y cubre todo; tapa: va encima de la letra; sale: la orilla desde la que se tiende
   function campos(n, { A, H, ancha, m, f, base }) {
@@ -2458,7 +2463,7 @@ W.portada = (() => {
     if (!quieto) arte.getBoundingClientRect();
     puestos.forEach((el, i) => {
       if (i >= n) { el.style.clipPath = ventana(el._c, true); el.setAttribute('data-sale', ''); return; } el.removeAttribute('data-sale'); pone(el, cs[i], i);
-      const html = (cs[i].tapa ? '' : M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j]}px">${x}</span>`).join('')); if (el._h !== html) el.innerHTML = el._h = html;
+      const html = (cs[i].tapa ? '' : M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j] - M.sube}px">${x}</span>`).join('')); if (el._h !== html) el.innerHTML = el._h = html;
     });
     movido = performance.now() + (quieto ? 0 : 1000);
     const barrer = () => { if (t === vez) puestos.splice(n).forEach(e => e.remove()); }; if (quieto) { barrer(); arte.getBoundingClientRect(); arte.removeAttribute('data-ya'); } else W.mov.quieto(puestos).then(barrer);
@@ -2522,10 +2527,10 @@ W.portada = (() => {
 
   // Sobre los campos la barra son solo sus botones; en cuanto terminan, es la barra entera de siempre, también sobre las imágenes
   const alBajar = () => { const si = scrollY < limite; if (si !== estante.hasAttribute('data-portada')) estante.toggleAttribute('data-portada', si); };
-  let vistoW = 0, vistoH = 0;
+  let vistoW = 0, vistoH = 0, vistoE = '';
   function medir() {
-    limite = arte.offsetHeight - document.getElementById('marco').offsetHeight; alBajar(); const A = arte.clientWidth, H = arte.clientHeight, cambio = A !== vistoW;
-    if (A === vistoW && H === vistoH) return; vistoW = A; vistoH = H; pintar('ya'); if (cambio) { dibujos(); alVer(); }
+    limite = arte.offsetHeight - document.getElementById('marco').offsetHeight; alBajar(); const A = arte.clientWidth, H = arte.clientHeight, cambio = A !== vistoW, esp = String(espaciado());
+    if (A === vistoW && H === vistoH && esp === vistoE) return; vistoW = A; vistoH = H; vistoE = esp; pintar('ya'); if (cambio) { dibujos(); alVer(); }
   }
   const mirar = () => { ojo.unobserve($('.po-usos')); ojo.observe($('.po-usos')); };
   // La tela y la foto, que asoman al pie, se piden cuando la página ya descansó; la ropa, que pesa más, al bajar
@@ -2542,22 +2547,22 @@ W.portada = (() => {
   W.inicio(() => {
     caja.setAttribute('aria-label', 'Introducción');
     caja.innerHTML = `<div class="po-cubierta">
-        <h1 class="sr">Colores que van juntos</h1><div class="po-arte" data-letra-libre aria-hidden="true"></div>
+        <h1 class="sr">Colores que van juntos</h1><div class="po-arte" data-letra-libre aria-hidden="true"></div><i class="po-mide" aria-hidden="true"></i>
         <div class="po-faja"><p class="po-que">El pintor Sanzo Wada empezó a publicarlos en 1933. Elige una combinación y mírala en una tela, en un cuarto o en ropa.</p>
           <button type="button" class="boton boton-lleno po-buscar">${ICO.search}<span>Buscar un color</span></button><button type="button" class="po-ficha"></button></div>
       </div>
       <div class="po-usos">${USOS.map(([u, t, n]) => `<button type="button" class="po-uso" data-uso="${u}"><span class="po-cuadro" aria-hidden="true"><svg viewBox="0 0 64 48" preserveAspectRatio="xMidYMid slice"></svg></span><span class="po-pie"><span class="tx-sub">${t}<span class="sr"></span></span> <span class="tx-nota">${n}</span></span></button>`).join('')}</div>
       <p class="sr" role="status"></p>`;
     arte = $('.po-arte'); ficha = $('.po-ficha'); dicho = caja.querySelector(':scope>[role=status]'); decir(); listo = true;
-    vistoW = arte.clientWidth; vistoH = arte.clientHeight; pintar('ya'); medir(); if (W.intro.toca()) intro();
+    vistoW = arte.clientWidth; vistoH = arte.clientHeight; vistoE = String(espaciado()); pintar('ya'); medir(); if (W.intro.toca()) intro();
     arte.addEventListener('click', () => { if (E.k === null) abrir(deCubierta); }); ficha.addEventListener('click', () => abrir(deCubierta, {}, ficha));
     $('.po-buscar').addEventListener('click', () => W.buscar.enfocar()); $('.po-usos').addEventListener('click', e => { const b = e.target.closest('.po-uso'); if (b) abrirUso(b.dataset.uso); });
     for (const e of ['pointerover', 'focusin', 'touchstart']) $('[data-uso=cuarto]').addEventListener(e, () => { W.cuarto3d.retrato(null, delCuarto()).catch(() => {}); }, { passive: true });   // al acercarse se adelanta el cuarto: medio MB
     const luego = window.requestIdleCallback || (f => setTimeout(f, 300)), sigue = () => setTimeout(() => luego(() => { mirar(); alVer(); }), 200);
     setTimeout(dibujos); if (document.readyState === 'complete') sigue(); else addEventListener('load', sigue);
-    addEventListener('scroll', () => { movido = Math.max(movido, performance.now() + 250); alBajar(); }, { passive: true }); new ResizeObserver(medir).observe(arte);
+    addEventListener('scroll', () => { movido = Math.max(movido, performance.now() + 250); alBajar(); }, { passive: true }); const mide = new ResizeObserver(medir); mide.observe(arte); mide.observe($('.po-mide'));
   });
-  return { rectDe, azar, intro, actual: () => k };
+  return { rectDe, azar, intro, espaciado, actual: () => k };
 })();
 /* ---------- La intro ----------
    El título se queda quieto y los colores pasan por debajo. En cada combinación hay un color que se abre hasta llenar la pantalla y trae a otros
@@ -2608,7 +2613,7 @@ W.intro = (() => {
     // Una ventana que pasa por varios lugares: [desde cuándo, cuánto tarda, x, y, curva]. El contenido se recorre lo mismo al revés
     function ventana(id, tinta, x0, y0, pasos, abre) {
       const s = div('in-v', capa), c = div('in-c', s); c.style.cssText = `background-color:${COLORS[id].hex};color:${tinta};font-size:${M.f}px`;
-      c.innerHTML = M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j]}px">${abre ? x.split(' ').map(p => `<i>${p}</i>`).join(' ') : x}</span>`).join('');
+      c.innerHTML = M.r.map((x, j) => `<span style="left:${M.m}px;top:${M.base[j] - M.sube}px">${abre ? x.split(' ').map(p => `<i>${p}</i>`).join(' ') : x}</span>`).join('');
       let x = x0, y = y0; s.style.transform = tr(x, y).transform; c.style.transform = tr(-x, -y).transform;
       pasos.forEach(([t, d, x2, y2, cv], i) => { a(s, [tr(x, y), tr(x2, y2)], t, d, cv, i ? 'forwards' : 'both'); a(c, [tr(-x, -y), tr(-x2, -y2)], t, d, cv, i ? 'forwards' : 'both'); x = x2; y = y2; });
       return c;
@@ -2933,7 +2938,7 @@ W.repisas = (() => {
     }
     const n = g.ks.length, dos = g.ks.filter(k => W.combo(k).vol === 2).length, uno = n - dos;
     const t = [g.es.replace(/ (?=[IVX]+,|a |\d+$)/g, '\u00a0'), `${n} ${n === 1 ? 'combinación' : 'combinaciones'}`, E.orden === 'numero' ? '' : [uno && `${uno} ${uno === 1 ? 'alto' : 'altos'}, del tomo I`, dos && `${dos} ${dos === 1 ? 'bajo' : 'bajos'}, del tomo II`].filter(Boolean).join('\n')];
-    s.textos.forEach((e, i) => { if (e.textContent !== t[i]) e.textContent = t[i]; });
+    s.textos.forEach((e, i) => { if (e.textContent === t[i]) return; if (i !== 1) { e.textContent = t[i]; return; } e.innerHTML = t[i].replace(/ .*/, '<span class="re-palabra">$&</span>'); });   // en lo más angosto la palabra solo se oye
     return s;
   }
   /* Saltar entre grupos con palabras: bajo el título fijo va la lista de todos, con el que se ve marcado. Donde no cabe (angosto, bajo, más
@@ -3894,15 +3899,19 @@ W.escena = (() => {
   // Cuánto mide un texto, en veces su tamaño: de ahí sale todo lo que depende de qué tan largos son los nombres
   const LETRAS = { nom: '500 100px "Shippori Mincho",Georgia,serif', en: 'italic 400 100px "Cormorant Garamond",Georgia,serif', hex: '400 100px "Cormorant Garamond",Georgia,serif' };
   const lapiz = document.createElement('canvas').getContext('2d'), LARGOS = new Map();
-  const mide = (s, l = 'nom') => { const k = l + s; if (!LARGOS.has(k)) { lapiz.font = LETRAS[l]; LARGOS.set(k, lapiz.measureText(s).width / 100); } return LARGOS.get(k); };
+  const mide = (s, l = 'nom') => { const k = l + s; if (!LARGOS.has(k)) { lapiz.font = LETRAS[l]; LARGOS.set(k, lapiz.measureText(s).width / 100); } return LARGOS.get(k) + aire * s.length; };
+  let aire = 0;   // lo que quien lee amplió el espacio entre letras, en EM; casi siempre 0
   const mayor = (l, f) => Math.max(...l.map(f)), nombre = nomColor, deLibro = c => c.ro ? fino(c.en) : '';
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { LARGOS.clear(); W.mov.quieto(W.escena.hojas()).then(() => { if (G && E.k !== null && E.pagina === 'color') W.escena.disponer('ya'); }); });   // a media apertura espera: acomodar ahí la cortaba de golpe
+
+  W.inicio(() => { let primera = true; new ResizeObserver(() => { if (primera) { primera = false; return; } if (G && E.k !== null && E.pagina === 'color') W.escena.disponer('ya'); }).observe(document.querySelector('.po-mide')); });
 
   /* ----- medidas: todo sale de aquí, sin leer la página -----
      largo = ancho de columna o alto de banda. A = largo de la hoja abierta, s = el de las demás, r = en reposo.
      amplio = español y HEX van en 24 px; si no caben, en 16 y 18.
      lado = lo que se corre la base cuando la ventana es bajita: ahí el nombre toma todo el alto y lo demás va junto a él, no debajo. */
   function medir(x) {
+    aire = W.portada.espaciado()[0];
     const n = x.n, T = x.movil ? x.H : x.W, r = T / n, cs = x.ids.map(i => COLORS[i]), largo = mayor(cs, c => mide(nombre(c))) * 1.03;
     const es = mayor(cs, c => mide(mayus(c.comun))), en = mayor(cs, c => mide(deLibro(c), 'en')) * 18 + 2, hex = mayor(cs, c => mide(c.hex, 'hex') + .42), ancha = hex * 24 + 28;
     let A, s, pad, letra, amplio, izq = 0, comun = x.W, cods = 0, lado = 0, todas;
@@ -6071,7 +6080,7 @@ W.acerca = (() => {
           ${dato('Motivos', 'Los motivos, sus tejidos y los textos son propios')}
         </dl>
         <details class="ac-ropa"><summary class="boton"><span class="ac-abre">Ver a los autores de las prendas</span><span class="ac-cierra">Ocultar a los autores</span>${BAJA}</summary><div class="ac-autores"></div></details>`)}
-        <p class="ac-version tx-nota">Versión 55.2, del 30 de diciembre de 2026</p>
+        <p class="ac-version tx-nota">Versión 55.3, del 30 de diciembre de 2026</p>
         ${W.mov.reducido() ? '' : '<button type="button" class="boton ac-intro">Ver la intro</button>'}
       </div>`;
     const d = document.createElement('dialog'); d.id = 'atajos'; d.className = 'ac-hoja'; d.setAttribute('aria-labelledby', 'ac-hoja-t');

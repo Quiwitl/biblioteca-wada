@@ -1,0 +1,107 @@
+# De quién es cada medio: patrón | autor o «propia» | licencia o permiso.
+# «propia»: hecha para este proyecto en Blender, sin modelos ni texturas de otras personas.
+index.html | propia | miniaturas de los cuartos y grano del papel
+cuarto-*.js | propia | -
+sala-*.js | propia | -
+portada/*.webp | propia | fotos de los mismos cuartos
+ropa-fondo-*.js | propia | -
+ropa-bufanda-*.js | propia | -
+ropa-lista.js | miniaturas de las 98 prendas: el autor de cada una está en su renglón, abajo | CC BY 4.0 o CC0, según la prenda
+ropa-1-*.js | 3DGunsmith, «Female Overcoat», https://sketchfab.com/3d-models/female-overcoat-4bc89e3be7fb4c11b3b1153e9ea384dd | CC BY 4.0, con el material y el color cambiados
+ropa-2-*.js | Ellebecool, «Trench 3D», https://sketchfab.com/3d-models/trench-3d-a3c61190a0354d90a75e18b178e77818 | CC BY 4.0, con el material y el color cambiados
+ropa-3-*.js | nebulousflynn, «Cheap Shearling Jacket #AgisoftClothesChallenge», https://sketchfab.com/3d-models/cheap-shearling-jacket-agisoftclotheschallenge-7a83e42df056449cae4465039a73a691 | CC BY 4.0, con el material y el color cambiados
+ropa-4-*.js | aymanalkady, «Women's woolen jacket and leather belt», https://sketchfab.com/3d-models/womens-woolen-jacket-and-leather-belt-cbd406d01c8d45a3ab2bc66855f8c955 | CC BY 4.0, con el material y el color cambiados
+ropa-5-*.js | Aumkar.Rane, «Jacket», https://sketchfab.com/3d-models/jacket-22d1f6c446d145d0ad63250238069904 | CC BY 4.0, con el material y el color cambiados
+ropa-6-*.js | johnniemaneiro, «Men's Jacket», https://sketchfab.com/3d-models/mens-jacket-0ff9fb15e36d40adb112c003877630c2 | CC BY 4.0, con el material y el color cambiados
+ropa-7-*.js | Franmakesart, «Dark Academia Blazer», https://sketchfab.com/3d-models/dark-academia-blazer-3e58838a56964b5fa8762d908675616f | CC BY 4.0, con el material y el color cambiados
+ropa-8-*.js | PMichaelMurray, «Leather Jacket by Patrick Murray», https://sketchfab.com/3d-models/leather-jacket-by-patrick-murray-8f9de2ea0e2349ddbc86ca1fde1a029b | CC BY 4.0, con el material y el color cambiados
+ropa-9-*.js | GlenR52, «Brown Leather Jacket», https://sketchfab.com/3d-models/brown-leather-jacket-357d2f25e3a34d16beea1ac295b33091 | CC BY 4.0, con el material y el color cambiados
+ropa-10-*.js | Commissar_Hal, «Leather Jacket», https://sketchfab.com/3d-models/leather-jacket-af54b2e2d2ba4fbdafc08856d3d0c77b | CC BY 4.0, con el material y el color cambiados
+ropa-11-*.js | Sigil0fSaturn, «Leather Biker Jacket», https://sketchfab.com/3d-models/leather-biker-jacket-f10c673852c54fac97f4481d124d6d39 | CC BY 4.0, con el material y el color cambiados
+ropa-12-*.js | ZachDaniels24, «Bomber_Jacket», https://sketchfab.com/3d-models/bomber-jacket-5a5e7ad3c52f422badfad814a8b12232 | CC BY 4.0, con el material y el color cambiados
+ropa-13-*.js | cahendricks, «Bomber Jacket», https://sketchfab.com/3d-models/bomber-jacket-92fa765da6504d2e8ee2c0fe3f41f7df | CC BY 4.0, con el material y el color cambiados
+ropa-14-*.js | abbyrobb1417, «Wilt Bomber Jacket», https://sketchfab.com/3d-models/wilt-bomber-jacket-0f3749cd30f143f9a3f2ae50fd8237e9 | CC BY 4.0, con el material y el color cambiados
+ropa-15-*.js | OsvaldoOrtega, «Modern Denim Jacket», https://sketchfab.com/3d-models/modern-denim-jacket-588fedde7a0a4c5e8a9c6986fb110947 | CC BY 4.0, con el material y el color cambiados
+ropa-16-*.js | oluwaphemi, «Puffer Jacket», https://sketchfab.com/3d-models/puffer-jacket-7d95660645834760a0a638775e5fe4a7 | CC BY 4.0, con el material y el color cambiados
+ropa-17-*.js | sivayuce, «Puffer Jacket», https://sketchfab.com/3d-models/puffer-jacket-ca50a464389b4ea8aa4c748bd43ec480 | CC BY 4.0, con el material y el color cambiados
+ropa-18-*.js | chloerobyn, «Arctic Explorer Snow Coat», https://sketchfab.com/3d-models/arctic-explorer-snow-coat-3b757b5833b84bc699a1ea87fd069406 | CC BY 4.0, con el material y el color cambiados
+ropa-19-*.js | ryegrady, «Leopard Coat», https://sketchfab.com/3d-models/leopard-coat-d0619d6964d045bf88e08148bdcfea82 | CC BY 4.0, con el material y el color cambiados
+ropa-20-*.js | 1229184045, «Enter a titlew», https://sketchfab.com/3d-models/enter-a-titlew-a5c6f4dff8e848b288115bca839c3780 | CC BY 4.0, con el material y el color cambiados
+ropa-21-*.js | nicoletabb, «Tan Woman's Coat», https://sketchfab.com/3d-models/tan-womans-coat-e31287fefdfb444aaae36ce68fa5ce16 | CC BY 4.0, con el material y el color cambiados
+ropa-22-*.js | DavidBryant, «Bryant_David_Jacket», https://sketchfab.com/3d-models/bryant-david-jacket-a79c9239487b4bb99bf6b8f8f85ca162 | CC BY 4.0, con el material y el color cambiados
+ropa-23-*.js | Wedyk, «Down jacket», https://sketchfab.com/3d-models/down-jacket-ccbc43e6f4b24b5e94866f6acabb296d | CC BY 4.0, con el material y el color cambiados
+ropa-24-*.js | k_Helferty99, «Denim Jacket», https://sketchfab.com/3d-models/denim-jacket-1f11ec52bd8c4421abc18f45197c198e | CC BY 4.0, con el material y el color cambiados
+ropa-25-*.js | connectionsxr, «Kimono - Preview», https://sketchfab.com/3d-models/3bacb022e4464205ad227688d84ec5f8 | CC BY 4.0, con el material y el color cambiados
+ropa-26-*.js | dosdv, «Poncho», https://sketchfab.com/3d-models/b44190f759194c45aac8e9393290d8d9 | CC BY 4.0, con el material y el color cambiados
+ropa-27-*.js | Smithsonian, «shirtwaist», https://sketchfab.com/3d-models/shirtwaist-6d8e371807e4494792df4bd19770d309 | CC0, con el material y el color cambiados
+ropa-28-*.js | WirtualneMuzeaMalopolski, «Woman’s blouse of parachute nylon», https://sketchfab.com/3d-models/womans-blouse-of-parachute-nylon-e7fad9d2019144b4a464c9d048ec70ef | CC0, con el material y el color cambiados
+ropa-29-*.js | jianxiongpan, «Blouse Double Particle10», https://sketchfab.com/3d-models/blouse-double-particle10-52ee123711c44fc9bd43de9dd984dcbf | CC BY 4.0, con el material y el color cambiados
+ropa-30-*.js | LIU_CG, «Women Top with belt», https://sketchfab.com/3d-models/women-top-with-belt-9b0d33a10d8345e682d2e642703210f7 | CC BY 4.0, con el material y el color cambiados
+ropa-31-*.js | chambersu1996, «Shirt For Ray II», https://sketchfab.com/3d-models/shirt-for-ray-ii-111eb353859b4add8742f5cc917935d6 | CC BY 4.0, con el material y el color cambiados
+ropa-32-*.js | johnniemaneiro, «Men's Shirt», https://sketchfab.com/3d-models/mens-shirt-ab5e592ccab34ed0ad2777f9b32c2e0f | CC BY 4.0, con el material y el color cambiados
+ropa-33-*.js | eigenscene, «Shirt», https://sketchfab.com/3d-models/shirt-745d0d185b49405694ef4e16cf78e224 | CC BY 4.0, con el material y el color cambiados
+ropa-34-*.js | camillekleinman, «Hanging Shirt By Camille Kleinman», https://sketchfab.com/3d-models/hanging-shirt-by-camille-kleinman-117fc4a6e8304a858dfaf2adc2c782a0 | CC BY 4.0, con el material y el color cambiados
+ropa-35-*.js | sandxdemon, «Sweater», https://sketchfab.com/3d-models/sweater-f47f3f0762054e28835e20d31d05ae10 | CC BY 4.0, con el material y el color cambiados
+ropa-36-*.js | njgageant, «Pull over Sweater», https://sketchfab.com/3d-models/pull-over-sweater-b56ab2ceb7424438846121a5132d0cd6 | CC BY 4.0, con el material y el color cambiados
+ropa-37-*.js | u-76, «T-shirt LP», https://sketchfab.com/3d-models/t-shirt-lp-a8381c06f8084c5499865ac7b5e59a0b | CC BY 4.0, con el material y el color cambiados
+ropa-38-*.js | Ikal.Ichwan, «T-shirt Polo Lengan Pendek», https://sketchfab.com/3d-models/t-shirt-polo-lengan-pendek-74c33d16b31346f1a46a55c3ec8e8a78 | CC BY 4.0, con el material y el color cambiados
+ropa-39-*.js | Ikal.Ichwan, «T-shirt - Lengan Pendek», https://sketchfab.com/3d-models/t-shirt-lengan-pendek-0f7c1ad13f114f2b9da596641bb47fa7 | CC BY 4.0, con el material y el color cambiados
+ropa-40-*.js | nayem, «T-shirt», https://sketchfab.com/3d-models/t-shirt-7018d8578d6b4ee7af010d26eda1ecc9 | CC BY 4.0, con el material y el color cambiados
+ropa-41-*.js | virtualpandora, «Hoodie», https://sketchfab.com/3d-models/hoodie-97611a53e3b846f69e0655b210f72b2f | CC BY 4.0, con el material y el color cambiados
+ropa-42-*.js | yalmanpourvatan, «Jeans», https://sketchfab.com/3d-models/jeans-0a5fb5f1cab44726bdfea1ce928e6198 | CC BY 4.0, con el material y el color cambiados
+ropa-43-*.js | chambersu1996, «Trousers For Ray II», https://sketchfab.com/3d-models/trousers-for-ray-ii-836ccbe0600f44ceb0c7b4c217843fe4 | CC BY 4.0, con el material y el color cambiados
+ropa-44-*.js | davidto, «Look 8: Be Water (Trousers)», https://sketchfab.com/3d-models/look-8-be-water-trousers-bfba942582bf4e56913bd66f7430a9ea | CC BY 4.0, con el material y el color cambiados
+ropa-45-*.js | andrei.ilie, «Sweatpants», https://sketchfab.com/3d-models/sweatpants-7d9d047ebe724ec1ad99f317bbed04d4 | CC BY 4.0, con el material y el color cambiados
+ropa-46-*.js | wolfgar74, «Leather Pants (Free)», https://sketchfab.com/3d-models/leather-pants-free-f3d8e925db784591ad54ce18a27e540d | CC BY 4.0, con el material y el color cambiados
+ropa-47-*.js | Badboy17Aiden, «CAMO PANTS», https://sketchfab.com/3d-models/camo-pants-de241daccd4b4f8883c7b2dceb320ec0 | CC BY 4.0, con el material y el color cambiados
+ropa-48-*.js | albertoch, «Capri Khaki Royalton Excursions», https://sketchfab.com/3d-models/33ec066dd147462494ff1ab544bcc469 | CC BY 4.0, con el material y el color cambiados
+ropa-49-*.js | carmenpaloma, «Pantalon Varon, años 40_50», https://sketchfab.com/3d-models/d60d5c6488f340ccb4d5bb67ad11907b | CC BY 4.0, con el material y el color cambiados
+ropa-50-*.js | mohamad.sherif, «Pants», https://sketchfab.com/3d-models/84d37f86089d46148bd23a87d1c99488 | CC BY 4.0, con el material y el color cambiados
+ropa-51-*.js | assetfactory, «Black jeans», https://sketchfab.com/3d-models/50fd334123164e3eaeb95fffd88f166b | CC BY 4.0, con el material y el color cambiados
+ropa-52-*.js | alisahanyalcin, «Pleated Skirt», https://sketchfab.com/3d-models/pleated-skirt-1be1cb560a934bd5a4ef6051b90197dd | CC BY 4.0, con el material y el color cambiados
+ropa-53-*.js | custom_sports, «Custom Maxi Skirt / Maxi Skirt 3D Model», https://sketchfab.com/3d-models/custom-maxi-skirt-maxi-skirt-3d-model-8da4f9b6f62b4e8a9f01fb9442199808 | CC BY 4.0, con el material y el color cambiados
+ropa-54-*.js | apichayajoy, «Leather Skirt», https://sketchfab.com/3d-models/leather-skirt-05590035d2954909ab287208a42da45a | CC BY 4.0, con el material y el color cambiados
+ropa-55-*.js | bria_uk, «BRIA: Blue Skirt», https://sketchfab.com/3d-models/bria-blue-skirt-454285365cd44de1961acdf7cb6f3fe5 | CC BY 4.0, con el material y el color cambiados
+ropa-56-*.js | albertoch, «Falda Khaki Royalton Excursions», https://sketchfab.com/3d-models/96493c107dc948969df4f184b6a2bcdd | CC BY 4.0, con el material y el color cambiados
+ropa-57-*.js | Smithsonian, «dress, 1-piece», https://sketchfab.com/3d-models/dress-1-piece-a9643e0991d544eca968de7a7f9af140 | CC0, con el material y el color cambiados
+ropa-58-*.js | Smithsonian, «dress, 1-piece», https://sketchfab.com/3d-models/dress-1-piece-cc6e8595709048b39519b5276452e237 | CC0, con el material y el color cambiados
+ropa-59-*.js | tijerin_art, «Evening Dress 1894», https://sketchfab.com/3d-models/evening-dress-1894-3fe75523c4fc44e6aae07d9497d85752 | CC BY 4.0, con el material y el color cambiados
+ropa-60-*.js | sivayuce, «Red Mini Dress», https://sketchfab.com/3d-models/red-mini-dress-60b0545433bf4072bad6e1e4f25cf712 | CC BY 4.0, con el material y el color cambiados
+ropa-61-*.js | nayem, «Basic dress modeling.», https://sketchfab.com/3d-models/basic-dress-modeling-d7aab38e401a4633a358718534696e78 | CC BY 4.0, con el material y el color cambiados
+ropa-62-*.js | samsikua, «Long Evening Dress», https://sketchfab.com/3d-models/long-evening-dress-05874623f9c34a63984e011579b29394 | CC BY 4.0, con el material y el color cambiados
+ropa-63-*.js | Shift4cube, «Marvelous Designer 11 / Midi Dress / CLO3D /», https://sketchfab.com/3d-models/marvelous-designer-11-midi-dress-clo3d-e8c089a085884d2aa4cdf2a567f4e206 | CC BY 4.0, con el material y el color cambiados
+ropa-64-*.js | Shift4cube, «CLO3D / 3DFashion / Satin Midi Dress», https://sketchfab.com/3d-models/clo3d-3dfashion-satin-midi-dress-9c16f7af249a499b80a860edfc7ebefc | CC BY 4.0, con el material y el color cambiados
+ropa-65-*.js | eeelabvisual, «BAJU KURUNG MODEN 2», https://sketchfab.com/3d-models/0dca677c8a2b4420a5c36e8a61d80d7d | CC BY 4.0, con el material y el color cambiados
+ropa-66-*.js | Sircher, «Leather Sandal #AgisoftClothesChallenge», https://sketchfab.com/3d-models/673dbc21651f432aabf7788b2d0cb8e3 | CC BY 4.0, con el material y el color cambiados
+ropa-67-*.js | leoskateman, «Suede leather shoe #AgisoftClothesChallenge», https://sketchfab.com/3d-models/5c9d207d2e744577819f87d58dc76107 | CC BY 4.0, con el material y el color cambiados
+ropa-68-*.js | inciprocal.com, «Old Oxford Shoe», https://sketchfab.com/3d-models/29a5ed053eab46a7af308215600985a2 | CC BY 4.0, con el material y el color cambiados
+ropa-69-*.js | cristopher.faundez, «Japanese female shoe», https://sketchfab.com/3d-models/d69501fb953349a7ad5e1843d2aabf33 | CC BY 4.0, con el material y el color cambiados
+ropa-70-*.js | thesidekick, «Worn Rieker women leather shoe», https://sketchfab.com/3d-models/2b65570e57ba4d0fa667b7858d441f99 | CC BY 4.0, con el material y el color cambiados
+ropa-71-*.js | thesidekick, «Worn Rieker leather shoe», https://sketchfab.com/3d-models/1d201095ad894ee38288544431d3f6f9 | CC BY 4.0, con el material y el color cambiados
+ropa-72-*.js | thesidekick, «Worn Vagabond women Leather Boot», https://sketchfab.com/3d-models/a77f8c86090042c1973db829e3fb8b1e | CC BY 4.0, con el material y el color cambiados
+ropa-73-*.js | inciprocal.com, «Coraline Riding Boot», https://sketchfab.com/3d-models/e0aec450be8e45ab888613b3a44d26a6 | CC BY 4.0, con el material y el color cambiados
+ropa-74-*.js | patritevi, «Platform Boots Scan», https://sketchfab.com/3d-models/f490a125ffb74093a66bf9d6a4920e17 | CC BY 4.0, con el material y el color cambiados
+ropa-75-*.js | MartinMaH, «Red High-Heel Shoes», https://sketchfab.com/3d-models/33805e7cc2804ea4bab58a5147b4badc | CC BY 4.0, con el material y el color cambiados
+ropa-76-*.js | victorn8c, «Womens chelsea boot black», https://sketchfab.com/3d-models/459c0864e8cc441cb12cd50566479844 | CC BY 4.0, con el material y el color cambiados
+ropa-77-*.js | tom_andy_stripe, «Female High Heel Sandals», https://sketchfab.com/3d-models/6370d44b4edf447ab367f0087db56dd8 | CC BY 4.0, con el material y el color cambiados
+ropa-78-*.js | Marko.Korbun, «Fedora», https://sketchfab.com/3d-models/eb46b3407c67491f98a13df1b86950fa | CC BY 4.0, con el material y el color cambiados
+ropa-79-*.js | iamASHMITH, «Fedora», https://sketchfab.com/3d-models/771a9b875a1b4baa91aff1d3ef4afabd | CC BY 4.0, con el material y el color cambiados
+ropa-82-*.js | zsm123, «Headwear», https://sketchfab.com/3d-models/352334028a9e431bb010a3801062a9ea | CC BY 4.0, con el material y el color cambiados
+ropa-83-*.js | oluwaphemi, «Bucket Hat», https://sketchfab.com/3d-models/5206aa93bce448a8b936ce763cfc245d | CC BY 4.0, con el material y el color cambiados
+ropa-84-*.js | Boxroom_3D, «Bucket Hat», https://sketchfab.com/3d-models/38d07cea51d04e9fb419376d1fdaa77e | CC BY 4.0, con el material y el color cambiados
+ropa-85-*.js | oluwaphemi, «Beanie», https://sketchfab.com/3d-models/ff6dc83c818c4e2aa722cb89e6ada577 | CC BY 4.0, con el material y el color cambiados
+ropa-86-*.js | zsm123, «Headwear», https://sketchfab.com/3d-models/b174a13ed4b048828919006fe489440f | CC BY 4.0, con el material y el color cambiados
+ropa-87-*.js | liscapstone, «Beret of Clarence Reeds, 1905», https://sketchfab.com/3d-models/c06503caa2a643bca3152c870d7b4218 | CC BY 4.0, con el material y el color cambiados
+ropa-88-*.js | ParralaxStudio, «Hand Bag», https://sketchfab.com/3d-models/702f0ca112574002a36e8c8c9b303382 | CC BY 4.0, con el material y el color cambiados
+ropa-89-*.js | afazel, «Bolsa», https://sketchfab.com/3d-models/1ac3789442f34d17a1605eb019eea9cc | CC BY 4.0, con el material y el color cambiados
+ropa-90-*.js | Muntasir-Tusher, «ATOM Shopping Handbag», https://sketchfab.com/3d-models/4bedaea868b84e33a8b6b7ddecfbb51d | CC BY 4.0, con el material y el color cambiados
+ropa-91-*.js | xbouquin, «Sac Jennifer», https://sketchfab.com/3d-models/cdbfceb7fc4c448b9a3424df20b95d9c | CC BY 4.0, con el material y el color cambiados
+ropa-92-*.js | Cyformstudio, «EMP (M) 19D», https://sketchfab.com/3d-models/37e029ffd4b74baf8ae6441b9f54723f | CC BY 4.0, con el material y el color cambiados
+ropa-93-*.js | eeelabvisual, «Travelling Bag (EMP (SWK) MANOI 2)», https://sketchfab.com/3d-models/359965886cc24453925b01ebe95421a3 | CC BY 4.0, con el material y el color cambiados
+ropa-94-*.js | mishel1337, «Leather bag», https://sketchfab.com/3d-models/d09b0ec0a5d344b5b19e3e6f7b77c3a3 | CC BY 4.0, con el material y el color cambiados
+ropa-95-*.js | rsvp_paris, «BAG», https://sketchfab.com/3d-models/bd8b3218695e42cea5290f113c630a1a | CC BY 4.0, con el material y el color cambiados
+ropa-96-*.js | try, «Sling Bag», https://sketchfab.com/3d-models/2bb9a12882154fbfa07a11861ff7e6ee | CC BY 4.0, con el material y el color cambiados
+ropa-97-*.js | Barbados, «ladies handbag_vol.1», https://sketchfab.com/3d-models/dd108faff010488db0e4eebbaaa2cebe | CC BY 4.0, con el material y el color cambiados
+ropa-98-*.js | OnlineExpo, «Mayke Geurts», https://sketchfab.com/3d-models/41470b26f15b4eac8dabe8a06f49b1e9 | CC BY 4.0, con el material y el color cambiados
+ropa-99-*.js | thesidekick, «Worn leather handbag», https://sketchfab.com/3d-models/0732e0dfee7747e49cef95f3d179d880 | CC BY 4.0, con el material y el color cambiados
+ropa-100-*.js | YellowBen, «school bag scanned», https://sketchfab.com/3d-models/ed3357efe63547e18f5798b273514923 | CC BY 4.0, con el material y el color cambiados
